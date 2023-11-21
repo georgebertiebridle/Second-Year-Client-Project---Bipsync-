@@ -13,40 +13,64 @@
 
   <div th:replace="~{fragments/header :: navbar}"/>
 
-  <div class="container">
+  <div class="container mt-3">
 
-    <a class="row border rounded">
+    <a class="row border border-2 p-2 rounded checkListTitle mb-3" data-bs-toggle="collapse" href="#collapseOpenChecklist" onclick="rotateOpenChevron()" role="button">
       <div class="col">
         <h2> Open Checklists </h2>
       </div>
-      <div class="col d-flex  align-items-center flex-row-reverse">
-        <i id="checklist-chevron" class="bi bi-chevron-down"></i>
+      <div class="col d-flex align-items-center flex-row-reverse">
+        <i id="chevron-open" class="bi bi-chevron-down"></i>
       </div>
     </a>
 
-    <div class="row border rounded  pt-3 mt-3">
-      <div class="col">
-        <p>Employee One</p>
-      </div>
-      <div class="col">
-        Janitor
-      </div>
-      <div class="col">
-        <p><b>Start date: </b>01/01/01</p>
-      </div>
-      <div class="col">
-        <button type="button" class="btn btn-primary">Checklist</button>
-      </div>
+    <div class="collapse show mb-3" id="collapseOpenChecklist">
+        <div class="row border rounded p-2  ">
+          <div class="col">
+            <p>Employee One</p>
+          </div>
+          <div class="col">
+            Janitor
+          </div>
+          <div class="col">
+            <p><b>Start date: </b>01/01/01</p>
+          </div>
+          <div class="col d-flex flex-row-reverse">
+            <button type="button" class="btn btn-primary">View Checklist</button>
+          </div>
+        </div>
     </div>
 
-    <div class="row border rounded">
-       <h1> Closed Checklists </h1>
+    <a class="row border border-2 rounded checkListTitle p-2 mb-3" data-bs-toggle="collapse" href="#collapseClosedChecklist" onclick="rotateClosedChevron()" role="button">
+      <div class="col">
+        <h2> Closed Checklists </h2>
+      </div>
+      <div class="col d-flex align-items-center flex-row-reverse">
+        <i id="chevron-closed" class="bi bi-chevron-down"></i>
+      </div>
+    </a>
+
+    <div class="collapse show" id="collapseClosedChecklist">
+      <div class="row border rounded p-2 ">
+        <div class="col">
+          <p>Employee Two</p>
+        </div>
+        <div class="col">
+          Driver
+        </div>
+        <div class="col">
+          <p><b>Start date: </b>01/01/01</p>
+        </div>
+        <div class="col d-flex flex-row-reverse">
+          <button type="button" class="btn btn-primary btn-secondary">View Checklist</button>
+        </div>
+      </div>
     </div>
 
   </div>
 
-
   <div th:replace="~{fragments/footer :: bootstrap-js}"></div>
+  <div th:replace="~{fragments/footer :: js}"></div>
 
 </body>
 </html>
