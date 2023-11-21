@@ -5,3 +5,7 @@
 .navbar-brand:hover {
     color: #3e3c3c !important;
 }
+
+.checklist-chevron {
+    font-size: 1.5rem;
+}

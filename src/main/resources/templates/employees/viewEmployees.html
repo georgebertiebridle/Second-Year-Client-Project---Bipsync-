@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> View Employees </title>
+
+  <link th:replace="~{fragments/header :: bootstrap-css}">
+  <link th:replace="~{fragments/header :: css}">
+  <link th:replace="~{fragments/header :: bootstrap-icons}">
+
+</head>
+<body>
+
+  <div th:replace="~{fragments/header :: navbar}"/>
+
+  <div class="container">
+
+    <a class="row border rounded">
+      <div class="col">
+        <h2> Open Checklists </h2>
+      </div>
+      <div class="col d-flex  align-items-center flex-row-reverse">
+        <i id="checklist-chevron" class="bi bi-chevron-down"></i>
+      </div>
+    </a>
+
+    <div class="row border rounded  pt-3 mt-3">
+      <div class="col">
+        <p>Employee One</p>
+      </div>
+      <div class="col">
+        Janitor
+      </div>
+      <div class="col">
+        <p><b>Start date: </b>01/01/01</p>
+      </div>
+      <div class="col">
+        <button type="button" class="btn btn-primary">Checklist</button>
+      </div>
+    </div>
+
+    <div class="row border rounded">
+       <h1> Closed Checklists </h1>
+    </div>
+
+  </div>
+
+
+  <div th:replace="~{fragments/footer :: bootstrap-js}"></div>
+
+</body>
+</html>
