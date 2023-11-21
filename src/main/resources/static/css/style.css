@@ -1,0 +1,7 @@
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.navbar-brand:hover {
+    color: #3e3c3c !important;
+}
