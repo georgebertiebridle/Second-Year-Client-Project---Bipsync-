@@ -33,7 +33,7 @@ public class TodoFormController {
 
     @GetMapping("/delete/{id}")
     public String deleteTodoItem(@PathVariable("id") Long id, Model model) {
-        TodoItem todoItem = todoItemService
+        TodoItem todoItem = (TodoItem) todoItemService
                 .getById(id)
                 .orElseThrow(() -> new IllegalArgumentException("TodoItem id: " + id + " not found"));
 
@@ -43,7 +43,7 @@ public class TodoFormController {
 
     @GetMapping("/edit/{id}")
     public String showUpdateForm(@PathVariable("id") Long id, Model model) {
-        TodoItem todoItem = todoItemService
+        TodoItem todoItem = (TodoItem) todoItemService
                 .getById(id)
                 .orElseThrow(() -> new IllegalArgumentException("TodoItem id: " + id + " not found"));
 
@@ -54,7 +54,7 @@ public class TodoFormController {
     @PostMapping("/todo/{id}")
     public String updateTodoItem(@PathVariable("id") Long id, @Valid TodoItem todoItem, BindingResult result, Model model) {
 
-        TodoItem item = todoItemService
+        TodoItem item = (TodoItem) todoItemService
                 .getById(id)
                 .orElseThrow(() -> new IllegalArgumentException("TodoItem id: " + id + " not found"));
 

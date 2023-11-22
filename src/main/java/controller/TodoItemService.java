@@ -18,4 +18,8 @@ public class TodoItemService {
 
     public void delete(TodoItem todoItem) {
     }
+
+    public Optional<Object> getById(Long id) {
+        return null;
+    }
 }
