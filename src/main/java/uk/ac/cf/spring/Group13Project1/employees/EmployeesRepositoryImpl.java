@@ -2,11 +2,7 @@ package uk.ac.cf.spring.Group13Project1.employees;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
-
-import java.util.HashMap;
-import java.util.Map;
 
 @Repository
 public class EmployeesRepositoryImpl implements EmployeesRepository{
@@ -49,8 +45,8 @@ public class EmployeesRepositoryImpl implements EmployeesRepository{
             System.out.println("Update successful for employee with ID: " + employees.getId());
         } catch (Exception e) {
             System.err.println("Error updating employee with ID: " + employees.getId());
-            e.printStackTrace(); // Print the stack trace for the exception
-            throw e; // Rethrow the exception to propagate it up the stack
+            e.printStackTrace();
+            throw e; 
         }
     }
 

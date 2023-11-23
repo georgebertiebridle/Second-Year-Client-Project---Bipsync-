@@ -27,7 +27,7 @@ public class EmployeesController {
     @PostMapping("/employees/update")
     public String updateEmployee(@ModelAttribute Employees updatedEmployee) {
         employeesService.updateEmployee(updatedEmployee);
-        return "redirect:/login";
+        return "successfully updated";
     }
 
 
