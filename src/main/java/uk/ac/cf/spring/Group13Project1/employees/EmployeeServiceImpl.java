@@ -24,6 +24,11 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    public void updateEmployee(Employee updatedEmployee) {
+        employeeDao.update(updatedEmployee);
+    }
+
+    @Override
     public List<Item> getItems() {
         return employeeDao.getItems();
     }
@@ -40,8 +45,6 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public Boolean isChecklistComplete(Employee employee) {
-
-        System.out.println(employee.getName());
 
         List<Item> employeeItems = this.getItemByEmployee(employee.getId());
 

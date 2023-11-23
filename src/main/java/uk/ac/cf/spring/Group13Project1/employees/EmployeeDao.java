@@ -9,9 +9,10 @@ public interface EmployeeDao {
 
     List<Employee> getEmployees();
     Employee getEmployeeById(Long id);
-
     List<Item> getItems();
     Item getItemById(Long id);
     List<Item> getItemByEmployee(Long employeeId);
+
+    void update(Employee employees);
 
 }

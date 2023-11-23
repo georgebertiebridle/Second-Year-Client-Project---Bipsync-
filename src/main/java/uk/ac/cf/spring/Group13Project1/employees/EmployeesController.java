@@ -1,24 +1,43 @@
 package uk.ac.cf.spring.Group13Project1.employees;
 
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.Group13Project1.employees.models.Employee;
-import uk.ac.cf.spring.Group13Project1.employees.models.Item;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 @RestController
-public class ViewEmployeeController {
+public class EmployeesController {
 
-    @Autowired
     private final EmployeeService employeeService;
 
-    ViewEmployeeController(EmployeeService employeeService) {
+    @Autowired
+    public EmployeesController(EmployeeService employeeService) {
         this.employeeService = employeeService;
+    }
+
+    @GetMapping("/employees/edit/{id}")
+    public ModelAndView showEditForm(@PathVariable Long id) {
+        Employee employee = employeeService.getEmployeeById(id);
+
+        ModelAndView modelAndView = new ModelAndView("/employees/editEmployee");
+        modelAndView.addObject("employee", employee);
+
+        return modelAndView;
+    }
+
+    @PostMapping("/employees/update")
+    public ModelAndView updateEmployee(@ModelAttribute @Valid Employee updatedEmployee) {
+        employeeService.updateEmployee(updatedEmployee);
+
+        ModelAndView modelAndView = new ModelAndView("redirect:/employees/viewEmployees");
+        modelAndView.addObject("message", "Successfully updated");
+
+        return modelAndView;
     }
 
     @GetMapping("/employees/viewEmployees")
@@ -41,5 +60,6 @@ public class ViewEmployeeController {
         modelAndView.addObject("completeEmployees", completeEmployees);
         return modelAndView;
     }
+
 
 }
