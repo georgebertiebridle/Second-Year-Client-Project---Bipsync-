@@ -48,4 +48,10 @@ create table if not exists users(
     CONSTRAINT fk_role_id FOREIGN KEY (role_id) REFERENCES roles (role_id)
 ) engine = InnoDB;
 
+DROP VIEW IF EXISTS user_authorities;
+CREATE VIEW user_authorities AS
+SELECT u.username AS username, CONCAT("ROLE_", r.name) AS authority
+FROM users u
+         JOIN roles r ON u.role_id = r.role_id;
+
 
