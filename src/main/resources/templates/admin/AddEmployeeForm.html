@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu Items</title>
+
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Enter new employee details</h1>
+
+  <form th:method="post" th:object="${menuItem}">
+
+    <input type="hidden"/>
+
+    <div class="mb-3">
+      <label class="form-label">Firstname:</label>
+      <input class="form-control" placeholder="Enter Firstname" type="text"/>
+      <div class="alert alert-warning">Name Error</div>
+
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Lastname:</label>
+      <input class="form-control" placeholder="Enter Lastname" type="text"/>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Date of birth:</label>
+      <input class="form-control" placeholder="Enter date of birth" type="date"/>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" >Email:</label>
+      <input class="form-control" placeholder="Enter email" type="email"/>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" >Contact number:</label>
+      <input class="form-control" placeholder="Enter contact number" type="number"/>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" >Start date:</label>
+      <input class="form-control" placeholder="Enter employment start date" type="date"/>
+    </div>
+
+    <div class="input-group mb-3">
+      <div class="input-group-prepend">
+        <label class="input-group-text" for="inputGroupSelect01">Options</label>
+      </div>
+
+      <select class="custom-select" id="inputGroupSelect01">
+        <option selected>Select role</option>
+        <option value="1">Software Engineer</option>
+        <option value="2">Product Design</option>
+        <option value="3">Data Analyst</option>
+        <option value="3">HR</option>
+        <input class="form-control" placeholder="enter another role" type="text"/>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" >Emergency contact Firstname:</label>
+      <input class="form-control" placeholder="Enter Firstname" type="text"/>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" >Emergency contact Lastname:</label>
+      <input class="form-control" placeholder="Enter Lastname" type="text"/>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" >Emergency contact number:</label>
+      <input class="form-control" placeholder="Enter employment start date" type="number"/>
+    </div>
+
+    <div class="mb-3">
+      <button class="btn btn-primary">Submit</button>
+    </div>
+
+    <div>
+      <div class="mb-3">
+        <a class="btn btn-primary" href="/">Cancel</a>
+      </div>
+    </div>
+
+  </form>
+
+
+</div>
+
+</body>
+</html>
