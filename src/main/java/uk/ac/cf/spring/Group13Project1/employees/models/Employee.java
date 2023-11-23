@@ -1,27 +1,25 @@
 package uk.ac.cf.spring.Group13Project1.employees.models;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 
-import java.util.Date;
+import java.sql.Date;
 
-@Getter
-@Setter
+
+@Data
 public class Employee {
 
     private Long id;
     private String name;
     private String role;
     private String email;
-    private Date start_date;
+    private Date startDate;
 
-    @Override
-    public String toString() {
-        return "Employee [id=" + id + "," +
-                " name=" + name + "," +
-                " role=" + role + "," +
-                " email=" + email + "," +
-                " start_date=" + start_date + "]";
+    public Employee(Long id, String name, String role, String email, Date startDate) {
+        this.id = id;
+        this.name = name;
+        this.role = role;
+        this.email = email;
+        this.startDate = startDate;
     }
 
 }

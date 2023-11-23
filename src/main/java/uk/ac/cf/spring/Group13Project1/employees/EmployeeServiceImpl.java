@@ -3,6 +3,7 @@ package uk.ac.cf.spring.Group13Project1.employees;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import uk.ac.cf.spring.Group13Project1.employees.models.Employee;
+//import uk.ac.cf.spring.Group13Project1.employees.models.Employees;
 import uk.ac.cf.spring.Group13Project1.employees.models.Item;
 
 import java.util.List;
@@ -24,6 +25,11 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    public void updateEmployee(Employee updatedEmployee) {
+        employeeDao.update(updatedEmployee);
+    }
+
+    @Override
     public List<Item> getItems() {
         return employeeDao.getItems();
     }
@@ -40,8 +46,6 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public Boolean isChecklistComplete(Employee employee) {
-
-        System.out.println(employee.getName());
 
         List<Item> employeeItems = this.getItemByEmployee(employee.getId());
 

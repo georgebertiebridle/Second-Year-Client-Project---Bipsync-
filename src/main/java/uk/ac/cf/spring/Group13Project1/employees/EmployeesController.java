@@ -3,20 +3,24 @@ package uk.ac.cf.spring.Group13Project1.employees;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
+import uk.ac.cf.spring.Group13Project1.employees.models.Employee;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 public class EmployeesController {
 
-    private final EmployeesService employeesService;
+    private final EmployeeService employeeService;
 
     @Autowired
-    public EmployeesController(EmployeesService employeesService) {
-        this.employeesService = employeesService;
+    public EmployeesController(EmployeeService employeeService) {
+        this.employeeService = employeeService;
     }
 
     @GetMapping("/employees/edit/{id}")
     public ModelAndView showEditForm(@PathVariable Long id) {
-        Employees employee = employeesService.getEmployeeById(id);
+        Employee employee = employeeService.getEmployeeById(id);
 
         ModelAndView modelAndView = new ModelAndView("/employees/editEmployee");
         modelAndView.addObject("employee", employee);
@@ -25,9 +29,30 @@ public class EmployeesController {
     }
 
     @PostMapping("/employees/update")
-    public String updateEmployee(@ModelAttribute Employees updatedEmployee) {
-        employeesService.updateEmployee(updatedEmployee);
+    public String updateEmployee(@ModelAttribute Employee updatedEmployee) {
+        employeeService.updateEmployee(updatedEmployee);
         return "successfully updated";
+    }
+
+    @GetMapping("/employees/viewEmployees")
+    public ModelAndView landing() {
+        ModelAndView modelAndView = new ModelAndView("employees/viewEmployees");
+
+        List<Employee> allEmployees = employeeService.getEmployees();
+        List<Employee> completeEmployees = new ArrayList<>();
+        List<Employee> openEmployees = new ArrayList<>();
+
+        for (int i = 0; i < allEmployees.size(); i++) {
+            Boolean isComplete = employeeService.isChecklistComplete(allEmployees.get(i));
+            if (isComplete) {
+                completeEmployees.add(allEmployees.get(i));
+            } else {
+                openEmployees.add(allEmployees.get(i));
+            }
+        }
+        modelAndView.addObject("openEmployees", openEmployees);
+        modelAndView.addObject("completeEmployees", completeEmployees);
+        return modelAndView;
     }
 
 
