@@ -1,0 +1,22 @@
+/* NAVBAR */
+.navbar-brand {
+    font-size: 1.5rem;
+}
+.navbar-brand:hover {
+    color: #61686b !important;
+}
+
+/* VIEW EMPLOYEES */
+.checkListTitle {
+    text-decoration: none;
+    color: inherit;
+}
+.checklistTitle:hover {
+    color: #61686b !important;
+}
+.checklist-chevron {
+    font-size: 2rem;
+}
+.rotate-chevron {
+    transform: rotate(180deg);
+}
