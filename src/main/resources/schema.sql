@@ -1,10 +1,10 @@
 use group_project;
 
-drop table if exists employees;
 drop table if exists items;
 drop table if exists contacts;
 drop table if exists users;
 drop table if exists roles;
+drop table if exists employees;
 
 CREATE TABLE IF NOT EXISTS employees(
     id bigint auto_increment primary key,
@@ -27,7 +27,10 @@ CREATE TABLE IF NOT EXISTS items(
     title varchar(50) not null,
     description varchar(75) not null,
     due_date DATETIME not null,
+    is_complete BOOLEAN DEFAULT 0,
+    employee_id BIGINT not null,
     contacts_id bigint null,
+    CONSTRAINT fk_employee_id FOREIGN KEY (employee_id) REFERENCES employees (id),
     CONSTRAINT fk_contacts_id FOREIGN KEY (contacts_id) REFERENCES contacts (id)
 ) engine = InnoDB;
 
@@ -44,5 +47,11 @@ create table if not exists users(
     role_id int(11) not null,
     CONSTRAINT fk_role_id FOREIGN KEY (role_id) REFERENCES roles (role_id)
 ) engine = InnoDB;
+
+DROP VIEW IF EXISTS user_authorities;
+CREATE VIEW user_authorities AS
+SELECT u.username AS username, CONCAT("ROLE_", r.name) AS authority
+FROM users u
+         JOIN roles r ON u.role_id = r.role_id;
 
 
