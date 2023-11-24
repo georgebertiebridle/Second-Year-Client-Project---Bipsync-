@@ -53,10 +53,9 @@ public class TodoFormController {
 
     @PostMapping("/todo/{id}")
     public String updateTodoItem(@PathVariable("id") Long id, @Valid TodoItem todoItem, BindingResult result, Model model) {
-
         TodoItem item = (TodoItem) todoItemService
                 .getById(id)
-                .orElseThrow(() -> new IllegalArgumentException("TodoItem id: " + id + " not found"));
+           .orElseThrow(() -> new IllegalArgumentException("TodoItem id: " + id + " not found"));
 
         item.setIsComplete(todoItem.getIsComplete());
         item.setDescription(todoItem.getDescription());
