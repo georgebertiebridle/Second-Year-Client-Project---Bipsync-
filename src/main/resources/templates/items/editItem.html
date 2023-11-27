@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Item</title>
+
+  <link th:replace="~{fragments/header :: bootstrap-css}"/>
+  <link th:replace="~{fragments/header :: css}"/>
+  <link th:replace="~{fragments/header :: bootstrap-icons}"/>
+
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css">
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: navbar}"/>
+
+<main>
+  <div class="container mt-5 p-5">
+    <h2 class="text-center">Edit Item Details</h2>
+
+    <form th:action="@{/items/update}" method="post" th:object="${item}" class="was-validated">
+      <input type="hidden" th:field="*{id}"/>
+
+      <div class="form-group">
+        <label for="item">Title:</label>
+        <input id="item" type="text" th:field="*{title}" class="form-control" required/>
+        <div class="valid-feedback">Valid.</div>
+        <div class="invalid-feedback">Please fill out this field.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description:</label>
+        <input id="description" type="text" th:field="*{description}" class="form-control" required/>
+        <div class="valid-feedback">Valid.</div>
+        <div class="invalid-feedback">Please fill out this field.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="dueDate">Due Date:</label>
+        <input id="dueDate" name="dueDate" type="date" th:field="*{dueDate}" class="form-control" required/>
+        <div class="valid-feedback">Valid.</div>
+        <div class="invalid-feedback">Invalid Email</div>
+      </div>
+
+      <div class="form-group">
+        <label id="contactsId" for="contactsId">Contacts:</label>
+        <Select type="" th:field="*{contactsId}" class="form-control" required/>
+          <option th:value="1">Ben</option>
+          <option th:value="2">Contact 2</option>
+          <option th:value="3">Contact 3</option>
+        </select>
+        <div class="valid-feedback">Valid.</div>
+        <div class="invalid-feedback">Please fill out this field.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Update Item</button>
+    </form>
+  </div>
+</main>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<div th:replace="~{fragments/footer :: footer-links}" class="mt-auto"></div>
+<div th:replace="~{fragments/footer :: bootstrap-js}"></div>
+<div th:replace="~{fragments/footer :: js}"></div>
+
+</body>
+</html>

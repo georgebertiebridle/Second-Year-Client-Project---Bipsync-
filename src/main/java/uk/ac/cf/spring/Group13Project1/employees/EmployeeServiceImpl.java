@@ -25,7 +25,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public void updateEmployee(Employee updatedEmployee) {
-        employeeDao.update(updatedEmployee);
+        employeeDao.updateEmployee(updatedEmployee);
     }
 
     @Override
@@ -36,6 +36,11 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public Item getItemById(Long id) {
         return employeeDao.getItemById(id);
+    }
+
+    @Override
+    public void updateItem(Item updatedItem) {
+        employeeDao.updateItem(updatedItem);
     }
 
     @Override
@@ -54,7 +59,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         }
 
         for (Item item : employeeItems) {
-            if (!item.getIs_complete()) {
+            if (!item.getIsComplete()) {
                 System.out.println("Isn't complete");
                 return false;
             }
