@@ -44,6 +44,12 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    public Item save(Item item){
+        employeeDao.save(item);
+        return item;
+    }
+
+    @Override
     public List<Item> getItemByEmployee(Long employeeId) {
         return employeeDao.getItemByEmployee(employeeId);
     }

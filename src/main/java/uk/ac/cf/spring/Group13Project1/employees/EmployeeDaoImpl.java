@@ -109,6 +109,8 @@ public class EmployeeDaoImpl implements EmployeeDao {
         parameters.put("title", item.getTitle());
         parameters.put("description", item.getDescription());
         parameters.put("due_date", item.getDueDate());
+        parameters.put("is_complete", item.getIsComplete());
+        parameters.put("employee_id", item.getEmployeeId());
         parameters.put("contacts_id", item.getContactsId());
 
         Number newItemId = jdbcInsert.executeAndReturnKey(parameters);
