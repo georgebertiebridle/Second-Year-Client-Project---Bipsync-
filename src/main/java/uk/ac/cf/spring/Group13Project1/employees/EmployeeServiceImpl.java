@@ -54,7 +54,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         }
 
         for (Item item : employeeItems) {
-            if (!item.getIs_complete()) {
+            if (!item.getIsComplete()) {
                 System.out.println("Isn't complete");
                 return false;
             }

@@ -6,6 +6,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.Group13Project1.employees.models.Employee;
+import uk.ac.cf.spring.Group13Project1.employees.models.Item;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,6 +59,15 @@ public class EmployeesController {
         }
         modelAndView.addObject("openEmployees", openEmployees);
         modelAndView.addObject("completeEmployees", completeEmployees);
+        return modelAndView;
+    }
+
+    @GetMapping("/item/{id}")
+    public ModelAndView getItem(@PathVariable Long id) {
+        ModelAndView modelAndView = new ModelAndView("items/viewItem");
+
+        Item item = employeeService.getItemById(id);
+        modelAndView.addObject("item", item);
         return modelAndView;
     }
 
