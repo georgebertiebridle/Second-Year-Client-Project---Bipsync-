@@ -19,7 +19,7 @@
 <div class="container mt-5 p-5">
   <h2 class="text-center">Edit Employee Details</h2>
 
-  <form th:action="@{/employees/update}" method="post" th:object="${employee}" class="was-validated">
+  <form th:action="@{/employees/update}" method="post" th:object="${employee}" class="was-validated" onsubmit="return confirm('Are you sure you want to update the information?')">
     <input type="hidden" th:field="*{id}"/>
 
     <div class="form-group">

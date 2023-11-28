@@ -2,7 +2,7 @@ package uk.ac.cf.spring.Group13Project1.employees.models;
 
 import lombok.Data;
 
-import java.util.Date;
+import java.sql.Date;
 
 
 
@@ -26,5 +26,4 @@ public class Item {
         this.employeeId = employeeId;
         this.contactsId = contactsId;
     }
-
 }

@@ -56,7 +56,7 @@ public class EmployeeDaoImpl implements EmployeeDao {
         return jdbc.query(sql, employeeRowMapper);
     }
 
-    public void update(Employee employees) {
+    public void updateEmployee(Employee employees) {
         String sql = "update employees set name = ?, role = ?, email = ?, start_date = ? where id = ?";
         System.out.println("Executing SQL query: " + sql);
 
@@ -71,6 +71,26 @@ public class EmployeeDaoImpl implements EmployeeDao {
             System.out.println("Update successful for employee with ID: " + employees.getId());
         } catch (Exception e) {
             System.err.println("Error updating employee with ID: " + employees.getId());
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
+    public void updateItem(Item items) {
+        String sql = "update items set title = ?, description = ?, due_date = ?, contacts_id = ? where id = ?";
+        System.out.println("Executing SQL query: " + sql);
+
+        try {
+            jdbc.update(sql,
+                    items.getTitle(),
+                    items.getDescription(),
+                    items.getDueDate(),
+                    items.getContactsId(),
+                    items.getId()
+            );
+            System.out.println("Update successful for item with ID: " + items.getId());
+        } catch (Exception e) {
+            System.err.println("Error updating item with ID: " + items.getId());
             e.printStackTrace();
             throw e;
         }

@@ -22,7 +22,7 @@ public class EmployeesController {
     }
 
     @GetMapping("/employees/edit/{id}")
-    public ModelAndView showEditForm(@PathVariable Long id) {
+    public ModelAndView showEditEmployeeForm(@PathVariable Long id) {
         Employee employee = employeeService.getEmployeeById(id);
 
         ModelAndView modelAndView = new ModelAndView("/employees/editEmployee");
@@ -36,6 +36,26 @@ public class EmployeesController {
         employeeService.updateEmployee(updatedEmployee);
 
         ModelAndView modelAndView = new ModelAndView("redirect:/employees/viewEmployees");
+        modelAndView.addObject("message", "Successfully updated");
+
+        return modelAndView;
+    }
+
+    @GetMapping("/items/edit/{id}")
+    public ModelAndView showEditItemForm(@PathVariable Long id) {
+        Item item = employeeService.getItemById(id);
+
+        ModelAndView modelAndView = new ModelAndView("/items/editItem");
+        modelAndView.addObject("item", item);
+
+        return modelAndView;
+    }
+
+    @PostMapping("/items/update")
+    public ModelAndView updateItem(@ModelAttribute @Valid Item updatedItem) {
+        employeeService.updateItem(updatedItem);
+
+        ModelAndView modelAndView = new ModelAndView("redirect:/employees/viewItem");
         modelAndView.addObject("message", "Successfully updated");
 
         return modelAndView;
