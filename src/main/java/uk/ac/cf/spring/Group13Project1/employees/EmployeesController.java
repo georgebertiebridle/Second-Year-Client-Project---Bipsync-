@@ -82,5 +82,14 @@ public class EmployeesController {
         return modelAndView;
     }
 
+    @GetMapping("/item/{id}")
+    public ModelAndView getItem(@PathVariable Long id) {
+        ModelAndView modelAndView = new ModelAndView("items/viewItem");
+
+        Item item = employeeService.getItemById(id);
+        modelAndView.addObject("item", item);
+        return modelAndView;
+    }
+
 
 }
