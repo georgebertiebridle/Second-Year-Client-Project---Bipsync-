@@ -2,10 +2,9 @@ package uk.ac.cf.spring.Group13Project1.employees;
 
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
-import uk.ac.cf.spring.Group13Project1.employees.models.Employee;
+import uk.ac.cf.spring.Group13Project1.models.Employee;
 
 import java.util.ArrayList;
 import java.util.List;
