@@ -2,11 +2,14 @@ package uk.ac.cf.spring.Group13Project1.employees;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
 import uk.ac.cf.spring.Group13Project1.employees.models.Employee;
 import uk.ac.cf.spring.Group13Project1.employees.models.Item;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Repository
 public class EmployeeDaoImpl implements EmployeeDao {
@@ -94,6 +97,24 @@ public class EmployeeDaoImpl implements EmployeeDao {
             e.printStackTrace();
             throw e;
         }
+    }
+
+    @Override
+    public Item save(Item item) {
+        SimpleJdbcInsert jdbcInsert = new SimpleJdbcInsert(jdbc)
+                .withTableName("items")
+                .usingGeneratedKeyColumns("id");
+
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("title", item.getTitle());
+        parameters.put("description", item.getDescription());
+        parameters.put("due_date", item.getDueDate());
+        parameters.put("contacts_id", item.getContactsId());
+
+        Number newItemId = jdbcInsert.executeAndReturnKey(parameters);
+        item.setId(newItemId.longValue());
+
+        return item;
     }
 
     public List<Item> getItems() {
