@@ -11,13 +11,13 @@ import java.util.Optional;
 @Service
 public class TodoItemService {
 
+
     @Autowired
     private TodoItemRepository todoItemRepository;
 
-    public Optional<TodoItem> getById(Long id) {
-        return todoItemRepository.findById(id);
-    }
-
+        public Optional<TodoItem> getById(Long id) {
+            return todoItemRepository.findById(id);
+        }
     public Iterable<TodoItem> getAll() {
         return todoItemRepository.findAll();
     }
