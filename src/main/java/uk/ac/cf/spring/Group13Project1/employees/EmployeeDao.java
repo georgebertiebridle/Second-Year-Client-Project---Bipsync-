@@ -14,5 +14,6 @@ public interface EmployeeDao {
     List<Item> getItemByEmployee(Long employeeId);
     void updateEmployee(Employee employees);
     void updateItem(Item item);
+    Item save(Item item);
 
 }

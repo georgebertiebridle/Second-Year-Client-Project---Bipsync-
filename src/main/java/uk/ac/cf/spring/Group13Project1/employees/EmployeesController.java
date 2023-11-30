@@ -9,6 +9,8 @@ import uk.ac.cf.spring.Group13Project1.models.Employee;
 import uk.ac.cf.spring.Group13Project1.models.Item;
 
 
+import java.sql.Date;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -62,6 +64,33 @@ public class EmployeesController {
 
         return modelAndView;
     }
+
+    @GetMapping("/items/create/{employeeId}")
+    public ModelAndView showCreateItemForm(@PathVariable Long employeeId) {
+        ModelAndView modelAndView = new ModelAndView("/items/createItem");
+        Long employee = employeeService.getEmployeeById(employeeId).getId();
+
+        modelAndView.addObject("item", new Item(0L, "", "", null, false, employee, null));
+        modelAndView.addObject("employee", employee);
+        return modelAndView;
+    }
+
+    @PostMapping("/items/create")
+    public ModelAndView createItem(@ModelAttribute("item") Item item) {
+        System.out.println("Received employeeId: " + item.getEmployeeId());
+        Long employeeId = item.getEmployeeId();
+
+        item.setEmployeeId(employeeId);
+
+        employeeService.save(item);
+
+        ModelAndView modelAndView = new ModelAndView("redirect:/employees/viewEmployees");
+        modelAndView.addObject("message", "Successfully created");
+
+        return modelAndView;
+    }
+
+
 
     @GetMapping("/employees/viewEmployees")
     public ModelAndView landing() {
