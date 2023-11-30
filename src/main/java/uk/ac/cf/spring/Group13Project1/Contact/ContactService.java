@@ -1,0 +1,9 @@
+package uk.ac.cf.spring.Group13Project1.Contact;
+
+import java.util.List;
+
+public interface ContactService {
+    List<Contact> getContacts();
+    Contact getContactByID(Long id);
+    void save(Contact Contact);
+}

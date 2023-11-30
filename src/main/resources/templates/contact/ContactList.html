@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee contact list</title>
+
+  <link th:replace="~{fragments/header :: bootstrap-css}">
+  <link th:replace="~{fragments/header :: css}">
+  <link th:replace="~{fragments/header :: bootstrap-icons}">
+
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: navbar}"/>
+
+<table  class="table table-bordered">
+  <thead>
+  <tr>
+
+    <th>Name</th>
+    <th>Role</th>
+    <th>Email</th>
+    <th>Contact number</th>
+
+  </thead>
+  <tbody>
+  <tr th:each="contact, iStat : ${contacts}">
+    <td><a th:href="@{/contact/{id} (id=${contact.id})}" th:text="${contact.name}"></a></td>
+    <td><a th:href="@{/contact/{id} (id=${contact.id})}" th:text="${contact.role}"></a></td>
+    <td><a th:href="@{/contact/{id} (id=${contact.id})}" th:text="${contact.email}"></a></td>
+    <td><a th:href="@{/contact/{id} (id=${contact.id})}" th:text="${contact.phone_number}"></a></td>
+
+    <td><a type="button" class="btn btn-primary" th:href="@{/contacts/{id} (id=${contact.id})}">View</a></td>
+    <td><a type="button" class="btn btn-primary" th:href="@{/contacts/edit/{id} (id=${contact.id})}">Edit</a></td>
+  </tbody>
+</table>
+
+<div th:replace="~{fragments/footer :: footer-links}"></div>
+<div th:replace="~{fragments/footer :: bootstrap-js}"></div>
+
+</body>
+</html>
