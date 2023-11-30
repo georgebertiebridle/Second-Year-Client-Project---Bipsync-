@@ -34,9 +34,10 @@
 
 
         <!-- Save Button -->
+        <!-- id="saveChanges" -->
         <div class="row mb-3">
             <div class="col ">
-                <button type="submit" form="checklistForm" class="btn btn-secondary float-end" id="saveChanges" disabled>Save Changes</button>
+                <button type="submit" form="checklistForm" class="btn btn-secondary float-end"  disabled>Save Changes</button>
                 <input class="d-none" value="0" id="unsavedCheckCounter"></input>
             </div>
         </div>
@@ -48,21 +49,18 @@
                 <div class="row border rounded p-2 mb-3 " th:id="checklist-row- + ${item.getId()}">
                     <div class="col">
                         <input type="hidden" th:field="*{itemList[__${status.index}__].id}" />
-                        <input th:attr="onclick=|checkItem('${item.getId()}')|" th:field="*{itemList[__${status.index}__].is_complete}" type="checkbox" class="btn-check itemCheck" th:id="checkbox- + ${item.getId()}" autocomplete="off">
+
+                        <input th:attr="onclick=|checkItem('${item.getId()}')|"  type="checkbox" th:field="*{itemList[__${status.index}__].isComplete}" class="btn-check itemCheck" th:id="checkbox- + ${item.getId()}" autocomplete="off">
                         <label class="btn btn-outline-primary" th:for="checkbox- + ${item.getId()}"><i class="bi bi-check2-square"></i></label><br>
-                    </div>
-                    <div class="col">
-                        <label for="a" class="form-label">Email address</label>
-                        <input type="text" class="form-control" id="a" th:field="*{itemList[__${status.index}__].is_complete}">
                     </div>
                     <div class="col">
                         <p th:text="${item.getTitle()}"></p>
                     </div>
                     <div class="col">
-                        <p><b>Due Date: </b><span th:text="${item.getDue_date()}"></span></p>
+                        <p><b>Due Date: </b><span th:text="${item.getDueDate()}"></span></p>
                     </div>
                     <div class="col">
-                        <a type="button" class="btn btn-primary float-end" th:href="@{item/${item.getId()}}">
+                        <a type="button" class="btn btn-primary float-end" th:href="@{../../item/__${item.getId()}__}">
                             View Details
                         </a>
                     </div>
@@ -70,13 +68,6 @@
             </div>
         </form>
         <!-- End Checklist -->
-
-        <div th:each=" x, y : ${itemForm}">
-
-            <p th:text="${x}"> </p>
-            <p th:text="${y}"> </p>
-
-        </div>
 
     </div>
 

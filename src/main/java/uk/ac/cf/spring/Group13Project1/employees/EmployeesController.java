@@ -56,7 +56,8 @@ public class EmployeesController {
     public ModelAndView updateItem(@ModelAttribute @Valid Item updatedItem) {
         employeeService.updateItem(updatedItem);
 
-        ModelAndView modelAndView = new ModelAndView("redirect:/employees/viewItem");
+        
+        ModelAndView modelAndView = new ModelAndView("redirect:/employees/viewEmployees");
         modelAndView.addObject("message", "Successfully updated");
 
         return modelAndView;

@@ -39,11 +39,11 @@ public class ChecklistController {
         return modelAndView;
     }
 
-    @PostMapping("/item/check")
-    public ModelAndView updateItem(@ModelAttribute("itemForm") ItemForm itemForm, BindingResult result) {
-        ModelAndView modelAndView = new ModelAndView("redirect:/employees/viewEmployees");
-        System.out.println(itemForm.getItemList() != null ? itemForm.getItemList().size() : "null list");
-        return modelAndView;
-    }
+//    @PostMapping("/item/check")
+//    public ModelAndView updateItem(@ModelAttribute("itemForm") ItemForm itemForm, BindingResult result) {
+//        ModelAndView modelAndView = new ModelAndView("redirect:/employees/viewEmployees");
+//        System.out.println(itemForm.getItemList() != null ? itemForm.getItemList().size() : "null list");
+//        return modelAndView;
+//    }
 
 }
