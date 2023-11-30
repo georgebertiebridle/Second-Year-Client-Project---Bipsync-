@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.Group13Project1.employees.models;
+package uk.ac.cf.spring.Group13Project1.models;
 
 import jakarta.validation.constraints.PastOrPresent;
 import lombok.Data;
