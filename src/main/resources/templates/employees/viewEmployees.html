@@ -37,10 +37,11 @@
             <p th:text="${employee.getRole()}"></p>
           </div>
           <div class="col">
-            <p><b>Start date: </b><span th:text="${employee.getStart_date()}"></span></p>
+            <p><b>Start date: </b><span th:text="${employee.getStartDate()}"></span></p>
           </div>
           <div class="col d-flex flex-row-reverse">
-            <button type="button" class="btn btn-primary">View Checklist</button>
+            <a type="button" th:href="@{/employees/checklist/__${employee.getId()}__}" class="btn btn-primary">View Checklist</a>
+            <a th:href="@{/employees/edit/{id}(id=${employee.id})}" class="btn btn-info mx-2">Edit Profile</a>
           </div>
         </div>
       </div>
@@ -69,10 +70,10 @@
             <p th:text="${employee.getRole()}"></p>
           </div>
           <div class="col">
-            <p><b>Start date: </b><span th:text="${employee.getStart_date()}"></span></p>
+            <p><b>Start date: </b><span th:text="${employee.getStartDate()}"></span></p>
           </div>
           <div class="col d-flex flex-row-reverse">
-            <button type="button" class="btn btn-secondary">View Checklist</button>
+            <a type="button" th:href="@{/employees/checklist/__${employee.getId()}__}" class="btn btn-secondary">View Checklist</a>
           </div>
         </div>
       </div>

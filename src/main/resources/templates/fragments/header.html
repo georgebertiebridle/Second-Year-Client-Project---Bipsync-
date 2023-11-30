@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5"
+<html lang="en" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
       xmlns:th="http://www.thymeleaf.org">
 <head>
   <link th:fragment="bootstrap-css"
@@ -14,9 +14,14 @@
 
   <nav class="navbar navbar-expand-lg bg-body-tertiary" th:fragment="navbar">
     <div class="container-fluid">
-      <a class="navbar-brand" href="#"><i class="bi bi-house-door-fill"></i> Bipsync </a>
+      <a class="navbar-brand" href="/employees/viewEmployees"><i class="bi bi-house-door-fill"></i> Bipsync </a>
         <div class="d-flex">
-          <a class="btn btn-danger">Logout</a>
+          <form method="post" th:action="@{/logout}">
+            <div><input class="btn btn-danger" type="submit" value="logout"/>
+              <input name="${_csrf.parameterName}"
+                     type="hidden"
+                     value="${_csrf.token}"/></div>
+          </form>
         </div>
       </div>
     </div>

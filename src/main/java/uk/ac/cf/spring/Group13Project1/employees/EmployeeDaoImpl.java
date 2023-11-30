@@ -1,128 +1,135 @@
 package uk.ac.cf.spring.Group13Project1.employees;
 
-import jakarta.annotation.PostConstruct;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.jdbc.core.support.JdbcDaoSupport;
+import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
-import uk.ac.cf.spring.Group13Project1.employees.models.Employee;
-import uk.ac.cf.spring.Group13Project1.employees.models.Item;
+import uk.ac.cf.spring.Group13Project1.models.Employee;
+import uk.ac.cf.spring.Group13Project1.models.Item;
 
-import javax.sql.DataSource;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 @Repository
-public class EmployeeDaoImpl extends JdbcDaoSupport implements EmployeeDao {
+public class EmployeeDaoImpl implements EmployeeDao {
 
-    @Autowired
-    DataSource datasource;
+    private JdbcTemplate jdbc;
+    private RowMapper<Employee> employeeRowMapper;
+    private RowMapper<Item> itemRowMapper;
 
-    @PostConstruct
-    private void initialise() {
-        setDataSource(datasource);
+
+    public EmployeeDaoImpl(JdbcTemplate aJdbc) {
+        this.jdbc = aJdbc;
+        setEmployeeRowMapper();
+        setItemRowMapper();
+    }
+    private void setEmployeeRowMapper() {
+
+        employeeRowMapper = (rs, i) -> new Employee(
+                rs.getLong("id"),
+                rs.getString("name"),
+                rs.getString("role"),
+                rs.getString("email"),
+                rs.getDate("start_date")
+
+        );
     }
 
+    private void setItemRowMapper() {
 
-    @Override
-    public List<Employee> getEmployees(){
-        String sql = "SELECT * FROM employees";
-        List<Map<String, Object>> rows = getJdbcTemplate().queryForList(sql);
-
-        List<Employee> result = new ArrayList<Employee>();
-        for(Map<String, Object> row:rows){
-            Employee employee = new Employee();
-            employee.setId((Long)row.get("id"));
-            employee.setName((String)row.get("name"));
-            employee.setRole((String)row.get("role"));
-            employee.setEmail((String)row.get("email"));
-            employee.setStart_date((Date)row.get("start_date"));
-            result.add(employee);
-        }
-
-        return result;
+        itemRowMapper = (rs, i) -> new Item(
+                rs.getLong("id"),
+                rs.getString("title"),
+                rs.getString("description"),
+                rs.getDate("due_date"),
+                rs.getBoolean("is_complete"),
+                rs.getLong("employee_id"),
+                rs.getLong("contacts_id")
+        );
     }
 
-    @Override
     public Employee getEmployeeById(Long id) {
-        String sql = "SELECT * FROM employees WHERE id = ?";
-        return (Employee) getJdbcTemplate().queryForObject(sql, new Object[]{id}, new RowMapper<Employee>(){
-            @Override
-            public Employee mapRow(ResultSet rs, int rwNumber) throws SQLException {
-                Employee employee = new Employee();
-                employee.setId(rs.getLong("id"));
-                employee.setName(rs.getString("name"));
-                employee.setRole(rs.getString("role"));
-                employee.setEmail(rs.getString("email"));
-                employee.setStart_date(rs.getDate("start_date"));
-                return employee;
-            }
-        });
+        String sql = "select * from employees where id = ?";
+        return jdbc.queryForObject(sql, employeeRowMapper, id);
+    }
+
+    public List<Employee> getEmployees() {
+        String sql = "SELECT * FROM employees";
+        return jdbc.query(sql, employeeRowMapper);
+    }
+
+    public void updateEmployee(Employee employees) {
+        String sql = "update employees set name = ?, role = ?, email = ?, start_date = ? where id = ?";
+        try {
+            jdbc.update(sql,
+                    employees.getName(),
+                    employees.getRole(),
+                    employees.getEmail(),
+                    employees.getStartDate(),
+                    employees.getId()
+            );
+            System.out.println("Update successful for employee with ID: " + employees.getId());
+        } catch (Exception e) {
+            System.err.println("Error updating employee with ID: " + employees.getId());
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
+    public void updateItem(Item items) {
+        String sql = "update items set title = ?, description = ?, due_date = ?, contacts_id = ? where id = ?";
+        System.out.println("Executing SQL query: " + sql);
+
+        try {
+            jdbc.update(sql,
+                    items.getTitle(),
+                    items.getDescription(),
+                    items.getDueDate(),
+                    items.getContactsId(),
+                    items.getId()
+            );
+            System.out.println("Update successful for item with ID: " + items.getId());
+        } catch (Exception e) {
+            System.err.println("Error updating item with ID: " + items.getId());
+            e.printStackTrace();
+            throw e;
+        }
     }
 
     @Override
+    public Item save(Item item) {
+        SimpleJdbcInsert jdbcInsert = new SimpleJdbcInsert(jdbc)
+                .withTableName("items")
+                .usingGeneratedKeyColumns("id");
+
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("title", item.getTitle());
+        parameters.put("description", item.getDescription());
+        parameters.put("due_date", item.getDueDate());
+        parameters.put("is_complete", item.getIsComplete());
+        parameters.put("employee_id", item.getEmployeeId());
+        parameters.put("contacts_id", item.getContactsId());
+
+        Number newItemId = jdbcInsert.executeAndReturnKey(parameters);
+        item.setId(newItemId.longValue());
+
+        return item;
+    }
+
     public List<Item> getItems() {
         String sql = "SELECT * FROM items";
-        List<Map<String, Object>> rows = getJdbcTemplate().queryForList(sql);
-
-        List<Item> result = new ArrayList<Item>();
-        for(Map<String, Object> row:rows){
-            Item item = new Item();
-            item.setId((Long)row.get("id"));
-            item.setTitle((String)row.get("title"));
-            item.setDescription((String)row.get("description"));
-            item.setDue_date((Date)row.get("due_date"));
-            item.setIs_complete((Boolean)row.get("is_complete"));
-            item.setEmployee_id((Long)row.get("employee_id"));
-            item.setContacts_id((Long)row.get("contacts_id"));
-            result.add(item);
-        }
-
-        return result;
+        return jdbc.query(sql, itemRowMapper);
     }
 
-    @Override
     public Item getItemById(Long id) {
-        String sql = "SELECT * FROM items WHERE id = ?";
-        return (Item) getJdbcTemplate().queryForObject(sql, new Object[]{id}, new RowMapper<Item>(){
-            @Override
-            public Item mapRow(ResultSet rs, int rwNumber) throws SQLException {
-                Item item = new Item();
-                item.setId(rs.getLong("id"));
-                item.setTitle(rs.getString("title"));
-                item.setDescription(rs.getString("description"));
-                item.setDue_date(rs.getDate("due_date"));
-                item.setIs_complete(rs.getBoolean("is_complete"));
-                item.setEmployee_id(rs.getLong("employee_id"));
-                item.setContacts_id(rs.getLong("contacts_id"));
-                return item;
-            }
-        });
+        String sql = "select * from items where id = ?";
+        return jdbc.queryForObject(sql, itemRowMapper, id);
     }
 
-    @Override
     public List<Item> getItemByEmployee(Long employeeId) {
         String sql = "SELECT * FROM items WHERE employee_id = ?";
-        List<Map<String, Object>> rows = getJdbcTemplate().queryForList(sql, new Object[]{employeeId});
-
-        List<Item> result = new ArrayList<Item>();
-        for(Map<String, Object> row:rows){
-            Item item = new Item();
-            item.setId((Long)row.get("id"));
-            item.setTitle((String)row.get("title"));
-            item.setDescription((String)row.get("description"));
-            item.setDue_date((Date)row.get("due_date"));
-            item.setIs_complete((Boolean)row.get("is_complete"));
-            item.setEmployee_id((Long)row.get("employee_id"));
-            item.setContacts_id((Long)row.get("contacts_id"));
-            result.add(item);
-        }
-
-        return result;
+        return jdbc.query(sql, itemRowMapper, employeeId);
     }
 
 }
