@@ -12,7 +12,7 @@ public interface EmployeeDao {
     List<Item> getItems();
     Item getItemById(Long id);
     List<Item> getItemByEmployee(Long employeeId);
-
-    void update(Employee employees);
+    void updateEmployee(Employee employees);
+    void updateItem(Item item);
 
 }

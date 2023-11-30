@@ -42,7 +42,7 @@ public class ChecklistController {
     @PostMapping("/item/check")
     public ModelAndView updateItem(@ModelAttribute("itemForm") ItemForm itemForm, BindingResult result) {
         ModelAndView modelAndView = new ModelAndView("redirect:/employees/viewEmployees");
-        System.out.println("Response: " + result.toString());
+        System.out.println(itemForm.getItemList() != null ? itemForm.getItemList().size() : "null list");
         return modelAndView;
     }
 

@@ -12,8 +12,4 @@ public class LoginController {
         return "/security/login";
     }
 
-    @GetMapping("/logout")
-    String logout() {
-        return "/security/login";
-    }
 }
