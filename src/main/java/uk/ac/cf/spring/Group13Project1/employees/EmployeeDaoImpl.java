@@ -4,8 +4,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
-import uk.ac.cf.spring.Group13Project1.employees.models.Employee;
-import uk.ac.cf.spring.Group13Project1.employees.models.Item;
+import uk.ac.cf.spring.Group13Project1.models.Employee;
+import uk.ac.cf.spring.Group13Project1.models.Item;
 
 import java.util.HashMap;
 import java.util.List;
@@ -61,8 +61,6 @@ public class EmployeeDaoImpl implements EmployeeDao {
 
     public void updateEmployee(Employee employees) {
         String sql = "update employees set name = ?, role = ?, email = ?, start_date = ? where id = ?";
-        System.out.println("Executing SQL query: " + sql);
-
         try {
             jdbc.update(sql,
                     employees.getName(),
