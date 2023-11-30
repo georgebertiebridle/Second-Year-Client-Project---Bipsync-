@@ -9,8 +9,12 @@ public class ContactServiceImpl implements ContactService {
 
     private ContactRepository ContactRepository;
 
+    public ContactServiceImpl(ContactRepository aContactRepository) {
+        this.ContactRepository = aContactRepository;
+    }
+
     public List<Contact> getContacts(){return ContactRepository.getContacts();}
     public Contact getContactByID(Long id){return ContactRepository.getContactbyID(id);}
-    public void save(Contact Contact){ContactRepository.save(Contact);}
+    public void save(Contact contact){ContactRepository.save(contact);}
 
 }

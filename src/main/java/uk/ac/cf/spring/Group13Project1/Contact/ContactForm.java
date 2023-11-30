@@ -18,9 +18,7 @@ public class ContactForm {
     @NotEmpty(message = "The email cannot be empty")
     @Email
     private String email;
-    @NotEmpty(message = "The phone_number cannot be empty")
-    @Min(1)
-    @Max(11)
+
     private Long phone_number;
 
     public ContactForm() {

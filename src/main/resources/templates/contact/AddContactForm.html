@@ -15,7 +15,7 @@
 
   <h1>Enter employee contact details</h1>
 
-  <form th:method="post" th:object="${Contact}">
+  <form th:action="@{/contacts}" th:method="post" th:object="${contact}">
 
     <input th:name="${_csrf.parameterName}"
            th:type="hidden"
@@ -35,7 +35,7 @@
       </div>
 
       <select class="custom-select" id="inputGroupSelect01" th:field="*{role}">
-        <option selected>Select role</option>
+          <option th:value="'unselected_role'">Select Role</option>
         <option th:value="'software_engineer'">Software Engineer</option>
         <option th:value="'product_design'">Product Design</option>
         <option th:value="'data_analyst'">Data Analyst</option>

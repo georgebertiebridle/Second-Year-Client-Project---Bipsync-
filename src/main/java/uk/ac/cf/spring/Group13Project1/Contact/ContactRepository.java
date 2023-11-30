@@ -5,7 +5,7 @@ import java.util.List;
 public interface ContactRepository {
     List<Contact> getContacts();
     Contact getContactbyID(Long id);
-    void save(Contact Contact);
+    void save(Contact contact);
 
 
 }

@@ -9,11 +9,26 @@ import java.util.List;
 @Repository
 public class ContactRepositoryImpl implements ContactRepository {
     private JdbcTemplate jdbc;
+
     private RowMapper<Contact> contactMapper;
 
     public ContactRepositoryImpl(JdbcTemplate aJdbc) {
         this.jdbc = aJdbc;
+
+        setMenuItemMapper();
     }
+
+    private void setMenuItemMapper() {
+
+        contactMapper = (rs, i) -> new Contact(
+                rs.getLong("id"),
+                rs.getString("name"),
+                rs.getString("role"),
+                rs.getString("email"),
+                rs.getLong("phone_number")
+        );
+    }
+
 
     @Override
     public List<Contact> getContacts() {
@@ -54,7 +69,6 @@ public class ContactRepositoryImpl implements ContactRepository {
                         "(name, role, email, phone_number)" +
                         " values (?,?,?,?)";
         jdbc.update(contactsInsertSql,
-                aContact.getId(),
                 aContact.getName(),
                 aContact.getRole(),
                 aContact.getEmail(),
