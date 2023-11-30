@@ -69,7 +69,7 @@ public class EmployeesController {
         Long employee = employeeService.getEmployeeById(employeeId).getId();
 
         modelAndView.addObject("item", new Item(0L, "", "", null, false, employee, null));
-        modelAndView.addObject("employeeId", employee);
+        modelAndView.addObject("employee", employee);
         return modelAndView;
     }
 

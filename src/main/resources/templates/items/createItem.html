@@ -17,7 +17,9 @@
 
 <main>
   <div class="container mt-5 p-5">
-    <h2 class="text-center">Create Item</h2>
+    <h2 class="text-center" >Create Item for: </h2>
+
+<!--display current employee-->
 
     <form th:action="@{/items/create}" method="post" th:object="${item}" class="was-validated">      <input type="hidden" th:field="*{id}"/>
       <input type="hidden" th:field="*{employeeId}"/>
