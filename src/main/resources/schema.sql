@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS items(
     id bigint auto_increment primary key,
     title varchar(50) not null,
     description varchar(75) not null,
-    due_date DATETIME not null,
+    due_date DATETIME null,
     is_complete BOOLEAN DEFAULT 0,
     employee_id BIGINT not null,
     contacts_id bigint null,

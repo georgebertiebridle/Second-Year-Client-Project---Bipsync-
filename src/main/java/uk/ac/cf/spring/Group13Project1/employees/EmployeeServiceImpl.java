@@ -2,8 +2,8 @@ package uk.ac.cf.spring.Group13Project1.employees;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import uk.ac.cf.spring.Group13Project1.employees.models.Employee;
-import uk.ac.cf.spring.Group13Project1.employees.models.Item;
+import uk.ac.cf.spring.Group13Project1.models.Employee;
+import uk.ac.cf.spring.Group13Project1.models.Item;
 
 import java.util.List;
 
@@ -41,6 +41,12 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public void updateItem(Item updatedItem) {
         employeeDao.updateItem(updatedItem);
+    }
+
+    @Override
+    public Item save(Item item){
+        employeeDao.save(item);
+        return item;
     }
 
     @Override
