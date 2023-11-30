@@ -13,7 +13,7 @@ INSERT INTO contacts (name, role, email, phone_number) VALUES
 ('Emily Davis', 'Marketing Specialist', 'emily.davis@example.com', '3456789012');
 
 -- items --
-INSERT INTO items (title, description, due_date, is_complete,employee_id, contacts_id) VALUES
+INSERT INTO items (title, description, due_date, is_complete, employee_id, contacts_id) VALUES
 ('Sign Contract', 'Review and sign the new client contract', '2023-06-01 12:00:00', 1, 1, null),
 ('Training Session', 'Attend the training session on new software', '2023-06-15 10:30:00', 1, 1, null),
 ('Photo', 'Get photo for ID card', '2023-06-15 10:30:00', 1, 2, null),

@@ -24,6 +24,11 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    public void updateEmployee(Employee updatedEmployee) {
+        employeeDao.updateEmployee(updatedEmployee);
+    }
+
+    @Override
     public List<Item> getItems() {
         return employeeDao.getItems();
     }
@@ -34,14 +39,17 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    public void updateItem(Item updatedItem) {
+        employeeDao.updateItem(updatedItem);
+    }
+
+    @Override
     public List<Item> getItemByEmployee(Long employeeId) {
         return employeeDao.getItemByEmployee(employeeId);
     }
 
     @Override
     public Boolean isChecklistComplete(Employee employee) {
-
-        System.out.println(employee.getName());
 
         List<Item> employeeItems = this.getItemByEmployee(employee.getId());
 
@@ -51,7 +59,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         }
 
         for (Item item : employeeItems) {
-            if (!item.getIs_complete()) {
+            if (!item.getIsComplete()) {
                 System.out.println("Isn't complete");
                 return false;
             }
