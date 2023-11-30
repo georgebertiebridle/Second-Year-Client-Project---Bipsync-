@@ -32,23 +32,28 @@
         </div>
         <!-- End Title Card -->
 
-        <form th:action="@{/items/update}" th:object="${itemForm}" method="POST">
-            <!-- Save Button -->
-            <div class="row mb-3">
-                <div class="col ">
-                    <button type="submit" class="btn btn-secondary float-end" id="saveChanges" disabled>Save Changes</button>
-                    <input class="d-none" value="0" id="unsavedCheckCounter"></input>
-                </div>
+
+        <!-- Save Button -->
+        <div class="row mb-3">
+            <div class="col ">
+                <button type="submit" form="checklistForm" class="btn btn-secondary float-end" id="saveChanges" disabled>Save Changes</button>
+                <input class="d-none" value="0" id="unsavedCheckCounter"></input>
             </div>
-            <!-- End Save Button -->
+        </div>
+        <!-- End Save Button -->
 
             <!-- Checklist -->
-            <div th:each="item, status : ${checklistItems}">
+        <form th:action="@{/item/check}" th:object="${itemForm}" method="post" id="checklistForm">
+            <div th:each="item, status : *{itemList}">
                 <div class="row border rounded p-2 mb-3 " th:id="checklist-row- + ${item.getId()}">
                     <div class="col">
-<!--th:field="*{itemForm[__${status.index}__].is_complete}" -->
-                        <input th:attr="onclick=|checkItem('${item.getId()}')|"  type="checkbox" class="btn-check itemCheck" th:id="checkbox- + ${item.getId()}" autocomplete="off">
+                        <input type="hidden" th:field="*{itemList[__${status.index}__].id}" />
+                        <input th:attr="onclick=|checkItem('${item.getId()}')|" th:field="*{itemList[__${status.index}__].is_complete}" type="checkbox" class="btn-check itemCheck" th:id="checkbox- + ${item.getId()}" autocomplete="off">
                         <label class="btn btn-outline-primary" th:for="checkbox- + ${item.getId()}"><i class="bi bi-check2-square"></i></label><br>
+                    </div>
+                    <div class="col">
+                        <label for="a" class="form-label">Email address</label>
+                        <input type="text" class="form-control" id="a" th:field="*{itemList[__${status.index}__].is_complete}">
                     </div>
                     <div class="col">
                         <p th:text="${item.getTitle()}"></p>
@@ -57,27 +62,9 @@
                         <p><b>Due Date: </b><span th:text="${item.getDue_date()}"></span></p>
                     </div>
                     <div class="col">
-                        <button type="button" class="btn btn-primary float-end" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                        <a type="button" class="btn btn-primary float-end" th:href="@{item/${item.getId()}}">
                             View Details
-                        </button>
-
-                        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h1 class="modal-title fs-5" id="exampleModalLabel">Do something!</h1>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <p>Description, ya ya ya wo</p>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                        <button type="button" class="btn btn-primary">Save changes</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        </a>
                     </div>
                 </div>
             </div>
