@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.Group13Project1.models.User;
 
+import java.util.List;
+
 @Controller
 public class UserController {
 
@@ -35,6 +37,25 @@ public class UserController {
         System.out.println("Exiting Registration method");
 
         return "redirect:/login"; // Redirect to the login page
+    }
+
+    @GetMapping("/userList")
+    public ModelAndView showUserList(){
+        ModelAndView modelAndView = new ModelAndView("security/userList");
+        List<User> enabledUsers = userService.getEnabledUsers();
+
+        modelAndView.addObject("users", enabledUsers);
+
+        return modelAndView;
+    }
+
+    @PostMapping("/disableUser")
+    public String disableUser(@RequestParam("userId") Long userId) {
+        System.out.println("Disabling user with ID: " + userId);
+
+        userService.disableUser(userId);
+
+        return "redirect:/userList";
     }
 
 }

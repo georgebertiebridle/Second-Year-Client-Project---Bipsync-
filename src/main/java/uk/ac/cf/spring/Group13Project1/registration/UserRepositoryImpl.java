@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 import uk.ac.cf.spring.Group13Project1.models.User;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Repository
@@ -53,5 +54,15 @@ public class UserRepositoryImpl implements UserRepository {
     public User findUserByUsername(String username){
         String sql = "select * from users where username = ?";
         return jdbc.queryForObject(sql, userItemMapper, username);
+    }
+
+    public List<User> findEnabledUsers(){
+        String sql = "select * from users where enabled = true";
+        return jdbc.query(sql, userItemMapper);
+    }
+
+    public void disableUser(Long userId){
+        String sql = "update users set enabled = false where id = ?";
+        jdbc.update(sql, userId);
     }
 }

@@ -5,6 +5,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import uk.ac.cf.spring.Group13Project1.models.User;
 
+import java.util.List;
+
 @Service
 public class UserServiceImpl implements UserService {
     private UserRepository userRepository;
@@ -32,6 +34,14 @@ public class UserServiceImpl implements UserService {
         return userRepository.findUserByUsername(username);
     }
 
+    @Override
+    public List<User> getEnabledUsers(){
+        return userRepository.findEnabledUsers();
+    }
 
+    @Override
+    public void disableUser(Long userId){
+        userRepository.disableUser(userId);
+    }
 
 }

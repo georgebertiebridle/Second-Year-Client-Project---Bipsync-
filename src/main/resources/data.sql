@@ -22,9 +22,14 @@ INSERT INTO items (title, description, due_date, is_complete,employee_id, contac
 -- roles --
 insert into roles (role_id, name) values
 (1, 'ADMIN'),
-(2, 'TEMP');
+(2, 'USER'),
+(3, 'TEMP');
 
 -- users --
-insert into users (username, password, enabled, role_id)
-values ('admin','$2a$12$M0lid7vdMoieRAuqnqcfuucSip3Ab6AkSdn.U3oBYhmFSln.wjosq', true, 1);
+insert into users (username, password, enabled, role_id) values
+('admin','$2a$12$M0lid7vdMoieRAuqnqcfuucSip3Ab6AkSdn.U3oBYhmFSln.wjosq', true, 1),
+('ben', '$2a$12$YUXhxY.N25l6sqM/vF1WHuTVlpiFSbCb9ZMg9Do4ugJkObzGmzGpW', true, 2),
+('charlotte', '$2a$12$5FEA0jVixyj4ViahxPzyq.vWtIxkLiPFRexdPLrtRVSw6FA7LOcYS', true, 2);
+
+
 # bcrypt encrypted hash

@@ -1,0 +1,42 @@
+<!-- resources/templates/security/userList.html -->
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User List</title>
+</head>
+<body>
+
+<h2>User List</h2>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Username</th>
+    <th>Enabled</th>
+    <th>Action</th>
+  </tr>
+  </thead>
+  <tbody>
+  <!-- Loop through the list of users and display information -->
+  <tr th:each="user : ${users}">
+    <td th:text="${user.id}"></td>
+    <td th:text="${user.username}"></td>
+    <td th:text="${user.enabled} ? 'Enabled' : 'Disabled'"></td>
+    <td>
+      <!-- Create a form to submit the disable action -->
+      <form th:action="@{/disableUser}" method="post">
+        <input type="hidden" th:name="userId" th:value="${user.id}"/>
+        <button type="submit">Disable</button>
+      </form>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
