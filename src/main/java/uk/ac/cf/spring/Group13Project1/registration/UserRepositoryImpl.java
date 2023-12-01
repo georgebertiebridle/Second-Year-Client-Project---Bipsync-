@@ -1,11 +1,9 @@
 package uk.ac.cf.spring.Group13Project1.registration;
 
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
-import uk.ac.cf.spring.Group13Project1.models.Employee;
 import uk.ac.cf.spring.Group13Project1.models.User;
 
 import java.util.HashMap;
@@ -52,21 +50,8 @@ public class UserRepositoryImpl implements UserRepository {
         return user;
     }
 
-//    public User findUserByUsername(String username){
-//        String sql = "select * from users where username = ?";
-//        return jdbc.queryForObject(sql, userItemMapper, username);
-//    }
-public User findUserByUsername(String username) {
-    String sql = "SELECT * FROM users WHERE username = ?";
-    try {
-        User user = jdbc.queryForObject(sql, userItemMapper, username);
-        System.out.println("Found user: " + user.getUsername() + ", assignedId: " + user.getAssignedId());
-        return user;
-    } catch (EmptyResultDataAccessException e) {
-        System.out.println("User not found for username: " + username);
-        e.printStackTrace();
-        return null; // Or throw a custom exception if preferred
+    public User findUserByUsername(String username){
+        String sql = "select * from users where username = ?";
+        return jdbc.queryForObject(sql, userItemMapper, username);
     }
-}
-
 }

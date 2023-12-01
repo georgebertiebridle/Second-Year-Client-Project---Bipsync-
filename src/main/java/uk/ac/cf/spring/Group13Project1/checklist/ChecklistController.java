@@ -1,25 +1,16 @@
 package uk.ac.cf.spring.Group13Project1.checklist;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.validation.Valid;
-import org.springframework.http.MediaType;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
+
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.Group13Project1.models.Employee;
 import uk.ac.cf.spring.Group13Project1.models.Item;
 import uk.ac.cf.spring.Group13Project1.models.ItemForm;
-import uk.ac.cf.spring.Group13Project1.models.User;
 import uk.ac.cf.spring.Group13Project1.registration.UserService;
 
 
-import java.io.BufferedReader;
-import java.io.IOException;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @RestController
 public class ChecklistController {
