@@ -24,9 +24,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(request -> request
-
                         .anyRequest().hasRole("ADMIN")
                 )
+
 
                 .formLogin(form -> form
                         .loginPage("/login")

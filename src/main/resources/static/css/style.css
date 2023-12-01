@@ -6,6 +6,11 @@
     color: #61686b !important;
 }
 
+#nav-register{
+    font-size: 1rem;
+    text-decoration: underline;
+}
+
 /* VIEW EMPLOYEES */
 .checkListTitle {
     text-decoration: none;
@@ -19,4 +24,8 @@
 }
 .rotate-chevron {
     transform: rotate(180deg);
+}
+
+.registration-bod{
+    background: white;
 }

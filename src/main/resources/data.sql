@@ -20,8 +20,9 @@ INSERT INTO items (title, description, due_date, is_complete,employee_id, contac
 ('Laptop Setup', 'Set up the new laptop for the team member', '2023-06-20 15:45:00', 0, 1, 1);
 
 -- roles --
-insert into roles (role_id, name)
-values (1, 'ADMIN');
+insert into roles (role_id, name) values
+(1, 'ADMIN'),
+(2, 'TEMP');
 
 -- users --
 insert into users (username, password, enabled, role_id)

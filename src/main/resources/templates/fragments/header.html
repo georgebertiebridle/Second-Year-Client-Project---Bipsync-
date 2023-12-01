@@ -16,6 +16,8 @@
     <div class="container-fluid">
       <a class="navbar-brand" href="/employees/viewEmployees"><i class="bi bi-house-door-fill"></i> Bipsync </a>
         <div class="d-flex">
+          <a class="navbar-brand" id="nav-register" href="/register">register-user<i class="bi bi-file-richtext"></i></a>
+
           <form method="post" th:action="@{/logout}">
             <div><input class="btn btn-danger" type="submit" value="logout"/>
               <input name="${_csrf.parameterName}"

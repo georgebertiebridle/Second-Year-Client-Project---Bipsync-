@@ -3,27 +3,34 @@ package uk.ac.cf.spring.Group13Project1.checklist;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.Group13Project1.models.Employee;
 import uk.ac.cf.spring.Group13Project1.models.Item;
 import uk.ac.cf.spring.Group13Project1.models.ItemForm;
+import uk.ac.cf.spring.Group13Project1.models.User;
+import uk.ac.cf.spring.Group13Project1.registration.UserService;
+
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @RestController
 public class ChecklistController {
 
     private final ChecklistService checklistService;
+    private UserService userService;
 
-    public ChecklistController(ChecklistService checklistService) { this.checklistService = checklistService; }
+    public ChecklistController(ChecklistService checklistService, UserService userService) {
+        this.checklistService = checklistService;
+        this.userService = userService;
+    }
 
     @GetMapping("/employees/checklist/{id}")
     public ModelAndView checklist(@PathVariable("id") Long id) {
@@ -38,6 +45,10 @@ public class ChecklistController {
 
         return modelAndView;
     }
+
+
+
+
 
 //    @PostMapping("/item/check")
 //    public ModelAndView updateItem(@ModelAttribute("itemForm") ItemForm itemForm, BindingResult result) {

@@ -1,0 +1,41 @@
+package uk.ac.cf.spring.Group13Project1.registration;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+import uk.ac.cf.spring.Group13Project1.models.User;
+
+@Controller
+public class UserController {
+
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+
+        this.userService = userService;
+    }
+
+    @GetMapping("/register")
+    public ModelAndView showRegistrationForm() {
+        System.out.println("Directing to Registration form");
+        ModelAndView modelAndView =new ModelAndView("security/registration");
+
+        modelAndView.addObject("user", new User(0L, "defaultName", "defaultPassword", true, 0L, null));
+        return modelAndView; // Return the registration form view
+    }
+
+    @PostMapping("/register")
+    public String processRegistration(User user, @RequestParam("employeeId") Long employeeId) {
+        System.out.println("Entering Registration method");
+        user.setAssignedId(employeeId);
+
+        userService.registerUser(user); // Use the service to register the user
+        System.out.println("Exiting Registration method");
+
+        return "redirect:/login"; // Redirect to the login page
+    }
+
+}
+
