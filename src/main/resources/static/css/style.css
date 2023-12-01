@@ -29,3 +29,13 @@
 .registration-bod{
     background: white;
 }
+
+/* VIEW USERS */
+.enabledRow{
+    background: deeppink;
+}
+
+table.table tr.disabledRow{
+    background-color: deeppink !important;
+    color: deeppink !important;
+}

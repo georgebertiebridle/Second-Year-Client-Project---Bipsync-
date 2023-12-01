@@ -56,6 +56,11 @@ public class UserRepositoryImpl implements UserRepository {
         return jdbc.queryForObject(sql, userItemMapper, username);
     }
 
+    public List<User> findUsers(){
+        String sql = "select * from users";
+        return jdbc.query(sql, userItemMapper);
+    }
+
     public List<User> findEnabledUsers(){
         String sql = "select * from users where enabled = true";
         return jdbc.query(sql, userItemMapper);
@@ -63,6 +68,11 @@ public class UserRepositoryImpl implements UserRepository {
 
     public void disableUser(Long userId){
         String sql = "update users set enabled = false where id = ?";
+        jdbc.update(sql, userId);
+    }
+
+    public void enableUser(Long userId){
+        String sql = "update users set enabled = true where id = ?";
         jdbc.update(sql, userId);
     }
 }

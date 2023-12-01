@@ -40,8 +40,18 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public List<User> getUsers(){
+        return userRepository.findUsers();
+    }
+
+    @Override
     public void disableUser(Long userId){
         userRepository.disableUser(userId);
+    }
+
+    @Override
+    public void enableUser(Long userId){
+        userRepository.enableUser(userId);
     }
 
 }

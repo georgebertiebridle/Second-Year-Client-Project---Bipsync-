@@ -9,5 +9,7 @@ public interface UserRepository {
     User save(User user);
     User findUserByUsername(String username);
     List<User> findEnabledUsers();
+    List<User> findUsers();
     void disableUser(Long userId);
+    void enableUser(Long userId);
 }

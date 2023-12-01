@@ -42,7 +42,7 @@ public class UserController {
     @GetMapping("/userList")
     public ModelAndView showUserList(){
         ModelAndView modelAndView = new ModelAndView("security/userList");
-        List<User> enabledUsers = userService.getEnabledUsers();
+        List<User> enabledUsers = userService.getUsers();
 
         modelAndView.addObject("users", enabledUsers);
 
@@ -54,6 +54,15 @@ public class UserController {
         System.out.println("Disabling user with ID: " + userId);
 
         userService.disableUser(userId);
+
+        return "redirect:/userList";
+    }
+
+    @PostMapping("/enableUser")
+    public String enableUser(@RequestParam("userId") Long userId) {
+        System.out.println("Enabling user with ID: " + userId);
+
+        userService.enableUser(userId);
 
         return "redirect:/userList";
     }
