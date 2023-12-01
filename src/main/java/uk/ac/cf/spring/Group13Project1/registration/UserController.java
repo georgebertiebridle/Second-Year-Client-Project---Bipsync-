@@ -36,7 +36,7 @@ public class UserController {
         userService.registerUser(user); // Use the service to register the user
         System.out.println("Exiting Registration method");
 
-        return "redirect:/login"; // Redirect to the login page
+        return "redirect:/userList"; // Redirect to the login page
     }
 
     @GetMapping("/userList")

@@ -51,9 +51,14 @@
       </tbody>
     </table>
 
-  <div th:replace="~{fragments/footer :: footer-links}" class="mt-auto"></div>
-  <div th:replace="~{fragments/footer :: bootstrap-js}"></div>
-  <div th:replace="~{fragments/footer :: js}"></div>
+  <div>
+    <a th:href="@{/register}" class="btn btn-primary">Register User</a>
+  </div>
+
 </div>
 </body>
+
+<div th:replace="~{fragments/footer :: footer-links}" class="mt-auto"></div>
+<div th:replace="~{fragments/footer :: bootstrap-js}"></div>
+<div th:replace="~{fragments/footer :: js}"></div>
 </html>

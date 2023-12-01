@@ -57,7 +57,7 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     public List<User> findUsers(){
-        String sql = "select * from users";
+        String sql = "select * from users where role_id != 1";
         return jdbc.query(sql, userItemMapper);
     }
 
