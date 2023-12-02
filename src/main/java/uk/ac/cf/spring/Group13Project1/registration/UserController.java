@@ -29,14 +29,13 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public String processRegistration(User user, @RequestParam("employeeId") Long employeeId) {
+    public String processRegistration(User user) {
         System.out.println("Entering Registration method");
-        user.setAssignedId(employeeId);
 
-        userService.registerUser(user); // Use the service to register the user
+        userService.registerUser(user);
         System.out.println("Exiting Registration method");
 
-        return "redirect:/userList"; // Redirect to the login page
+        return "redirect:/userList";
     }
 
     @GetMapping("/userList")
@@ -63,6 +62,15 @@ public class UserController {
         System.out.println("Enabling user with ID: " + userId);
 
         userService.enableUser(userId);
+
+        return "redirect:/userList";
+    }
+
+    @PostMapping("/deleteUser")
+    public String deleteUser(@RequestParam("userId") Long userId) {
+        System.out.println("Deleting user with ID: " + userId);
+
+        userService.deleteUser(userId);
 
         return "redirect:/userList";
     }

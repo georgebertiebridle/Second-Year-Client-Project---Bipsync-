@@ -75,4 +75,9 @@ public class UserRepositoryImpl implements UserRepository {
         String sql = "update users set enabled = true where id = ?";
         jdbc.update(sql, userId);
     }
+
+    public void deleteUser(Long userId){
+        String sql = "delete from users where id = ?";
+        jdbc.update(sql, userId);
+    }
 }

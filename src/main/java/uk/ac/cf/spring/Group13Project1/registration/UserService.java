@@ -11,5 +11,6 @@ public interface UserService {
     List<User> getUsers();
     void disableUser(Long userId);
     void enableUser(Long userId);
+    void deleteUser(Long userId);
 
 }

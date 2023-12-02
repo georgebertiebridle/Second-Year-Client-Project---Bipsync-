@@ -12,4 +12,5 @@ public interface UserRepository {
     List<User> findUsers();
     void disableUser(Long userId);
     void enableUser(Long userId);
+    void deleteUser(Long userId);
 }

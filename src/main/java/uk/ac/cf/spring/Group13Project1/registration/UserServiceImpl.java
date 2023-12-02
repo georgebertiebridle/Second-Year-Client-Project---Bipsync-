@@ -54,4 +54,9 @@ public class UserServiceImpl implements UserService {
         userRepository.enableUser(userId);
     }
 
+    @Override
+    public void deleteUser(Long userId){
+        userRepository.deleteUser(userId);
+    }
+
 }
