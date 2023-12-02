@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.Group13Project1.employees;
+package uk.ac.cf.spring.Group13Project1.Repositories;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -102,7 +102,6 @@ public class EmployeeDaoImpl implements EmployeeDao {
         SimpleJdbcInsert jdbcInsert = new SimpleJdbcInsert(jdbc)
                 .withTableName("items")
                 .usingGeneratedKeyColumns("id");
-
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("title", item.getTitle());
         parameters.put("description", item.getDescription());
@@ -110,10 +109,8 @@ public class EmployeeDaoImpl implements EmployeeDao {
         parameters.put("is_complete", item.getIsComplete());
         parameters.put("employee_id", item.getEmployeeId());
         parameters.put("contacts_id", item.getContactsId());
-
         Number newItemId = jdbcInsert.executeAndReturnKey(parameters);
         item.setId(newItemId.longValue());
-
         return item;
     }
 

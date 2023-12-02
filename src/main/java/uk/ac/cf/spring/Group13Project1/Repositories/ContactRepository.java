@@ -1,4 +1,6 @@
-package uk.ac.cf.spring.Group13Project1.Contact;
+package uk.ac.cf.spring.Group13Project1.Repositories;
+
+import uk.ac.cf.spring.Group13Project1.models.Contact;
 
 import java.util.List;
 

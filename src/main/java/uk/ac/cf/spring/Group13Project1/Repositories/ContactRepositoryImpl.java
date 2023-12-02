@@ -1,8 +1,9 @@
-package uk.ac.cf.spring.Group13Project1.Contact;
+package uk.ac.cf.spring.Group13Project1.Repositories;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
+import uk.ac.cf.spring.Group13Project1.models.Contact;
 
 import java.util.List;
 
@@ -14,12 +15,10 @@ public class ContactRepositoryImpl implements ContactRepository {
 
     public ContactRepositoryImpl(JdbcTemplate aJdbc) {
         this.jdbc = aJdbc;
-
         setMenuItemMapper();
     }
 
     private void setMenuItemMapper() {
-
         contactMapper = (rs, i) -> new Contact(
                 rs.getLong("id"),
                 rs.getString("name"),

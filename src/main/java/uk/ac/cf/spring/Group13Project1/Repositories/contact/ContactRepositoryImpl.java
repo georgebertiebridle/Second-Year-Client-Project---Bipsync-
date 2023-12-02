@@ -1,0 +1,65 @@
+package uk.ac.cf.spring.Group13Project1.Repositories.contact;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+import uk.ac.cf.spring.Group13Project1.models.Contact;
+
+import java.util.List;
+
+public class ContactRepositoryImpl implements ContactRepository{
+
+    private JdbcTemplate jdbc;
+
+    private RowMapper<Contact> contactRowMapper;
+
+    public ContactRepositoryImpl(JdbcTemplate aJdbc) {
+        this.jdbc = aJdbc;
+        setContactRowMapper();
+    }
+
+    private void setContactRowMapper() {
+        contactRowMapper = (rs, i) -> new Contact(
+                rs.getLong("id"),
+                rs.getString("name"),
+                rs.getString("role"),
+                rs.getString("email"),
+                rs.getLong("phone_number")
+        );
+    }
+
+    public List<Contact> getContacts() {
+        String sql = "select * from contacts";
+        return jdbc.query(sql, contactRowMapper);
+    }
+
+    public Contact getContactByID(Long id) {
+        String sql = "select * from contacts where id = ?";
+        return jdbc.queryForObject(sql, contactRowMapper, id);
+    }
+
+    private void update(Contact contact) {
+        String contactsInsertSql =
+                "update contacts set name = ?, set role = ?, set email = ?, set phone_number = ?, where id = ?";
+        jdbc.update(contactsInsertSql,
+                contact.getId(),
+                contact.getName(),
+                contact.getRole(),
+                contact.getEmail(),
+                contact.getPhone_number()
+        );
+    }
+
+    public void saveContact(Contact contact) {
+        String contactsInsertSql =
+                "insert into contacts " +
+                        "(name, role, email, phone_number)" +
+                        " values (?,?,?,?)";
+        jdbc.update(contactsInsertSql,
+                contact.getName(),
+                contact.getRole(),
+                contact.getEmail(),
+                contact.getPhone_number()
+        );
+    }
+
+}

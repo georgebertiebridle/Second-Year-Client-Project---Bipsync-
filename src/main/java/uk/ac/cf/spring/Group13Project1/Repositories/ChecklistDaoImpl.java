@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.Group13Project1.checklist;
+package uk.ac.cf.spring.Group13Project1.Repositories;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
