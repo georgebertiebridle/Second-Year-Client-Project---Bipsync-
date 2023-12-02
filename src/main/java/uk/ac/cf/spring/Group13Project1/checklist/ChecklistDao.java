@@ -9,7 +9,7 @@ import java.util.List;
 public interface ChecklistDao {
 
     List<Item> getItemsByEmployee(Long employeeId);
+    void updateItem(Item item);
 
     Employee getEmployeeById(Long id);
-
 }

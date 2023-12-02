@@ -22,4 +22,10 @@ public class ChecklistServiceImpl implements ChecklistService {
     @Override
     public Employee getEmployeeById(Long id) { return checklistDao.getEmployeeById(id); }
 
+    @Override
+    public void updateItem(Item updatedItem) {
+        checklistDao.updateItem(updatedItem);
+    }
+
+
 }

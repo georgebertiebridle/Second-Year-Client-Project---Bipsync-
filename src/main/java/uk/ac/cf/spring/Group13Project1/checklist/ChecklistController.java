@@ -1,22 +1,13 @@
 package uk.ac.cf.spring.Group13Project1.checklist;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.validation.Valid;
-import org.springframework.http.MediaType;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.Group13Project1.models.Employee;
 import uk.ac.cf.spring.Group13Project1.models.Item;
 import uk.ac.cf.spring.Group13Project1.models.ItemForm;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 @RestController
 public class ChecklistController {
@@ -32,18 +23,19 @@ public class ChecklistController {
         Employee employee = checklistService.getEmployeeById(id);
         ItemForm itemForm = new ItemForm();
         itemForm.setItemList(checklistItems);
-//        modelAndView.addObject("checklistItems", checklistItems);
         modelAndView.addObject("employee", employee);
         modelAndView.addObject("itemForm", itemForm);
-
         return modelAndView;
     }
 
-//    @PostMapping("/item/check")
-//    public ModelAndView updateItem(@ModelAttribute("itemForm") ItemForm itemForm, BindingResult result) {
-//        ModelAndView modelAndView = new ModelAndView("redirect:/employees/viewEmployees");
-//        System.out.println(itemForm.getItemList() != null ? itemForm.getItemList().size() : "null list");
-//        return modelAndView;
-//    }
+    @PostMapping("/item/check")
+    public ModelAndView updateItem(@ModelAttribute("itemForm") ItemForm itemForm) {
+        ModelAndView modelAndView = new ModelAndView("redirect:/employees/viewEmployees");
+        List<Item> itemList = itemForm.getItemList();
+        for (Item item : itemList) {
+            checklistService.updateItem(item);
+        }
+        return modelAndView;
+    }
 
 }

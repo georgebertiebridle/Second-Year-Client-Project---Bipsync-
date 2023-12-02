@@ -54,4 +54,21 @@ public class ChecklistDaoImpl implements ChecklistDao{
         return jdbc.query(sql, itemRowMapper, employeeId);
     }
 
+    public void updateItem(Item items) {
+        String sql = "update items set title = ?, description = ?, due_date = ?, contacts_id = ? where id = ?";
+        try {
+            jdbc.update(sql,
+                    items.getTitle(),
+                    items.getDescription(),
+                    items.getDueDate(),
+                    items.getContactsId(),
+                    items.getId()
+            );
+        } catch (Exception e) {
+            System.err.println("Error updating item with ID: " + items.getId());
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
 }
