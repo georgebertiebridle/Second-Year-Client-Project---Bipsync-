@@ -16,8 +16,9 @@
     <div class="container-fluid">
       <a class="navbar-brand" href="/employees/viewEmployees"><i class="bi bi-house-door-fill"></i> Bipsync </a>
         <div class="d-flex">
-          <a class="navbar-brand" href="/userList"> Users List <i class="bi bi-people"></i></a>
-
+          <div sec:authorize="hasRole('ROLE_ADMIN')">
+            <a class="btn btn-primary mx-2" id="userList" href="/userList"> Manage Staff <i class="bi bi-people"></i></a>
+          </div>
           <form method="post" th:action="@{/logout}">
             <div><input class="btn btn-danger" type="submit" value="logout"/>
               <input name="${_csrf.parameterName}"
