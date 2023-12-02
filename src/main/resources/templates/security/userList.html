@@ -31,7 +31,7 @@
       </thead>
       <tbody>
 
-      <tr th:each="user : ${users}" th:class="${user.enabled} ? 'enabledRow' : 'disabledRow'">
+      <tr th:each="user : ${users}">
         <td th:text="${user.id}"></td>
         <td th:text="${user.username}"></td>
         <td th:text="${user.enabled} ? 'Enabled' : 'Disabled'"></td>
