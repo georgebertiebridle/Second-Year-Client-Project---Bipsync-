@@ -2,10 +2,12 @@ package uk.ac.cf.spring.Group13Project1.Repositories.contact;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.stereotype.Repository;
 import uk.ac.cf.spring.Group13Project1.models.Contact;
 
 import java.util.List;
 
+@Repository
 public class ContactRepositoryImpl implements ContactRepository{
 
     private JdbcTemplate jdbc;

@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.Group13Project1.contact;
+package uk.ac.cf.spring.Group13Project1.models;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
