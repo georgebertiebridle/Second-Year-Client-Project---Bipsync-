@@ -25,17 +25,15 @@ public class ChecklistController {
 
     public ChecklistController(ChecklistService checklistService) { this.checklistService = checklistService; }
 
-    @GetMapping("/employees/checklist/{id}")
+    @GetMapping("/employees/{id}/checklist")
     public ModelAndView checklist(@PathVariable("id") Long id) {
         ModelAndView modelAndView = new ModelAndView("checklist/viewChecklist");
         List<Item> checklistItems = checklistService.getItemsByEmployee(id);
         Employee employee = checklistService.getEmployeeById(id);
         ItemForm itemForm = new ItemForm();
         itemForm.setItemList(checklistItems);
-//        modelAndView.addObject("checklistItems", checklistItems);
         modelAndView.addObject("employee", employee);
         modelAndView.addObject("itemForm", itemForm);
-
         return modelAndView;
     }
 
