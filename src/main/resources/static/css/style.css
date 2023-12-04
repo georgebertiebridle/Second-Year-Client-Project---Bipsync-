@@ -6,6 +6,10 @@
     color: #61686b !important;
 }
 
+#userList{
+    font-size: 1rem;
+}
+
 /* VIEW EMPLOYEES */
 .checkListTitle {
     text-decoration: none;
@@ -20,3 +24,8 @@
 .rotate-chevron {
     transform: rotate(180deg);
 }
+
+.registration-bod{
+    background: white;
+}
+
