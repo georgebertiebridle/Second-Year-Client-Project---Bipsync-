@@ -64,7 +64,7 @@ public class ItemRepositoryImpl implements ItemRepository {
         return item;
     }
     public void updateItem(Item item) {
-        String sql = "update items set title = ?, description = ?, due_date = ?, contacts_id = ? where id = ?";
+        String sql = "update items set title = ?, description = ?, due_date = ?, contacts_id = ?, is_complete = ?, employee_id = ? where id = ?";
         System.out.println("Executing SQL query: " + sql);
         try {
             jdbc.update(sql,
@@ -72,6 +72,8 @@ public class ItemRepositoryImpl implements ItemRepository {
                     item.getDescription(),
                     item.getDueDate(),
                     item.getContactsId(),
+                    item.getIsComplete(),
+                    item.getEmployeeId(),
                     item.getId()
             );
         } catch (Exception e) {

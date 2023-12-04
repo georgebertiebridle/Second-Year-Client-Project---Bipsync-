@@ -31,5 +31,10 @@ public class ChecklistServiceImpl implements ChecklistService {
         itemRepository.updateItem(updatedItem);
     }
 
+    @Override
+    public Item getItemById(Long id) {
+        return itemRepository.getItemById(id);
+    }
+
 
 }

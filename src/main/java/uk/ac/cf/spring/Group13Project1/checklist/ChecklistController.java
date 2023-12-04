@@ -28,12 +28,15 @@ public class ChecklistController {
         return modelAndView;
     }
 
-    @PostMapping("/item/check")
+    @PostMapping("/items/check")
     public ModelAndView updateItem(@ModelAttribute("itemForm") ItemForm itemForm) {
         ModelAndView modelAndView = new ModelAndView("redirect:/employees");
         List<Item> itemList = itemForm.getItemList();
         for (Item item : itemList) {
             checklistService.updateItem(item);
+            Item update = checklistService.getItemById(item.getId());
+            System.out.println("PI: " + item.toString());
+            System.out.println("DB: " + update.toString());
         }
         return modelAndView;
     }

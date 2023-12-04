@@ -12,4 +12,6 @@ public interface ChecklistService {
 
     Employee getEmployeeById(Long id);
 
+    Item getItemById(Long id);
+
 }
