@@ -16,7 +16,7 @@ public class ChecklistController {
 
     public ChecklistController(ChecklistService checklistService) { this.checklistService = checklistService; }
 
-    @GetMapping("/employees/checklist/{id}")
+    @GetMapping("/employees/{id}/checklist")
     public ModelAndView checklist(@PathVariable("id") Long id) {
         ModelAndView modelAndView = new ModelAndView("checklist/viewChecklist");
         List<Item> checklistItems = checklistService.getItemsByEmployee(id);

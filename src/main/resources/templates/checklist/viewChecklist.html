@@ -27,16 +27,20 @@
                 <p><b>Start date:</b><span th:text="${employee.getStartDate()}"></span></p>
             </div>
             <div class="col">
-                <button type="button" class="btn btn-warning float-end">Edit</button>
+                <a th:href="@{/employees/__${employee.getId()}__/update}" class="btn btn-warning float-end">Edit Profile</a>
             </div>
         </div>
         <!-- End Title Card -->
 
 
         <!-- Save Button -->
+        <!-- id="saveChanges" -->
         <div class="row mb-3">
-            <div class="col ">
-                <button type="submit" form="checklistForm" class="btn btn-secondary float-end" id="saveChanges"s  disabled>Save Changes</button>
+            <div class="col">
+                <a type="button" class="btn btn-primary float-end ms-1" th:href="@{/items/create/__${employee.getId()}__}">
+                    Create Item
+                </a>
+                <button type="submit" form="checklistForm" class="btn btn-secondary float-end"  disabled>Save Changes</button>
                 <input class="d-none" value="0" id="unsavedCheckCounter"></input>
             </div>
         </div>
@@ -47,14 +51,10 @@
             <div th:each="item, status : *{itemList}">
                 <div class="row border rounded p-2 mb-3 " th:id="checklist-row- + ${item.getId()}">
                     <div class="col">
-                        <input type="hidden" th:field="*{itemList[__${status.index}__].id}"/>
-                        <input type="hidden" th:field="*{itemList[__${status.index}__].title}"/>
-                        <input type="hidden" th:field="*{itemList[__${status.index}__].description}"/>
-                        <input type="hidden" th:field="*{itemList[__${status.index}__].dueDate}"/>
-                        <input type="hidden" th:field="*{itemList[__${status.index}__].employeeId}"/>
-                        <input type="hidden" th:field="*{itemList[__${status.index}__].contactsId}"/>
+                        <input type="hidden" th:field="*{itemList[__${status.index}__].id}" />
+
                         <input th:attr="onclick=|checkItem('${item.getId()}')|"  type="checkbox" th:field="*{itemList[__${status.index}__].isComplete}" class="btn-check itemCheck" th:id="checkbox- + ${item.getId()}" autocomplete="off">
-                        <label class="btn btn-outline-primary" th:id="checkbox-label- + ${item.getId()}" th:for="checkbox- + ${item.getId()}"><i class="bi bi-check2-square"></i></label><br>
+                        <label class="btn btn-outline-primary" th:for="checkbox- + ${item.getId()}"><i class="bi bi-check2-square"></i></label><br>
                     </div>
                     <div class="col">
                         <p th:text="${item.getTitle()}"></p>

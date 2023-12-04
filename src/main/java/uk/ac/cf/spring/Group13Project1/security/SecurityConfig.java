@@ -17,7 +17,6 @@ import javax.sql.DataSource;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-
     @Autowired
     private DataSource dataSource;
 
@@ -32,7 +31,7 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/login")
                         .permitAll()
-                        .defaultSuccessUrl("/employees/viewEmployees", true)
+                        .defaultSuccessUrl("/employees", true)
                 )
 
                 .logout((l) -> l.permitAll().logoutSuccessUrl("/login"));
@@ -58,5 +57,4 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-
 }
