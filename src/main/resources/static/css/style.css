@@ -6,6 +6,10 @@
     color: #61686b !important;
 }
 
+#userList{
+    font-size: 1rem;
+}
+
 /* VIEW EMPLOYEES */
 .checkListTitle {
     text-decoration: none;
@@ -21,8 +25,7 @@
     transform: rotate(180deg);
 }
 
-.oog {
-    background-color: green !important;
-    border: solid 2px green !important;
-    padding: 400px !important;
+.registration-bod{
+    background: white;
 }
+

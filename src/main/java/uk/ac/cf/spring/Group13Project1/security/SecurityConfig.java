@@ -25,8 +25,14 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(request -> request
 
-                        .anyRequest().hasRole("ADMIN")
+                        .requestMatchers("userList").hasRole("ADMIN")
+                        .requestMatchers("register").hasRole("ADMIN")
+                        .requestMatchers("employees/**").hasAnyRole("ADMIN", "USER")
+                        .requestMatchers("item/**").hasAnyRole("ADMIN", "USER")
+                        .requestMatchers("items/**").hasAnyRole("ADMIN", "USER")
+                        .anyRequest().authenticated()
                 )
+
 
                 .formLogin(form -> form
                         .loginPage("/login")
@@ -35,7 +41,6 @@ public class SecurityConfig {
                 )
 
                 .logout((l) -> l.permitAll().logoutSuccessUrl("/login"));
-
 
         return http.build();
 
