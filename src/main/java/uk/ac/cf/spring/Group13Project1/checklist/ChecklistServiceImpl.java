@@ -28,7 +28,7 @@ public class ChecklistServiceImpl implements ChecklistService {
 
     @Override
     public void updateItem(Item updatedItem) {
-        checklistDao.updateItem(updatedItem);
+        itemRepository.updateItem(updatedItem);
     }
 
 
