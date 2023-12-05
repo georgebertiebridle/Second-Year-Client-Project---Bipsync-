@@ -37,7 +37,7 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/login")
                         .permitAll()
-                        .defaultSuccessUrl("/employees/viewEmployees", true)
+                        .defaultSuccessUrl("/employees", true)
                 )
 
                 .logout((l) -> l.permitAll().logoutSuccessUrl("/login"));

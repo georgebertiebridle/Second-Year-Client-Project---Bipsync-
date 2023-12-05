@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.Group13Project1.Contact;
+package uk.ac.cf.spring.Group13Project1.contact;
 
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -10,6 +10,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
+import uk.ac.cf.spring.Group13Project1.models.Contact;
+import uk.ac.cf.spring.Group13Project1.models.ContactForm;
 
 import java.util.List;
 
@@ -39,7 +41,7 @@ public class ContactController {
         return modelAndView;
     }
 
-    @GetMapping("/contacts/add")
+    @GetMapping("/contacts/create")
     public ModelAndView addContact() {
         ModelAndView modelAndView = new ModelAndView("contact/AddContactForm");
         ContactForm emptyContactForm = new ContactForm();
@@ -47,9 +49,23 @@ public class ContactController {
         return modelAndView;
     }
 
-    @PostMapping({"/contacts","/contacts/edit/{id}"})
-    public ModelAndView addContact(@PathVariable(value = "id", required = false) Long id, @Valid @ModelAttribute("contact") ContactForm Contact, BindingResult bindingResult, Model model) {
+    @GetMapping("/contacts/{id}/edit")
+    public ModelAndView editContact(@PathVariable("id") Long id) {
+        ModelAndView modelAndView = new ModelAndView("contact/AddContactForm");
 
+        Contact contactToUpdate = ContactService.getContactByID(id);
+
+        ContactForm contactForm = new ContactForm(contactToUpdate.getId(),contactToUpdate.getName(),contactToUpdate.getRole(),contactToUpdate.getEmail(),contactToUpdate.getPhone_number());
+
+        modelAndView.addObject("contact", contactForm);
+        return modelAndView;
+    }
+
+    @PostMapping({"/contacts","/contacts/{id}/edit"})
+    public ModelAndView addContact(@PathVariable(value = "id", required = false) Long id,
+                                   @Valid @ModelAttribute("contact") ContactForm Contact,
+                                   BindingResult bindingResult,
+                                   Model model) {
         if (bindingResult.hasErrors()) {
             ModelAndView modelAndView = new ModelAndView("contact/AddContactForm", model.asMap());
             return modelAndView;
@@ -61,16 +77,6 @@ public class ContactController {
         }
     }
 
-    @GetMapping("/contacts/edit/{id}")
-    public ModelAndView editContact(@PathVariable("id") Long id) {
-        ModelAndView modelAndView = new ModelAndView("contact/AddContactForm");
 
-        Contact contactToUpdate = ContactService.getContactByID(id);
-
-        ContactForm contactForm = new ContactForm(contactToUpdate.getId(),contactToUpdate.getName(),contactToUpdate.getRole(),contactToUpdate.getEmail(),contactToUpdate.getPhone_number());
-
-        modelAndView.addObject("contact", contactForm);
-        return modelAndView;
-    }
 
 }

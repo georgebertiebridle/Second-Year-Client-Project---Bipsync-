@@ -1,26 +1,26 @@
-package uk.ac.cf.spring.Group13Project1.Contact;
+package uk.ac.cf.spring.Group13Project1.Repositories.contact;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
+import uk.ac.cf.spring.Group13Project1.models.Contact;
 
 import java.util.List;
 
 @Repository
-public class ContactRepositoryImpl implements ContactRepository {
+public class ContactRepositoryImpl implements ContactRepository{
+
     private JdbcTemplate jdbc;
 
-    private RowMapper<Contact> contactMapper;
+    private RowMapper<Contact> contactRowMapper;
 
     public ContactRepositoryImpl(JdbcTemplate aJdbc) {
         this.jdbc = aJdbc;
-
-        setMenuItemMapper();
+        setContactRowMapper();
     }
 
-    private void setMenuItemMapper() {
-
-        contactMapper = (rs, i) -> new Contact(
+    private void setContactRowMapper() {
+        contactRowMapper = (rs, i) -> new Contact(
                 rs.getLong("id"),
                 rs.getString("name"),
                 rs.getString("role"),
@@ -29,50 +29,39 @@ public class ContactRepositoryImpl implements ContactRepository {
         );
     }
 
-
-    @Override
     public List<Contact> getContacts() {
         String sql = "select * from contacts";
-        return jdbc.query(sql, contactMapper);
+        return jdbc.query(sql, contactRowMapper);
     }
 
-    @Override
-    public Contact getContactbyID(Long id) {
+    public Contact getContactByID(Long id) {
         String sql = "select * from contacts where id = ?";
-        return jdbc.queryForObject(sql, contactMapper, id);
+        return jdbc.queryForObject(sql, contactRowMapper, id);
     }
 
-    @Override
-    public void save(Contact aContact) {
-        if (aContact.isNew()) {
-            insert(aContact);
-        } else {
-            update(aContact);
-        }
-    }
-
-    private void update(Contact aContact) {
+    private void update(Contact contact) {
         String contactsInsertSql =
                 "update contacts set name = ?, set role = ?, set email = ?, set phone_number = ?, where id = ?";
         jdbc.update(contactsInsertSql,
-                aContact.getId(),
-                aContact.getName(),
-                aContact.getRole(),
-                aContact.getEmail(),
-                aContact.getPhone_number()
+                contact.getId(),
+                contact.getName(),
+                contact.getRole(),
+                contact.getEmail(),
+                contact.getPhone_number()
         );
     }
 
-    private void insert(Contact aContact) {
+    public void saveContact(Contact contact) {
         String contactsInsertSql =
                 "insert into contacts " +
                         "(name, role, email, phone_number)" +
                         " values (?,?,?,?)";
         jdbc.update(contactsInsertSql,
-                aContact.getName(),
-                aContact.getRole(),
-                aContact.getEmail(),
-                aContact.getPhone_number()
+                contact.getName(),
+                contact.getRole(),
+                contact.getEmail(),
+                contact.getPhone_number()
         );
     }
+
 }

@@ -1,9 +1,7 @@
-package uk.ac.cf.spring.Group13Project1.Contact;
+package uk.ac.cf.spring.Group13Project1.models;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-
-import java.util.Date;
 
 @Data
 @AllArgsConstructor

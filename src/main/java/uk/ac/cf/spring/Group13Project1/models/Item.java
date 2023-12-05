@@ -4,8 +4,6 @@ import lombok.Data;
 
 import java.sql.Date;
 
-
-
 @Data
 public class Item {
 
@@ -16,6 +14,8 @@ public class Item {
     private Boolean isComplete;
     private Long employeeId;
     private Long contactsId;
+
+    public Item() {}
 
     public Item(Long id, String title, String description, Date dueDate, Boolean isComplete, Long employeeId, Long contactsId) {
         this.id = id;

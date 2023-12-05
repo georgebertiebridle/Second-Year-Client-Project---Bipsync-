@@ -8,7 +8,10 @@ import java.util.List;
 public interface ChecklistService {
 
     List<Item> getItemsByEmployee(Long employeeId);
+    void updateItem(Item item);
 
     Employee getEmployeeById(Long id);
+
+    Item getItemById(Long id);
 
 }

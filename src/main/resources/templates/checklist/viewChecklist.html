@@ -11,51 +11,64 @@
 </head>
 <body>
 
-    <div th:replace="~{fragments/header :: navbar}"/>
+<div th:replace="~{fragments/header :: navbar}"/>
 
-    <div class="container">
+<div class="container">
 
-        <!-- Title Card -->
-        <div class="row border border-2 rounded checkListTitle p-2 mt-3 mb-3">
-            <div class="col">
-                <h2 th:text="${employee.getName()}"></h2>
-            </div>
-            <div class="col d-flex justify-content-center align-items-center">
-                <p class="d-flex align-items-center"><b>Role:</b><span th:text="${employee.getRole()}"></span></p>
-            </div>
-            <div class="col d-flex justify-content-center align-items-center">
-                <p><b>Start date:</b><span th:text="${employee.getStartDate()}"></span></p>
-            </div>
-            <div class="col">
-                <button type="button" class="btn btn-warning float-end">Edit</button>
-            </div>
+    <!-- Title Card -->
+    <div class="row border border-2 rounded checkListTitle p-2 mt-3 mb-3">
+        <div class="col">
+            <h2 th:text="${employee.getName()}"></h2>
         </div>
-        <!-- End Title Card -->
-
-
-        <!-- Save Button -->
-        <!-- id="saveChanges" -->
-        <div class="row mb-3">
-            <div class="col">
-                <a type="button" class="btn btn-primary float-end ms-1" th:href="@{/items/create/__${employee.getId()}__}">
-                    Create Item
-                </a>
-
-                <button type="submit" form="checklistForm" class="btn btn-secondary float-end"  disabled>Save Changes</button>
-                <input class="d-none" value="0" id="unsavedCheckCounter"></input>
-            </div>
+        <div class="col d-flex justify-content-center align-items-center">
+            <p class="d-flex align-items-center"><b>Role:</b><span th:text="${employee.getRole()}"></span></p>
         </div>
-        <!-- End Save Button -->
+        <div class="col d-flex justify-content-center align-items-center">
+            <p><b>Start date:</b><span th:text="${employee.getStartDate()}"></span></p>
+        </div>
+        <div class="col">
+            <a type="button" class="btn btn-warning float-end" th:href="@{../../employees/__${employee.getId()}__/update}">Edit</a>
+        </div>
+    </div>
+    <!-- End Title Card -->
 
-            <!-- Checklist -->
-        <form th:action="@{/item/check}" th:object="${itemForm}" method="post" id="checklistForm">
-            <div th:each="item, status : *{itemList}">
+
+    <!-- Save Button -->
+    <div class="row mb-3">
+        <div class="col ">
+            <a type="button"  class="btn btn-primary float-end ms-1" th:href="@{/items/create/__${employee.getId()}__}">
+                Create Item
+            </a>
+            <button type="submit" form="checklistForm" class="btn btn-secondary float-end" id="saveChanges"s  disabled>Save Changes</button>
+            <input class="d-none" value="0" id="unsavedCheckCounter"></input>
+        </div>
+    </div>
+    <!-- End Save Button -->
+
+    <!-- Checklist -->
+    <form th:action="@{/items/check}" th:object="${itemForm}" method="post" id="checklistForm">
+
+        <a class="row border border-2 p-2 rounded checkListTitle mb-3" data-bs-toggle="collapse" href="#collapseIncompleteItems" onclick="rotateOpenChevron()" role="button">
+            <div class="col">
+                <h2> Incomplete Items </h2>
+            </div>
+            <div class="col d-flex align-items-center flex-row-reverse">
+                <i id="chevron-open" class="bi bi-chevron-down"></i>
+            </div>
+        </a>
+
+        <div th:each="item, status : *{itemList}" class="collapse show" id="collapseIncompleteItems">
+            <span th:if="${item.isComplete == false}">
+                <input type="hidden" th:field="*{itemList[__${status.index}__].id}"/>
+                <input type="hidden" th:field="*{itemList[__${status.index}__].title}"/>
+                <input type="hidden" th:field="*{itemList[__${status.index}__].description}"/>
+                <input type="hidden" th:field="*{itemList[__${status.index}__].dueDate}"/>
+                <input type="hidden" th:field="*{itemList[__${status.index}__].employeeId}"/>
+                <input type="hidden" th:field="*{itemList[__${status.index}__].contactsId}"/>
                 <div class="row border rounded p-2 mb-3 " th:id="checklist-row- + ${item.getId()}">
                     <div class="col">
-                        <input type="hidden" th:field="*{itemList[__${status.index}__].id}" />
-
                         <input th:attr="onclick=|checkItem('${item.getId()}')|"  type="checkbox" th:field="*{itemList[__${status.index}__].isComplete}" class="btn-check itemCheck" th:id="checkbox- + ${item.getId()}" autocomplete="off">
-                        <label class="btn btn-outline-primary" th:for="checkbox- + ${item.getId()}"><i class="bi bi-check2-square"></i></label><br>
+                        <label class="btn btn-outline-primary" th:id="checkbox-label- + ${item.getId()}" th:for="checkbox- + ${item.getId()}"><i class="bi bi-check2-square"></i></label><br>
                     </div>
                     <div class="col">
                         <p th:text="${item.getTitle()}"></p>
@@ -64,19 +77,58 @@
                         <p><b>Due Date: </b><span th:text="${item.getDueDate()}"></span></p>
                     </div>
                     <div class="col">
-                        <a type="button" class="btn btn-primary float-end" th:href="@{../../item/__${item.getId()}__}">
+                        <a type="button" class="btn btn-primary float-end" th:href="@{../../items/__${item.getId()}__}">
                             View Details
                         </a>
                     </div>
                 </div>
+            </span>
+        </div>
+
+        <a class="row border border-2 rounded checkListTitle p-2 mb-3" data-bs-toggle="collapse" href="#collapseCompleteItems" onclick="rotateClosedChevron()" role="button">
+            <div class="col">
+                <h2> Complete Items </h2>
             </div>
-        </form>
-        <!-- End Checklist -->
+            <div class="col d-flex align-items-center flex-row-reverse">
+                <i id="chevron-closed" class="bi bi-chevron-down"></i>
+            </div>
+        </a>
 
-    </div>
+        <div th:each="item, status : *{itemList}" class="collapse show" id="collapseCompleteItems">
+            <span th:if="${item.isComplete == true}">
+                <input type="hidden" th:field="*{itemList[__${status.index}__].id}"/>
+                <input type="hidden" th:field="*{itemList[__${status.index}__].title}"/>
+                <input type="hidden" th:field="*{itemList[__${status.index}__].description}"/>
+                <input type="hidden" th:field="*{itemList[__${status.index}__].dueDate}"/>
+                <input type="hidden" th:field="*{itemList[__${status.index}__].employeeId}"/>
+                <input type="hidden" th:field="*{itemList[__${status.index}__].contactsId}"/>
+                <div class="row border border-dark rounded p-2 mb-3 " th:id="checklist-row- + ${item.getId()}">
+                    <div class="col">
+                        <input th:attr="onclick=|checkItem('${item.getId()}')|"  type="checkbox" th:field="*{itemList[__${status.index}__].isComplete}" class="btn-check itemCheck" th:id="checkbox- + ${item.getId()}" autocomplete="off">
+                        <label class="btn btn-primary complete" th:id="checkbox-label- + ${item.getId()}" th:for="checkbox- + ${item.getId()}"><i class="bi bi-check2-square"></i></label><br>
+                    </div>
+                    <div class="col">
+                        <p th:text="${item.getTitle()}"></p>
+                    </div>
+                    <div class="col">
+                        <p><b>Due Date: </b><span th:text="${item.getDueDate()}"></span></p>
+                    </div>
+                    <div class="col">
+                        <a type="button" class="btn btn-primary float-end" th:href="@{../../items/__${item.getId()}__}">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </span>
+        </div>
 
-    <div th:replace="~{fragments/footer :: bootstrap-js}"></div>
-    <div th:replace="~{fragments/footer :: js}"></div>
+    </form>
+    <!-- End Checklist -->
+
+</div>
+
+<div th:replace="~{fragments/footer :: bootstrap-js}"></div>
+<div th:replace="~{fragments/footer :: js}"></div>
 
 </body>
 </html>
