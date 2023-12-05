@@ -12,18 +12,18 @@ public class Item {
     private String description;
     private Date dueDate;
     private Boolean isComplete;
-    private Long employeeId;
+    private Long ownerId;
     private Long contactsId;
 
     public Item() {}
 
-    public Item(Long id, String title, String description, Date dueDate, Boolean isComplete, Long employeeId, Long contactsId) {
+    public Item(Long id, String title, String description, Date dueDate, Boolean isComplete, Long ownerId, Long contactsId) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.isComplete = isComplete;
-        this.employeeId = employeeId;
+        this.ownerId = ownerId;
         this.contactsId = contactsId;
     }
 }

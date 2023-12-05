@@ -1,0 +1,46 @@
+package uk.ac.cf.spring.Group13Project1.Repositories.itemTemplates;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
+import org.springframework.stereotype.Repository;
+import uk.ac.cf.spring.Group13Project1.models.Template;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Repository
+public class templatesRepositoryImpl implements templatesRepository {
+
+    private JdbcTemplate jdbc;
+    private RowMapper<Template> templateRowMapper;
+
+    public templatesRepositoryImpl(JdbcTemplate aJdbc) {
+        this.jdbc = aJdbc;
+        setEmployeeRowMapper();
+    }
+
+    private void setEmployeeRowMapper() {
+        templateRowMapper = (rs, i) -> new Template(
+                rs.getLong("id"),
+                rs.getString("name")
+        );
+    }
+
+    public Template saveTemplate(Template template) {
+        SimpleJdbcInsert jdbcInsert = new SimpleJdbcInsert(jdbc)
+                .withTableName("templates")
+                .usingGeneratedKeyColumns("id");
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("name", template.getTemplateName());
+        Number newItemId = jdbcInsert.executeAndReturnKey(parameters);
+        template.setTemplateId(newItemId.longValue());
+        return template;
+    }
+
+    public Template getTemplateById(Long id) {
+        String sql = "select * from templates where id = ?";
+        return jdbc.queryForObject(sql, templateRowMapper, id);
+    }
+
+}

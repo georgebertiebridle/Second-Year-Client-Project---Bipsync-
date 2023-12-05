@@ -28,9 +28,9 @@ CREATE TABLE IF NOT EXISTS items(
     description varchar(75) not null,
     due_date DATETIME null,
     is_complete BOOLEAN DEFAULT 0,
-    employee_id BIGINT not null,
+    owner_id BIGINT not null,
     contacts_id bigint null,
-    CONSTRAINT fk_employee_id FOREIGN KEY (employee_id) REFERENCES employees (id),
+    CONSTRAINT fk_employee_id FOREIGN KEY (owner_id) REFERENCES employees (id),
     CONSTRAINT fk_contacts_id FOREIGN KEY (contacts_id) REFERENCES contacts (id)
 ) engine = InnoDB;
 
@@ -49,6 +49,12 @@ create table if not exists users(
     CONSTRAINT fk_role_id FOREIGN KEY (role_id) REFERENCES roles (role_id),
     CONSTRAINT fk_assigned_id FOREIGN KEY (assigned_id) REFERENCES employees (id)
 
+) engine = InnoDB;
+
+
+create table if not exists templates(
+    id bigint auto_increment primary key,
+    name varchar(50) not null
 ) engine = InnoDB;
 
 DROP VIEW IF EXISTS user_authorities;

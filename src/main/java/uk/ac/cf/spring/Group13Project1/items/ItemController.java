@@ -46,11 +46,11 @@ public class ItemController {
     }
 
     // -- CREATE --
-    @GetMapping("/items/create/{employeeId}")
-    public ModelAndView createItem(@PathVariable Long employeeId) {
+    @GetMapping("/items/create/{ownerId}")
+    public ModelAndView createItem(@PathVariable Long ownerId) {
         ModelAndView modelAndView = new ModelAndView("/items/createItem");
-        modelAndView.addObject("item", new Item(0L, "", "", null, false, employeeId, null));
-        modelAndView.addObject("employee", employeeId);
+        modelAndView.addObject("item", new Item(0L, "", "", null, false, ownerId, null));
+        modelAndView.addObject("employee", ownerId);
         return modelAndView;
     }
 

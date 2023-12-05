@@ -21,7 +21,7 @@
 
     <form th:action="@{/items/update}" method="post" th:object="${item}" class="was-validated" onsubmit="return confirm('Are you sure you want to update the information?')">
       <input type="hidden" th:field="*{id}"/>
-      <input type="hidden" th:field="*{employeeId}"/>
+      <input type="hidden" th:field="*{ownerId}"/>
       <input type="hidden" th:field="*{isComplete}"/>
 
       <div class="form-group">

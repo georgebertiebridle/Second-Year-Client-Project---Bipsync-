@@ -63,7 +63,7 @@
                 <input type="hidden" th:field="*{itemList[__${status.index}__].title}"/>
                 <input type="hidden" th:field="*{itemList[__${status.index}__].description}"/>
                 <input type="hidden" th:field="*{itemList[__${status.index}__].dueDate}"/>
-                <input type="hidden" th:field="*{itemList[__${status.index}__].employeeId}"/>
+                <input type="hidden" th:field="*{itemList[__${status.index}__].ownerId}"/>
                 <input type="hidden" th:field="*{itemList[__${status.index}__].contactsId}"/>
                 <div class="row border rounded p-2 mb-3 " th:id="checklist-row- + ${item.getId()}">
                     <div class="col">
@@ -100,7 +100,7 @@
                 <input type="hidden" th:field="*{itemList[__${status.index}__].title}"/>
                 <input type="hidden" th:field="*{itemList[__${status.index}__].description}"/>
                 <input type="hidden" th:field="*{itemList[__${status.index}__].dueDate}"/>
-                <input type="hidden" th:field="*{itemList[__${status.index}__].employeeId}"/>
+                <input type="hidden" th:field="*{itemList[__${status.index}__].ownerId}"/>
                 <input type="hidden" th:field="*{itemList[__${status.index}__].contactsId}"/>
                 <div class="row border border-dark rounded p-2 mb-3 " th:id="checklist-row- + ${item.getId()}">
                     <div class="col">
