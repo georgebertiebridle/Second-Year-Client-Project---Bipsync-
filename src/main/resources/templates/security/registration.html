@@ -31,14 +31,9 @@
 
   <br>
 
-  <div class="checkbox mb-3">
-    <label>
-      <input type="checkbox" name="enabled" value="true">
-      Register
-    </label>
-  </div>
+  <input type="hidden" th:field="*{enabled}" th:value="true">
 
-  <button class="btn btn-lg btn-primary btn-block" type="submit">Submit</button>
+  <button class="btn btn-lg btn-primary btn-block mt-2" type="submit">Submit</button>
 
 </form>
 </body>
