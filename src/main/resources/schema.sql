@@ -45,7 +45,10 @@ create table if not exists users(
     password varchar(500) not null,
     enabled boolean not null,
     role_id int(11) not null,
-    CONSTRAINT fk_role_id FOREIGN KEY (role_id) REFERENCES roles (role_id)
+    assigned_id bigint null,
+    CONSTRAINT fk_role_id FOREIGN KEY (role_id) REFERENCES roles (role_id),
+    CONSTRAINT fk_assigned_id FOREIGN KEY (assigned_id) REFERENCES employees (id)
+
 ) engine = InnoDB;
 
 DROP VIEW IF EXISTS user_authorities;

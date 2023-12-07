@@ -10,10 +10,10 @@ import java.util.List;
 @Setter
 public class ItemForm {
 
+    public ItemForm() {}
+
     private List<Item> itemList = new ArrayList<>();
 
-    public ItemForm() {
-        //
-    }
+
 
 }

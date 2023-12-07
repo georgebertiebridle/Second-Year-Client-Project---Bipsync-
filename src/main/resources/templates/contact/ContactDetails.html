@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Details</title>
+  <link th:replace="~{fragments/header :: bootstrap-css}">
+  <link th:replace="~{fragments/header :: css}">
+  <link th:replace="~{fragments/header :: bootstrap-icons}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: navbar}"/>
+
+<table>
+
+  <thead>
+  <tr>
+    <th>Employee contact details</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <tr>
+    <td>Id</td>
+    <td th:text="${contact.id}"></td>
+  </tr>
+  <tr>
+    <td>Name</td>
+    <td th:text="${contact.name}"></td>
+  </tr>
+  <tr>
+    <td>Role</td>
+    <td th:text="${contact.role}"></td>
+  </tr>
+  <tr>
+    <td>Email</td>
+    <td th:text="${contact.email}"></td>
+  </tr>
+  <tr>
+    <td>Phone number</td>
+    <td th:text="${contact.phone_number}"></td>
+  </tr>
+  </tbody>
+
+</table>
+
+<div th:replace="~{fragments/footer :: footer-links}"></div>
+<div th:replace="~{fragments/footer :: bootstrap-js}"></div>
+
+</body>
+</html>

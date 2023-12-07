@@ -24,29 +24,29 @@
       </div>
     </a>
 
-    <div th:if="${openEmployees.empty}">
-      <p>No open checklists</p>
-    </div>
-    <div th:each="employee : ${openEmployees}">
-      <div class="collapse show mb-3" id="collapseOpenChecklist">
-        <div class="row border rounded p-2  ">
-          <div class="col">
-            <p th:text="${employee.getName()}"></p>
-          </div>
-          <div class="col">
-            <p th:text="${employee.getRole()}"></p>
-          </div>
-          <div class="col">
-            <p><b>Start date: </b><span th:text="${employee.getStartDate()}"></span></p>
-          </div>
-          <div class="col d-flex flex-row-reverse">
-            <a type="button" th:href="@{/employees/checklist/__${employee.getId()}__}" class="btn btn-primary">View Checklist</a>
-            <a th:href="@{/employees/edit/{id}(id=${employee.id})}" class="btn btn-info mx-2">Edit Profile</a>
+    <span class="collapse show" id="collapseOpenChecklist">
+      <div th:if="${openEmployees.empty}">
+        <p>No open checklists</p>
+      </div>
+      <div th:each="employee : ${openEmployees}">
+        <div class="mb-3">
+          <div class="row border rounded p-2  ">
+            <div class="col">
+              <p th:text="${employee.getName()}"></p>
+            </div>
+            <div class="col">
+              <p th:text="${employee.getRole()}"></p>
+            </div>
+            <div class="col">
+              <p><b>Start date: </b><span th:text="${employee.getStartDate()}"></span></p>
+            </div>
+            <div class="col d-flex flex-row-reverse">
+              <a type="button" th:href="@{/employees/__${employee.getId()}__/checklist}" class="btn btn-primary">View Checklist</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-
+    </span>
 
     <a class="row border border-2 rounded checkListTitle p-2 mb-3" data-bs-toggle="collapse" href="#collapseClosedChecklist" onclick="rotateClosedChevron()" role="button">
       <div class="col">
@@ -57,27 +57,29 @@
       </div>
     </a>
 
-    <div th:if="${completeEmployees.empty}">
-      <p>No open checklists</p>
-    </div>
-    <div th:each="employee : ${completeEmployees}">
-      <div class="collapse show mb-3" id="collapseClosedChecklist">
-        <div class="row border rounded p-2  ">
-          <div class="col">
-            <p th:text="${employee.getName()}"></p>
-          </div>
-          <div class="col">
-            <p th:text="${employee.getRole()}"></p>
-          </div>
-          <div class="col">
-            <p><b>Start date: </b><span th:text="${employee.getStartDate()}"></span></p>
-          </div>
-          <div class="col d-flex flex-row-reverse">
-            <a type="button" th:href="@{/employees/checklist/__${employee.getId()}__}" class="btn btn-secondary">View Checklist</a>
+    <span class="collapse show" id="collapseClosedChecklist">
+      <div th:if="${completeEmployees.empty}">
+        <p>No closed checklists</p>
+      </div>
+      <div th:each="employee : ${completeEmployees}">
+        <div class="mb-3">
+          <div class="row border rounded p-2  ">
+            <div class="col">
+              <p th:text="${employee.getName()}"></p>
+            </div>
+            <div class="col">
+              <p th:text="${employee.getRole()}"></p>
+            </div>
+            <div class="col">
+              <p><b>Start date: </b><span th:text="${employee.getStartDate()}"></span></p>
+            </div>
+            <div class="col d-flex flex-row-reverse">
+              <a type="button" th:href="@{/employees/__${employee.getId()}__/checklist}" class="btn btn-secondary">View Checklist</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </span>
 
   <div th:replace="~{fragments/footer :: bootstrap-js}"></div>
   <div th:replace="~{fragments/footer :: js}"></div>

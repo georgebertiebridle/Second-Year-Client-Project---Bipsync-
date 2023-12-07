@@ -43,7 +43,7 @@
       </div>
 
     <div class="form-group mt-3">
-      <a th:href="@{/items/edit/{id} (id=${item.id})}" class="btn btn-primary">Edit Item</a>
+      <a th:href="@{/items/__${item.getId()}__/update}" class="btn btn-primary">Edit Item</a>
     </div>
 
   </div>

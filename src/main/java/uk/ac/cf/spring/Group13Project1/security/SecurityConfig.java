@@ -17,7 +17,6 @@ import javax.sql.DataSource;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-
     @Autowired
     private DataSource dataSource;
 
@@ -26,17 +25,22 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(request -> request
 
-                        .anyRequest().hasRole("ADMIN")
+                        .requestMatchers("userList").hasRole("ADMIN")
+                        .requestMatchers("register").hasRole("ADMIN")
+                        .requestMatchers("employees/**").hasAnyRole("ADMIN", "USER")
+                        .requestMatchers("item/**").hasAnyRole("ADMIN", "USER")
+                        .requestMatchers("items/**").hasAnyRole("ADMIN", "USER")
+                        .anyRequest().authenticated()
                 )
+
 
                 .formLogin(form -> form
                         .loginPage("/login")
                         .permitAll()
-                        .defaultSuccessUrl("/employees/viewEmployees", true)
+                        .defaultSuccessUrl("/employees", true)
                 )
 
                 .logout((l) -> l.permitAll().logoutSuccessUrl("/login"));
-
 
         return http.build();
 
@@ -58,5 +62,4 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-
 }
