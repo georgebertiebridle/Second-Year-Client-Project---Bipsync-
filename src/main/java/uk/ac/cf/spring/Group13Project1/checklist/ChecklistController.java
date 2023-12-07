@@ -19,7 +19,7 @@ public class ChecklistController {
     @GetMapping("/employees/{id}/checklist")
     public ModelAndView checklist(@PathVariable("id") Long id) {
         ModelAndView modelAndView = new ModelAndView("checklist/viewChecklist");
-        List<Item> checklistItems = checklistService.getItemsByEmployee(id);
+        List<Item> checklistItems = checklistService.getItemsByEmployee(id.toString());
         Employee employee = checklistService.getEmployeeById(id);
         ItemForm itemForm = new ItemForm();
         itemForm.setItemList(checklistItems);
@@ -35,8 +35,6 @@ public class ChecklistController {
         for (Item item : itemList) {
             checklistService.updateItem(item);
             Item update = checklistService.getItemById(item.getId());
-            System.out.println("PI: " + item.toString());
-            System.out.println("DB: " + update.toString());
         }
         return modelAndView;
     }

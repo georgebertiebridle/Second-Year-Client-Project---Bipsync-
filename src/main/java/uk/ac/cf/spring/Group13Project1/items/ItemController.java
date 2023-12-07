@@ -47,18 +47,22 @@ public class ItemController {
 
     // -- CREATE --
     @GetMapping("/items/create/{ownerId}")
-    public ModelAndView createItem(@PathVariable Long ownerId) {
+    public ModelAndView createItem(@PathVariable String ownerId) {
         ModelAndView modelAndView = new ModelAndView("/items/createItem");
         modelAndView.addObject("item", new Item(0L, "", "", null, false, ownerId, null));
-        modelAndView.addObject("employee", ownerId);
         return modelAndView;
     }
 
     @PostMapping("/items/create")
     public ModelAndView createItem(@ModelAttribute("item") Item item) {
         employeeService.save(item);
-        ModelAndView modelAndView = new ModelAndView("redirect:/employees");
-        modelAndView.addObject("message", "Successfully created");
+        String redirectUrl;
+        if (item.getOwnerId().contains("tmp")) {
+            redirectUrl = "redirect:/templates/create/" + item.getOwnerId().substring(3);
+        } else {
+            redirectUrl = "redirect:/employees";
+        }
+        ModelAndView modelAndView = new ModelAndView(redirectUrl);
         return modelAndView;
     }
 

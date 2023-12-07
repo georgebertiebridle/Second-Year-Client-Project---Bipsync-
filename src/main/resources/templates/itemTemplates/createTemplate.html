@@ -16,10 +16,37 @@
   <div class="container">
 
     <form th:object="${template}" th:action="@{templates/create}" method="post">
-      <div class="mb-3">
-        <label for="templateName" class="form-label">Template Name</label>
-        <input type="text" class="form-control" id="templateName" th:field="*{templateName}">
+
+      <div class="row">
+        <div class="mb-3">
+          <label for="templateName" class="form-label">Template Name:</label>
+          <input type="text" class="form-control" id="templateName" th:field="*{template.templateName}">
+        </div>
       </div>
+
+      <a type="button" th:href="@{/templates/__${templateWrapper.getTemplate().templateId}__/addItem}" class="btn btn-primary">Add item</a>
+
+      <div th:each="item, status: *{itemList}">
+        <div class="row border rounded p-2">
+
+          <div class="col-8">
+            <div class="row">
+              <p th:text="*{itemList[__${status.index}__].title}"></p>
+            </div>
+            <div class="row">
+              <p th:text="*{itemList[__${status.index}__].description}"></p>
+            </div>
+          </div>
+          <div class="col-2 d-flex align-items-center">
+            <button type="button" class="btn btn-primary">Edit</button>
+          </div>
+          <div class="col-2 d-flex align-items-center">
+            <button type="button" class="btn btn-danger">Delete</button>
+          </div>
+        </div>
+      </div>
+
+
       <button type="submit" class="btn btn-primary">Submit</button>
     </form>
 

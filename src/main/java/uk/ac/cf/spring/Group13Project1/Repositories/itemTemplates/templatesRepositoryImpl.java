@@ -38,7 +38,7 @@ public class templatesRepositoryImpl implements templatesRepository {
         return template;
     }
 
-    public Template getTemplateById(Long id) {
+    public Template getTemplateById(String id) {
         String sql = "select * from templates where id = ?";
         return jdbc.queryForObject(sql, templateRowMapper, id);
     }

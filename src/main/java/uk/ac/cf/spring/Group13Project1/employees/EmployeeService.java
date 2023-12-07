@@ -14,7 +14,7 @@ public interface EmployeeService {
     Item save(Item item);
     List<Item> getItems();
     Item getItemById(Long id);
-    List<Item> getItemByEmployee(Long employee_id);
+    List<Item> getItemByEmployee(String employeeId);
 
     Boolean isChecklistComplete(Employee employee);
 

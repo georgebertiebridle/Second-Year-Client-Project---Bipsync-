@@ -54,13 +54,13 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public List<Item> getItemByEmployee(Long employeeId) {
+    public List<Item> getItemByEmployee(String employeeId) {
         return itemRepository.getItemsByEmployee(employeeId);
     }
 
     @Override
     public Boolean isChecklistComplete(Employee employee) {
-        List<Item> employeeItems = this.getItemByEmployee(employee.getId());
+        List<Item> employeeItems = this.getItemByEmployee((employee.getId()).toString());
         if (employeeItems.isEmpty()) {
             System.out.println("List Empty");
             return false;

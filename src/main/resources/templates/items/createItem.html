@@ -17,11 +17,16 @@
 
 <main>
   <div class="container mt-5 p-5">
-    <h2 class="text-center" >Create Item for: </h2>
+    <h2 class="text-center" >Create Item:</h2>
 
 <!--display current employee-->
 
-    <form th:action="@{/items/create}" method="post" th:object="${item}" class="was-validated">      <input type="hidden" th:field="*{id}"/>
+    <p th:text="${item.ownerId}"></p>
+    <p th:text="${#strings.contains(item.ownerId, 't')}"></p>
+
+
+    <form th:action="@{/items/create}" method="post" th:object="${item}" class="was-validated">
+      <input type="hidden" th:field="*{id}"/>
       <input type="hidden" th:field="*{ownerId}"/>
 
       <div class="form-group">

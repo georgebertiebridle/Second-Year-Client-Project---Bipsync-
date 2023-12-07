@@ -28,7 +28,7 @@ public class ItemRepositoryImpl implements ItemRepository {
                 rs.getString("description"),
                 rs.getDate("due_date"),
                 rs.getBoolean("is_complete"),
-                rs.getLong("owner_id"),
+                rs.getString("owner_id"),
                 rs.getLong("contacts_id")
         );
     }
@@ -43,7 +43,7 @@ public class ItemRepositoryImpl implements ItemRepository {
         return jdbc.query(sql, itemRowMapper);
     }
 
-    public List<Item> getItemsByEmployee(Long employeeId) {
+    public List<Item> getItemsByEmployee(String employeeId) {
         String sql = "SELECT * FROM items WHERE owner_id = ?";
         return jdbc.query(sql, itemRowMapper, employeeId);
     }

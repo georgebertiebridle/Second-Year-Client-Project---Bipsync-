@@ -19,7 +19,7 @@ public class ChecklistServiceImpl implements ChecklistService {
     ItemRepository itemRepository;
 
     @Override
-    public List<Item> getItemsByEmployee(Long employeeId) {
+    public List<Item> getItemsByEmployee(String employeeId) {
         return itemRepository.getItemsByEmployee(employeeId);
     }
 

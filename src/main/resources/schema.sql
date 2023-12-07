@@ -28,9 +28,8 @@ CREATE TABLE IF NOT EXISTS items(
     description varchar(75) not null,
     due_date DATETIME null,
     is_complete BOOLEAN DEFAULT 0,
-    owner_id BIGINT not null,
+    owner_id VARCHAR(50) not null,
     contacts_id bigint null,
-    CONSTRAINT fk_employee_id FOREIGN KEY (owner_id) REFERENCES employees (id),
     CONSTRAINT fk_contacts_id FOREIGN KEY (contacts_id) REFERENCES contacts (id)
 ) engine = InnoDB;
 

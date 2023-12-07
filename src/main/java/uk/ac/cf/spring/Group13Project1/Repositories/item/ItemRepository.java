@@ -9,7 +9,7 @@ public interface ItemRepository {
     Item getItemById(Long id);
     List<Item> getItems();
 
-    List<Item> getItemsByEmployee(Long employeeId);
+    List<Item> getItemsByEmployee(String employeeId);
 
     Item saveItem(Item item);
     void updateItem(Item item);
