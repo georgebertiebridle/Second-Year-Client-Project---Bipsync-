@@ -59,6 +59,7 @@ public class ItemRepositoryImpl implements ItemRepository {
         parameters.put("is_complete", item.getIsComplete());
         parameters.put("employee_id", item.getEmployeeId());
         parameters.put("contacts_id", item.getContactsId());
+
         Number newItemId = jdbcInsert.executeAndReturnKey(parameters);
         item.setId(newItemId.longValue());
         return item;

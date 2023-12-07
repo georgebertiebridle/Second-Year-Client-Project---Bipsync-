@@ -61,15 +61,16 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
 
     public Employee saveEmployee(Employee employee){
         SimpleJdbcInsert jdbcInsert = new SimpleJdbcInsert(jdbc)
-                .withTableName("items")
+                .withTableName("employees")
                 .usingGeneratedKeyColumns("id");
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("name", employee.getName());
         parameters.put("role", employee.getRole());
         parameters.put("email", employee.getEmail());
         parameters.put("start_date", employee.getStartDate());
-        Number newItemId = jdbcInsert.executeAndReturnKey(parameters);
-        employee.setId(newItemId.longValue());
+
+        Number newEmployeeId = jdbcInsert.executeAndReturnKey(parameters);
+        employee.setId(newEmployeeId.longValue());
         return employee;
     }
 

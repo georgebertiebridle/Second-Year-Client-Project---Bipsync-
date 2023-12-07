@@ -15,6 +15,10 @@ public class Employee {
     private String email;
     @PastOrPresent(message = "Start date must be in the past or present")
     private Date startDate;
+
+    public Employee(){
+    }
+
     public Employee(Long id, String name, String role, String email, Date startDate) {
         this.id = id;
         this.name = name;

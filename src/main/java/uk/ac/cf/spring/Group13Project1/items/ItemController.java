@@ -56,6 +56,8 @@ public class ItemController {
 
     @PostMapping("/items/create")
     public ModelAndView createItem(@ModelAttribute("item") Item item) {
+        System.out.println("Received item: " + item);
+
         employeeService.save(item);
         ModelAndView modelAndView = new ModelAndView("redirect:/employees");
         modelAndView.addObject("message", "Successfully created");

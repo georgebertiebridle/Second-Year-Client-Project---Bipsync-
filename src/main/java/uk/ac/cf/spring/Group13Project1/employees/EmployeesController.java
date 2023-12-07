@@ -2,6 +2,7 @@ package uk.ac.cf.spring.Group13Project1.employees;
 
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.ui.Model;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
@@ -38,6 +39,26 @@ public class EmployeesController {
         }
         modelAndView.addObject("openEmployees", openEmployees);
         modelAndView.addObject("completeEmployees", completeEmployees);
+        return modelAndView;
+    }
+
+    // -- ADD --
+
+    @GetMapping("employees/addEmployee")
+        public ModelAndView addEmployee(){
+        ModelAndView modelAndView = new ModelAndView("/employees/addEmployee");
+//        modelAndView.addObject("employee", new Employee());
+        modelAndView.addObject("employee", new Employee(0L, "", "", "", null));
+
+        return modelAndView;
+    }
+
+    @PostMapping("/employees/added")
+    public ModelAndView addEmployee(@ModelAttribute ("employee") Employee employee) {
+        System.out.println("Received employee: " + employee);
+        employeeService.saveEmployee(employee);
+        ModelAndView modelAndView = new ModelAndView("redirect:/employees");
+        modelAndView.addObject("message", "Successfully created");
         return modelAndView;
     }
 

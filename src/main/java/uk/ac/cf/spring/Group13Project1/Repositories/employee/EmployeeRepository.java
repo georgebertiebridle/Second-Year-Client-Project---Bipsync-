@@ -8,7 +8,6 @@ public interface EmployeeRepository {
 
     Employee getEmployeeById(Long id);
     List<Employee> getEmployees();
-
     void updateEmployee(Employee employee);
     Employee saveEmployee(Employee employee);
     void deleteEmployeeById(Long id);
