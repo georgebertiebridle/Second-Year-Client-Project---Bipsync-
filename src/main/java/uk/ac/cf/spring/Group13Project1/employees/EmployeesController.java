@@ -47,8 +47,7 @@ public class EmployeesController {
     @GetMapping("employees/addEmployee")
         public ModelAndView addEmployee(){
         ModelAndView modelAndView = new ModelAndView("/employees/addEmployee");
-//        modelAndView.addObject("employee", new Employee());
-        modelAndView.addObject("employee", new Employee(0L, "", "", "", null));
+        modelAndView.addObject("employee", new Employee());
 
         return modelAndView;
     }
