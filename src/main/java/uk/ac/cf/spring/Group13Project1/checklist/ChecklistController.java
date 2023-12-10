@@ -30,11 +30,10 @@ public class ChecklistController {
 
     @PostMapping("/items/check")
     public ModelAndView updateItem(@ModelAttribute("itemForm") ItemForm itemForm) {
-        ModelAndView modelAndView = new ModelAndView("redirect:/employees");
         List<Item> itemList = itemForm.getItemList();
+        ModelAndView modelAndView = new ModelAndView("redirect:/employees/" + itemList.get(0).getOwnerId() + "/checklist");
         for (Item item : itemList) {
             checklistService.updateItem(item);
-            Item update = checklistService.getItemById(item.getId());
         }
         return modelAndView;
     }

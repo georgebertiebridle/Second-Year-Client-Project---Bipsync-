@@ -46,7 +46,7 @@
     <!-- End Save Button -->
 
     <!-- Checklist -->
-    <form th:action="@{/items/check}" th:object="${templates}" method="post" id="checklistForm">
+    <form th:action="@{/items/check}" th:object="${itemForm}" method="post" id="checklistForm">
 
         <a class="row border border-2 p-2 rounded checkListTitle mb-3" data-bs-toggle="collapse" href="#collapseIncompleteItems" onclick="rotateOpenChevron()" role="button">
             <div class="col">

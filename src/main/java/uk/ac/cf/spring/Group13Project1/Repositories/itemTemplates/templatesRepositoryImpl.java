@@ -43,4 +43,19 @@ public class templatesRepositoryImpl implements templatesRepository {
         return jdbc.queryForObject(sql, templateRowMapper, id);
     }
 
+    public Template updateTemplate(Template template) {
+        String sql = "update templates set name = ? where id = ?";
+        try {
+            jdbc.update(sql,
+                    template.getTemplateName(),
+                    template.getTemplateId()
+            );
+            return template;
+        } catch (Exception e) {
+            System.err.println("Error updating employee with ID: " + template.getTemplateId());
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
 }

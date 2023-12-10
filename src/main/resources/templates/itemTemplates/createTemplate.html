@@ -15,26 +15,26 @@
 
   <div class="container">
 
-    <form th:object="${template}" th:action="@{templates/create}" method="post">
+    <form th:object="${template}" th:action="@{../../templates/create}" method="post">
 
       <div class="row">
         <div class="mb-3">
           <label for="templateName" class="form-label">Template Name:</label>
-          <input type="text" class="form-control" id="templateName" th:field="*{template.templateName}">
+          <input type="text" class="form-control" id="templateName" th:field="*{templateName}">
         </div>
       </div>
 
-      <a type="button" th:href="@{/templates/__${templateWrapper.getTemplate().templateId}__/addItem}" class="btn btn-primary">Add item</a>
+      <a type="button" th:attr="onclick=|updateTemplateName('${template.getTemplateId}')|" id="btnAddItem" class="btn btn-primary mt-3">Add item</a>
 
-      <div th:each="item, status: *{itemList}">
-        <div class="row border rounded p-2">
+      <div th:each="item : ${items}">
+        <div class="row border rounded p-2 mt-3">
 
           <div class="col-8">
             <div class="row">
-              <p th:text="*{itemList[__${status.index}__].title}"></p>
+              <p th:text="${item.getTitle()}"></p>
             </div>
             <div class="row">
-              <p th:text="*{itemList[__${status.index}__].description}"></p>
+              <p th:text="${item.getDescription()}"></p>
             </div>
           </div>
           <div class="col-2 d-flex align-items-center">
@@ -47,7 +47,7 @@
       </div>
 
 
-      <button type="submit" class="btn btn-primary">Submit</button>
+      <button type="submit" class="btn btn-primary mt-3">Submit</button>
     </form>
 
   </div>

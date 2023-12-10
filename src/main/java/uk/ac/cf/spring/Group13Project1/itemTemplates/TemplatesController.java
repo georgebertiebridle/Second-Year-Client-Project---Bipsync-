@@ -40,40 +40,31 @@ public class TemplatesController {
         return modelAndView;
     }
 
-//    @GetMapping("/templates/create/{templateId}")
-//    public ModelAndView createTemplateForm(@PathVariable String templateId) {
-//        ModelAndView modelAndView = new ModelAndView("itemTemplates/createTemplate");
-//        TemplateWrapper templateWrapper = new TemplateWrapper();
-//        List<Item> allItems = templatesService.getItemsByOwner("tmp" + templateId);
-//        Template template = templatesService.getTemplateById(templateId);
-//        templateWrapper.setTemplate(template);
-//        templateWrapper.setItemList(allItems);
-//        modelAndView.addObject("templateWrapper", templateWrapper);
-//        return modelAndView;
-//    }
-
     @GetMapping("/templates/create/{templateId}")
     public ModelAndView createTemplateForm(@PathVariable String templateId) {
         ModelAndView modelAndView = new ModelAndView("itemTemplates/createTemplate");
         Template template = templatesService.getTemplateById(templateId);
         List<Item> allItems = templatesService.getItemsByOwner("tmp" + templateId);
+        modelAndView.addObject("items", allItems);
         modelAndView.addObject("template", template);
         return modelAndView;
     }
 
-    @GetMapping("/templates/{templateId}/addItem")
-    public ModelAndView addTemplateItem(@PathVariable String templateId) {
+    @GetMapping("/templates/{templateId}/{templateName}/addItem")
+    public ModelAndView addTemplateItem(@PathVariable Long templateId, @PathVariable String templateName) {
         ModelAndView modelAndView = new ModelAndView("/items/createItem");
+        Template template = new Template();
+        template.setTemplateId(templateId);
+        template.setTemplateName(templateName);
+        templatesService.updateTemplate(template);
         String fullTemplateId = "tmp" + templateId;
         modelAndView.addObject("item", new Item(0L, "", "", null, false, fullTemplateId, null));
         return modelAndView;
     }
 
     @PostMapping("templates/create")
-    public ModelAndView saveTemplate(@ModelAttribute("templateWrapper") TemplateWrapper templateWrapper) {
+    public ModelAndView saveTemplate(@ModelAttribute("template") Template template) {
         ModelAndView modelAndView = new ModelAndView("redirect:/employees");
-        Template template = templateWrapper.getTemplate();
-        List<Item> itemList = templateWrapper.getItemList();
         template = templatesService.saveTemplate(template);
         return modelAndView;
     }

@@ -6,5 +6,6 @@ public interface templatesRepository {
 
     Template saveTemplate(Template template);
     Template getTemplateById(String templateId);
+    Template updateTemplate(Template template);
 
 }
