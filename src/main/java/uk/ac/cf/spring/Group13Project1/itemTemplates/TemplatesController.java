@@ -14,8 +14,11 @@ import uk.ac.cf.spring.Group13Project1.models.ItemForm;
 import uk.ac.cf.spring.Group13Project1.models.Template;
 import uk.ac.cf.spring.Group13Project1.models.TemplateWrapper;
 
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 
 @Controller
@@ -28,6 +31,15 @@ public class TemplatesController {
     public TemplatesController(ItemService itemService, TemplatesService templatesService) {
         this.itemService = itemService;
         this.templatesService = templatesService;
+    }
+
+    @GetMapping("/templates")
+    public ModelAndView viewTemplates() {
+        ModelAndView modelAndView = new ModelAndView("itemTemplates/viewTemplates");
+        List<Template> templates = templatesService.getTemplates();
+        System.out.println(templates.toString());
+        modelAndView.addObject("templates", templates);
+        return modelAndView;
     }
 
     @GetMapping("/templates/create")
@@ -58,14 +70,15 @@ public class TemplatesController {
         template.setTemplateName(templateName);
         templatesService.updateTemplate(template);
         String fullTemplateId = "tmp" + templateId;
-        modelAndView.addObject("item", new Item(0L, "", "", null, false, fullTemplateId, null));
+        java.sql.Date dueDate = new java.sql.Date(0L);
+        modelAndView.addObject("item", new Item(0L, "", "", dueDate, false, fullTemplateId, null));
         return modelAndView;
     }
 
-    @PostMapping("templates/create")
+    @PostMapping("templates/create/submit")
     public ModelAndView saveTemplate(@ModelAttribute("template") Template template) {
         ModelAndView modelAndView = new ModelAndView("redirect:/employees");
-        template = templatesService.saveTemplate(template);
+        template = templatesService.updateTemplate(template);
         return modelAndView;
     }
 

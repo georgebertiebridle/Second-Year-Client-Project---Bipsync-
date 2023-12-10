@@ -4,9 +4,11 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
+import uk.ac.cf.spring.Group13Project1.models.Employee;
 import uk.ac.cf.spring.Group13Project1.models.Template;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Repository
@@ -56,6 +58,11 @@ public class templatesRepositoryImpl implements templatesRepository {
             e.printStackTrace();
             throw e;
         }
+    }
+
+    public List<Template> getTemplates() {
+        String sql = "SELECT * FROM templates";
+        return jdbc.query(sql, templateRowMapper);
     }
 
 }

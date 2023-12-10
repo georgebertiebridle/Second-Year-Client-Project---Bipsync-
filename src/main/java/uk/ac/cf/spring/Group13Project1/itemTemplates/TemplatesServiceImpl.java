@@ -21,6 +21,7 @@ public class TemplatesServiceImpl implements TemplatesService{
     public Template saveTemplate(Template template) { return templatesRepository.saveTemplate(template); }
     public Template getTemplateById(String templateId) { return templatesRepository.getTemplateById(templateId); }
     public Template updateTemplate(Template template) { return templatesRepository.updateTemplate(template); }
+    public List<Template> getTemplates() { return templatesRepository.getTemplates(); };
 
     public List<Item> getItemsByOwner(String ownerId) { return itemRepository.getItemsByEmployee(ownerId); }
 

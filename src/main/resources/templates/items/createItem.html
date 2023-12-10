@@ -39,7 +39,7 @@
       </div>
 
       <span th:if="${#strings.contains(item.ownerId, 't')}">
-          <input type="hidden" th:field="*{dueDate}"/>
+          <input type="hidden" th:field="*{dueDate}" th:value="0000-00-00"/>
       </span>
       <span th:unless="${#strings.contains(item.ownerId, 't')}">
         <div class="form-group">
