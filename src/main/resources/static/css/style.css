@@ -1,3 +1,11 @@
+:root {
+    --main-colour: #2A2731;
+}
+
+.bg-main {
+    background-color: var(--main-colour);
+}
+
 /* NAVBAR */
 .navbar-brand {
     font-size: 1.5rem;

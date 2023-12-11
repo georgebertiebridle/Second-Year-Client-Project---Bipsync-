@@ -22,25 +22,30 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-                .authorizeHttpRequests(request -> request
 
-                        .requestMatchers("userList").hasRole("ADMIN")
-                        .requestMatchers("register").hasRole("ADMIN")
-                        .requestMatchers("employees/**").hasAnyRole("ADMIN", "USER")
-                        .requestMatchers("item/**").hasAnyRole("ADMIN", "USER")
-                        .requestMatchers("items/**").hasAnyRole("ADMIN", "USER")
-                        .anyRequest().authenticated()
-                )
+        String[] staticResources = {
+                "/css/**",
+                "/images/**",
+                "/js/**"
+        };
 
+        http.authorizeHttpRequests(request -> request
+            .requestMatchers("userList").hasRole("ADMIN")
+            .requestMatchers("register").hasRole("ADMIN")
+            .requestMatchers("employees/**").hasAnyRole("ADMIN", "USER")
+            .requestMatchers("item/**").hasAnyRole("ADMIN", "USER")
+            .requestMatchers("items/**").hasAnyRole("ADMIN", "USER")
+            .requestMatchers(staticResources).permitAll()
+            .anyRequest().authenticated()
+        )
 
-                .formLogin(form -> form
-                        .loginPage("/login")
-                        .permitAll()
-                        .defaultSuccessUrl("/employees", true)
-                )
+        .formLogin(form -> form
+                .loginPage("/login")
+                .permitAll()
+                .defaultSuccessUrl("/employees", true)
+        )
 
-                .logout((l) -> l.permitAll().logoutSuccessUrl("/login"));
+        .logout((l) -> l.permitAll().logoutSuccessUrl("/login"));
 
         return http.build();
 
