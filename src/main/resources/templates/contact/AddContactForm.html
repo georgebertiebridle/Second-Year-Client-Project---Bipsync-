@@ -10,6 +10,7 @@
 
 </head>
 <body>
+<div th:replace="~{fragments/header :: navbar}"/>
 
 <div class="container">
 
@@ -35,7 +36,6 @@
       </div>
 
       <select class="custom-select" id="inputGroupSelect01" th:field="*{role}" required>
-          <option th:value="'unselected_role'">Select Role</option>
         <option th:value="'software_engineer'">Software Engineer</option>
         <option th:value="'product_design'">Product Design</option>
         <option th:value="'data_analyst'">Data Analyst</option>
@@ -49,7 +49,7 @@
     </div>
 
     <div class="mb-3">
-      <label class="form-label" th:for="*{phone_number}">Contact number:</label>
+      <label class="form-label" th:for="*{phone_number}">Phone number:</label>
       <input class="form-control" placeholder="Enter contact number" th:field="*{phone_number}" type="number" minlength="10" maxlength="11" required/>
     </div>
 
@@ -59,7 +59,7 @@
 
     <div>
       <div class="mb-3">
-        <a class="btn btn-primary" href="/">Cancel</a>
+        <a class="btn btn-primary" href="/contacts">Cancel</a>
       </div>
     </div>
 
@@ -68,6 +68,7 @@
 
 </div>
 
+<div th:replace="~{fragments/footer :: footer-links}" class="mt-auto"></div>
 <div th:replace="~{fragments/footer :: bootstrap-js}"></div>
 <div th:replace="~{fragments/footer :: js}"></div>
 
