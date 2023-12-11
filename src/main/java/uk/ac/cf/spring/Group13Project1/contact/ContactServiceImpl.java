@@ -16,5 +16,8 @@ public class ContactServiceImpl implements ContactService {
     public List<Contact> getContacts(){return contactRepository.getContacts();}
     public Contact getContactByID(Long id){return contactRepository.getContactByID(id);}
     public void save(Contact contact){contactRepository.saveContact(contact);}
+    public void updateContact(Contact contact){
+        contactRepository.update(contact);
+    }
 
 }
