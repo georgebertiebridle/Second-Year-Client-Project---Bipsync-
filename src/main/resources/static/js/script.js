@@ -67,5 +67,4 @@ function updateTemplateName(templateId) {
     let templateName = document.getElementById("templateName").value;
     let btnAddItem = document.getElementById("btnAddItem");
     btnAddItem.setAttribute('href', "/templates/" + templateId + "/" + templateName + "/addItem");
-
 }

@@ -5,6 +5,7 @@ import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.Group13Project1.models.Employee;
 import uk.ac.cf.spring.Group13Project1.models.Item;
 import uk.ac.cf.spring.Group13Project1.models.ItemForm;
+import uk.ac.cf.spring.Group13Project1.models.Template;
 
 import java.util.Arrays;
 import java.util.List;
@@ -23,8 +24,10 @@ public class ChecklistController {
         Employee employee = checklistService.getEmployeeById(id);
         ItemForm itemForm = new ItemForm();
         itemForm.setItemList(checklistItems);
+        List<Template> templates = checklistService.getTemplates();
         modelAndView.addObject("employee", employee);
         modelAndView.addObject("itemForm", itemForm);
+        modelAndView.addObject("templates", templates);
         return modelAndView;
     }
 

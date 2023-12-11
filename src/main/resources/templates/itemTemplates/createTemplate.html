@@ -15,10 +15,11 @@
 
   <div class="container">
 
-    <form th:object="${template}" th:action="@{../../templates/create/submit}" method="post">
+    <form th:object="${template}" th:action="@{../../templates/create}" method="post">
 
       <div class="row">
         <div class="mb-3">
+          <input type="hidden" th:field="*{templateId}">
           <label for="templateName" class="form-label">Template Name:</label>
           <input type="text" class="form-control" id="templateName" th:field="*{templateName}">
         </div>

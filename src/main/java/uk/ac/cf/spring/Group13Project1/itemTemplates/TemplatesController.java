@@ -75,10 +75,24 @@ public class TemplatesController {
         return modelAndView;
     }
 
-    @PostMapping("templates/create/submit")
+    @PostMapping("templates/create")
     public ModelAndView saveTemplate(@ModelAttribute("template") Template template) {
-        ModelAndView modelAndView = new ModelAndView("redirect:/employees");
-        template = templatesService.updateTemplate(template);
+
+        System.out.println("TEMPLATE ID: " + template.getTemplateId());
+        System.out.println("TEMPLATE NAME: " + template.getTemplateName());
+
+        Template newTemplate = new Template();
+        newTemplate.setTemplateId(template.getTemplateId());
+        newTemplate.setTemplateName(template.getTemplateName());
+
+        System.out.println("TEMPLATE 2 ID: " + newTemplate.getTemplateId());
+        System.out.println("TEMPLATE 2 NAME: " + newTemplate.getTemplateName());
+
+        template = templatesService.updateTemplate(newTemplate);
+
+        System.out.println("RETURNED TEMPLATE: " + template.toString());
+
+        ModelAndView modelAndView = new ModelAndView("redirect:/templates");
         return modelAndView;
     }
 

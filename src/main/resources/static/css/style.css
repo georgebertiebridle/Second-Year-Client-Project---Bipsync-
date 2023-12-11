@@ -29,3 +29,6 @@
     background: white;
 }
 
+#apply-template:hover {
+    background-color: rgb(0,0,0,0.1) !important;
+}

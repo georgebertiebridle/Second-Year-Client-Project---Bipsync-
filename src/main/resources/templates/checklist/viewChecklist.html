@@ -39,7 +39,41 @@
             <a type="button"  class="btn btn-primary float-end ms-1" th:href="@{/items/create/__${employee.getId()}__}">
                 Create Item
             </a>
-            <button type="submit" form="checklistForm" class="btn btn-secondary float-end" id="saveChanges"s  disabled>Save Changes</button>
+
+            <!-- Button trigger modal -->
+            <button type="button" class="btn btn-primary float-end" data-bs-toggle="modal" data-bs-target="#addTemplateModal">
+                Add template
+            </button>
+
+            <!-- Modal -->
+            <div class="modal fade" id="addTemplateModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="addTemplateModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="staticBackdropLabel">Add Template</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+
+                            <span th:each="template : ${templates}">
+
+                                <a class="row rounded border p-3" id="apply-template" th:href="@{/checklist/__${employee.getId()}__/apply/${template.templateId}">
+                                    <p th:text="${template.templateName}"></p>
+                                </a>
+                            </span>
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-primary">Understood</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <button type="submit" form="checklistForm" class="btn btn-secondary float-end" id="saveChanges"s  disabled>Save Changes</button>#
             <input class="d-none" value="0" id="unsavedCheckCounter"></input>
         </div>
     </div>

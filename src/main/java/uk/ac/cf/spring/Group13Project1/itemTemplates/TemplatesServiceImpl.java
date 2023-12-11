@@ -3,7 +3,7 @@ package uk.ac.cf.spring.Group13Project1.itemTemplates;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import uk.ac.cf.spring.Group13Project1.Repositories.item.ItemRepository;
-import uk.ac.cf.spring.Group13Project1.Repositories.itemTemplates.templatesRepository;
+import uk.ac.cf.spring.Group13Project1.Repositories.itemTemplates.TemplatesRepository;
 import uk.ac.cf.spring.Group13Project1.models.Item;
 import uk.ac.cf.spring.Group13Project1.models.Template;
 
@@ -13,7 +13,7 @@ import java.util.List;
 public class TemplatesServiceImpl implements TemplatesService{
 
     @Autowired
-    templatesRepository templatesRepository;
+    TemplatesRepository templatesRepository;
 
     @Autowired
     ItemRepository itemRepository;

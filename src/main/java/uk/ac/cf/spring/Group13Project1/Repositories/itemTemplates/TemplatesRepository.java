@@ -4,7 +4,7 @@ import uk.ac.cf.spring.Group13Project1.models.Template;
 
 import java.util.List;
 
-public interface templatesRepository {
+public interface TemplatesRepository {
 
     Template saveTemplate(Template template);
     Template getTemplateById(String templateId);
