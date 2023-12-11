@@ -16,7 +16,7 @@
     <div class="container-fluid">
       <a class="navbar-brand" th:href="@{/employees}"><i class="bi bi-house-door-fill"></i> Bipsync </a>
         <div class="d-flex">
-          <a type="button" class="btn btn-primary" th:href="@{/templates}">Templates</a>
+          <a type="button" class="btn btn-primary" th:href="@{/templates}">Templates <i class="bi bi-clipboard"></i></a>
           <div sec:authorize="hasRole('ROLE_ADMIN')">
             <a class="btn btn-primary mx-2" id="userList" href="/userList"> Manage Staff <i class="bi bi-people"></i></a>
           </div>

@@ -25,12 +25,13 @@
 
       <div class="row">
         <div class="col">
+          <p class="hidden" value="0" id="tmpItemCounter"></p>
           <a type="button" th:attr="onclick=|updateTemplateName('${template.getTemplateId}')|" id="btnAddItem" class="btn btn-primary float-end mt-3">+ Add item</a>
         </div>
       </div>
 
       <div th:each="item : ${items}">
-        <div class="row border rounded p-2 mt-3">
+        <div class="row border rounded p-2 mt-3 tmpItemCounter">
 
           <div class="col-4">
             <p><b>Title:</b> <p th:text="${item.getTitle()}"></p></p>
@@ -39,7 +40,7 @@
             <p><b>Description:</b> <p th:text="${item.getDescription()}"></p></p>
           </div>
           <div class="col-2 d-flex align-items-center">
-            <button type="button" class="btn btn-primary">Edit</button>
+            <a type="button" class="btn btn-primary" th:href="@{/items/__${item.getId()}__/update}">Edit</a>
           </div>
           <div class="col-2 d-flex align-items-center">
             <a type="button" class="btn btn-danger" th:href="@{/templates/__${template.templateId}__/item/__${item.getId()}__/delete}">Delete</a>
@@ -49,8 +50,8 @@
 
       <div class="row mt-3">
         <div class="col">
-          <a type="button" class="btn btn-danger me-1" th:href="@{/templates/__${template.templateId}__/delete}">Cancel</a>
-          <button type="submit" class="btn btn-primary">Submit</button>
+          <a type="button" class="btn btn-danger me-1" th:href="@{/templates/__${template.templateId}__/delete}">Delete Template</a>
+          <button type="submit" class="btn btn-primary" onclick="return checkTmpItemCount()">Submit</button>
         </div>
       </div>
 

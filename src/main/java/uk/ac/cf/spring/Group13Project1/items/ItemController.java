@@ -40,7 +40,13 @@ public class ItemController {
     @PostMapping("/items/update")
     public ModelAndView updateItem(@ModelAttribute @Valid Item item) {
         itemService.updateItem(item);
-        ModelAndView modelAndView = new ModelAndView("redirect:/employees/" + item.getOwnerId() + "/checklist");
+        String redirectUrl;
+        if (item.getOwnerId().contains("tmp")) {
+            redirectUrl = "redirect:/templates/create/" + item.getOwnerId().substring(3);
+        } else {
+            redirectUrl = "redirect:/employees/" + item.getOwnerId() + "/checklist";
+        }
+        ModelAndView modelAndView = new ModelAndView(redirectUrl);
         return modelAndView;
     }
 

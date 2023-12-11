@@ -2,10 +2,7 @@ package uk.ac.cf.spring.Group13Project1.itemTemplates;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.Group13Project1.employees.EmployeeService;
 import uk.ac.cf.spring.Group13Project1.items.ItemService;
@@ -52,7 +49,7 @@ public class TemplatesController {
         return modelAndView;
     }
 
-    @GetMapping("/templates/create/{templateId}")
+    @GetMapping({"/templates/create/{templateId}", "/templates/{templateId}/edit"})
     public ModelAndView createTemplateForm(@PathVariable String templateId) {
         ModelAndView modelAndView = new ModelAndView("itemTemplates/createTemplate");
         Template template = templatesService.getTemplateById(templateId);
@@ -61,6 +58,7 @@ public class TemplatesController {
         modelAndView.addObject("template", template);
         return modelAndView;
     }
+
 
     @GetMapping("/templates/{templateId}/{templateName}/addItem")
     public ModelAndView addTemplateItem(@PathVariable Long templateId, @PathVariable String templateName) {
@@ -112,10 +110,9 @@ public class TemplatesController {
 
     @GetMapping("/templates/{templateId}/item/{itemId}/delete")
     public ModelAndView deleteTemplateItem(@PathVariable Long templateId, @PathVariable Long itemId) {
-        templatesService.deleteTemplateById(itemId);
+        templatesService.deleteItemById(itemId);
         ModelAndView modelAndView = new ModelAndView("redirect:/templates/create/" + templateId);
         return modelAndView;
     }
-
 
 }
