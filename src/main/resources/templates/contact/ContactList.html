@@ -25,10 +25,10 @@
       </thead>
       <tbody>
       <tr th:each="contact, iStat : ${contacts}">
-        <td><a th:href="@{/contact/{id} (id=${contact.id})}" th:text="${contact.name}"></a></td>
-        <td><a th:href="@{/contact/{id} (id=${contact.id})}" th:text="${contact.role}"></a></td>
-        <td><a th:href="@{/contact/{id} (id=${contact.id})}" th:text="${contact.email}"></a></td>
-        <td><a th:href="@{/contact/{id} (id=${contact.id})}" th:text="${contact.phone_number}"></a></td>
+        <td th:text="${contact.name}"></td>
+        <td th:text="${contact.role}"></td>
+        <td th:text="${contact.email}"></td>
+        <td th:text="${contact.phone_number}"></td>
 
         <td><a type="button" class="btn btn-primary" th:href="@{/contacts/{id} (id=${contact.id})}">View</a></td>
         <td><a type="button" class="btn btn-primary" th:href="@{/contacts/{id}/edit (id=${contact.id})}">Edit</a></td>
