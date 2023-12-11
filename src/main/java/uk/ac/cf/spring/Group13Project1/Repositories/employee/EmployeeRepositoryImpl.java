@@ -5,7 +5,6 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
 import org.springframework.stereotype.Repository;
 import uk.ac.cf.spring.Group13Project1.models.Employee;
-import uk.ac.cf.spring.Group13Project1.models.Item;
 
 import java.util.HashMap;
 import java.util.List;
@@ -59,21 +58,6 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
             throw e;
         }
     }
-
-//    public Employee saveEmployee(Employee employee){
-//        SimpleJdbcInsert jdbcInsert = new SimpleJdbcInsert(jdbc)
-//                .withTableName("employees")
-//                .usingGeneratedKeyColumns("id");
-//        Map<String, Object> parameters = new HashMap<>();
-//        parameters.put("name", employee.getName());
-//        parameters.put("role", employee.getRole());
-//        parameters.put("email", employee.getEmail());
-//        parameters.put("start_date", employee.getStartDate());
-//
-//        Number newEmployeeId = jdbcInsert.executeAndReturnKey(parameters);
-//        employee.setId(newEmployeeId.longValue());
-//        return employee;
-//    }
 
     public Employee saveEmployee(Employee employee) {
         SimpleJdbcInsert jdbcInsert = new SimpleJdbcInsert(jdbc)
