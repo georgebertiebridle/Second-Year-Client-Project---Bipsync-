@@ -40,17 +40,21 @@ public class ItemController {
     @PostMapping("/items/update")
     public ModelAndView updateItem(@ModelAttribute @Valid Item item) {
         itemService.updateItem(item);
-        ModelAndView modelAndView = new ModelAndView("redirect:/employees");
-        modelAndView.addObject("message", "Successfully updated");
+        String redirectUrl;
+        if (item.getOwnerId().contains("tmp")) {
+            redirectUrl = "redirect:/templates/create/" + item.getOwnerId().substring(3);
+        } else {
+            redirectUrl = "redirect:/employees/" + item.getOwnerId() + "/checklist";
+        }
+        ModelAndView modelAndView = new ModelAndView(redirectUrl);
         return modelAndView;
     }
 
     // -- CREATE --
-    @GetMapping("/items/create/{employeeId}")
-    public ModelAndView createItem(@PathVariable Long employeeId) {
+    @GetMapping("/items/create/{ownerId}")
+    public ModelAndView createItem(@PathVariable String ownerId) {
         ModelAndView modelAndView = new ModelAndView("/items/createItem");
-        modelAndView.addObject("item", new Item(0L, "", "", null, false, employeeId, null));
-        modelAndView.addObject("employee", employeeId);
+        modelAndView.addObject("item", new Item(0L, "", "", null, false, ownerId, null));
         return modelAndView;
     }
 
@@ -59,8 +63,13 @@ public class ItemController {
         System.out.println("Received item: " + item);
 
         employeeService.save(item);
-        ModelAndView modelAndView = new ModelAndView("redirect:/employees");
-        modelAndView.addObject("message", "Successfully created");
+        String redirectUrl;
+        if (item.getOwnerId().contains("tmp")) {
+            redirectUrl = "redirect:/templates/create/" + item.getOwnerId().substring(3);
+        } else {
+            redirectUrl = "redirect:/employees";
+        }
+        ModelAndView modelAndView = new ModelAndView(redirectUrl);
         return modelAndView;
     }
 

@@ -5,6 +5,7 @@ drop table if exists contacts;
 drop table if exists users;
 drop table if exists roles;
 drop table if exists employees;
+drop table if exists templates;
 
 CREATE TABLE IF NOT EXISTS employees(
     id bigint auto_increment primary key,
@@ -28,9 +29,8 @@ CREATE TABLE IF NOT EXISTS items(
     description varchar(75) not null,
     due_date DATETIME null,
     is_complete BOOLEAN DEFAULT 0,
-    employee_id BIGINT not null,
+    owner_id VARCHAR(50) not null,
     contacts_id bigint null,
-    CONSTRAINT fk_employee_id FOREIGN KEY (employee_id) REFERENCES employees (id),
     CONSTRAINT fk_contacts_id FOREIGN KEY (contacts_id) REFERENCES contacts (id)
 ) engine = InnoDB;
 
@@ -44,11 +44,17 @@ create table if not exists users(
     username varchar(50) not null,
     password varchar(500) not null,
     enabled boolean not null,
-    role_id int(11) not null,
+    role_id int(11) DEFAULT 2,
     assigned_id bigint null,
     CONSTRAINT fk_role_id FOREIGN KEY (role_id) REFERENCES roles (role_id),
     CONSTRAINT fk_assigned_id FOREIGN KEY (assigned_id) REFERENCES employees (id)
 
+) engine = InnoDB;
+
+
+create table if not exists templates(
+    id bigint auto_increment primary key,
+    name varchar(50) not null
 ) engine = InnoDB;
 
 DROP VIEW IF EXISTS user_authorities;

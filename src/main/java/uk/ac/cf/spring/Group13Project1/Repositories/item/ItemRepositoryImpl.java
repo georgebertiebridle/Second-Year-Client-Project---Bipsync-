@@ -28,7 +28,7 @@ public class ItemRepositoryImpl implements ItemRepository {
                 rs.getString("description"),
                 rs.getDate("due_date"),
                 rs.getBoolean("is_complete"),
-                rs.getLong("employee_id"),
+                rs.getString("owner_id"),
                 rs.getLong("contacts_id")
         );
     }
@@ -43,8 +43,8 @@ public class ItemRepositoryImpl implements ItemRepository {
         return jdbc.query(sql, itemRowMapper);
     }
 
-    public List<Item> getItemsByEmployee(Long employeeId) {
-        String sql = "SELECT * FROM items WHERE employee_id = ?";
+    public List<Item> getItemsByEmployee(String employeeId) {
+        String sql = "SELECT * FROM items WHERE owner_id = ?";
         return jdbc.query(sql, itemRowMapper, employeeId);
     }
 
@@ -57,7 +57,7 @@ public class ItemRepositoryImpl implements ItemRepository {
         parameters.put("description", item.getDescription());
         parameters.put("due_date", item.getDueDate());
         parameters.put("is_complete", item.getIsComplete());
-        parameters.put("employee_id", item.getEmployeeId());
+        parameters.put("owner_id", item.getOwnerId());
         parameters.put("contacts_id", item.getContactsId());
 
         Number newItemId = jdbcInsert.executeAndReturnKey(parameters);
@@ -65,7 +65,7 @@ public class ItemRepositoryImpl implements ItemRepository {
         return item;
     }
     public void updateItem(Item item) {
-        String sql = "update items set title = ?, description = ?, due_date = ?, contacts_id = ?, is_complete = ?, employee_id = ? where id = ?";
+        String sql = "update items set title = ?, description = ?, due_date = ?, contacts_id = ?, is_complete = ?, owner_id = ? where id = ?";
         System.out.println("Executing SQL query: " + sql);
         try {
             jdbc.update(sql,
@@ -74,7 +74,7 @@ public class ItemRepositoryImpl implements ItemRepository {
                     item.getDueDate(),
                     item.getContactsId(),
                     item.getIsComplete(),
-                    item.getEmployeeId(),
+                    item.getOwnerId(),
                     item.getId()
             );
         } catch (Exception e) {
@@ -87,6 +87,11 @@ public class ItemRepositoryImpl implements ItemRepository {
     public void deleteItemById(Long id) {
         String sql = "DELETE FROM items WHERE id=?";
         jdbc.update(sql, id);
+    }
+
+    public void deleteItemsByOwner(String ownerId) {
+        String sql = "DELETE FROM items WHERE owner_id=?";
+        jdbc.update(sql, ownerId);
     }
 
 }

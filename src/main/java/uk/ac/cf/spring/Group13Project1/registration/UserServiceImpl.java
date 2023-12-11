@@ -20,12 +20,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User registerUser(User user) {
-        System.out.println("Entering registerUser method");
-
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-
-        System.out.println("Exiting registerUser method");
-
         return userRepository.save(user);
     }
 

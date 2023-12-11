@@ -19,6 +19,7 @@
           <div >
             <a class="btn btn-primary mx-1" id="addEmployee" href="/employees/addEmployee"> Add Employee <i class="bi bi-person-add"></i></a>
           </div>
+          <a type="button" class="btn btn-primary" th:href="@{/templates}">Templates <i class="bi bi-clipboard"></i></a>
           <div sec:authorize="hasRole('ROLE_ADMIN')">
             <a class="btn btn-primary mx-2" id="userList" href="/userList"> Manage Staff <i class="bi bi-people"></i></a>
           </div>

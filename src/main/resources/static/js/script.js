@@ -62,3 +62,19 @@ function checkItem(checkId) {
         }
     }
 }
+
+function updateTemplateName(templateId) {
+    let templateName = document.getElementById("templateName").value;
+    let btnAddItem = document.getElementById("btnAddItem");
+    btnAddItem.setAttribute('href', "/templates/" + templateId + "/" + templateName + "/addItem");
+}
+
+function checkTmpItemCount() {
+    let itemCount = document.querySelectorAll('.tmpItemCounter').length;
+    if (itemCount > 0) {
+        return true;
+    } else {
+        window.alert("No items in template")
+        return false;
+    }
+}

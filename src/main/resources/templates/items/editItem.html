@@ -21,7 +21,7 @@
 
     <form th:action="@{/items/update}" method="post" th:object="${item}" class="was-validated" onsubmit="return confirm('Are you sure you want to update the information?')">
       <input type="hidden" th:field="*{id}"/>
-      <input type="hidden" th:field="*{employeeId}"/>
+      <input type="hidden" th:field="*{ownerId}"/>
       <input type="hidden" th:field="*{isComplete}"/>
 
       <div class="form-group">
@@ -38,12 +38,17 @@
         <div class="invalid-feedback">Please fill out this field.</div>
       </div>
 
-      <div class="form-group">
-        <label for="dueDate">Due Date:</label>
-        <input id="dueDate" name="dueDate" type="date" th:field="*{dueDate}" class="form-control" required/>
-        <div class="valid-feedback">Valid.</div>
-        <div class="invalid-feedback">Invalid Email</div>
-      </div>
+      <span th:if="${#strings.contains(item.ownerId, 't')}">
+          <input type="hidden" th:field="*{dueDate}" th:value="0000-00-00"/>
+      </span>
+      <span th:unless="${#strings.contains(item.ownerId, 't')}">
+        <div class="form-group">
+          <label for="dueDate">Due Date:</label>
+          <input id="dueDate" name="dueDate" type="date" th:field="*{dueDate}" class="form-control" required/>
+          <div class="valid-feedback">Valid.</div>
+          <div class="invalid-feedback">Invalid Email</div>
+        </div>
+      </span>
 
       <div class="form-group">
         <label id="contactsId" for="contactsId">Contacts:</label>
