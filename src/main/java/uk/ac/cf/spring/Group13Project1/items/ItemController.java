@@ -40,8 +40,7 @@ public class ItemController {
     @PostMapping("/items/update")
     public ModelAndView updateItem(@ModelAttribute @Valid Item item) {
         itemService.updateItem(item);
-        ModelAndView modelAndView = new ModelAndView("redirect:/employees");
-        modelAndView.addObject("message", "Successfully updated");
+        ModelAndView modelAndView = new ModelAndView("redirect:/employees/" + item.getOwnerId() + "/checklist");
         return modelAndView;
     }
 

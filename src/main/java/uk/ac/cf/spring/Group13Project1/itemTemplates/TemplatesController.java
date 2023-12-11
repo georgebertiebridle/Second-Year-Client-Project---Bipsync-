@@ -77,23 +77,45 @@ public class TemplatesController {
 
     @PostMapping("templates/create")
     public ModelAndView saveTemplate(@ModelAttribute("template") Template template) {
-
-        System.out.println("TEMPLATE ID: " + template.getTemplateId());
-        System.out.println("TEMPLATE NAME: " + template.getTemplateName());
-
         Template newTemplate = new Template();
         newTemplate.setTemplateId(template.getTemplateId());
         newTemplate.setTemplateName(template.getTemplateName());
-
-        System.out.println("TEMPLATE 2 ID: " + newTemplate.getTemplateId());
-        System.out.println("TEMPLATE 2 NAME: " + newTemplate.getTemplateName());
-
         template = templatesService.updateTemplate(newTemplate);
-
-        System.out.println("RETURNED TEMPLATE: " + template.toString());
-
         ModelAndView modelAndView = new ModelAndView("redirect:/templates");
         return modelAndView;
     }
+
+    @GetMapping("templates/{templateId}/apply/{userId}")
+    public ModelAndView applyTemplate(@PathVariable Long templateId, @PathVariable Long userId) {
+        List<Item> allItems = templatesService.getItemsByOwner("tmp" + templateId);
+        for (Item item : allItems) {
+            Item newItem = new Item();
+            newItem.setTitle(item.getTitle());
+            newItem.setDescription(item.getDescription());
+            newItem.setDueDate(item.getDueDate());
+            newItem.setIsComplete(item.getIsComplete());
+            newItem.setOwnerId(userId.toString());
+            newItem.setContactsId(item.getContactsId());
+            templatesService.saveItem(newItem);
+        }
+        ModelAndView modelAndView = new ModelAndView("redirect:/employees/" + userId + "/checklist");
+        return modelAndView;
+    }
+
+    @GetMapping("templates/{templateId}/delete")
+    public ModelAndView deleteTemplate(@PathVariable Long templateId) {
+        templatesService.deleteTemplateById(templateId);
+        templatesService.deleteItemsByOwner("tmp" + templateId);
+        ModelAndView modelAndView = new ModelAndView("redirect:/templates");
+        return modelAndView;
+    }
+
+    @GetMapping("/templates/{templateId}/item/{itemId}/delete")
+    public ModelAndView deleteTemplateItem(@PathVariable Long templateId, @PathVariable Long itemId) {
+        templatesService.deleteTemplateById(itemId);
+        ModelAndView modelAndView = new ModelAndView("redirect:/templates/create/" + templateId);
+        return modelAndView;
+    }
+
 
 }

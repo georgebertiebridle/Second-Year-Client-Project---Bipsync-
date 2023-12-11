@@ -17,38 +17,43 @@
 
     <form th:object="${template}" th:action="@{../../templates/create}" method="post">
 
-      <div class="row">
-        <div class="mb-3">
-          <input type="hidden" th:field="*{templateId}">
-          <label for="templateName" class="form-label">Template Name:</label>
-          <input type="text" class="form-control" id="templateName" th:field="*{templateName}">
-        </div>
+      <div class="row mt-3 mb-3">
+        <input type="hidden" th:field="*{templateId}">
+         <label for="templateName" class="form-label">Template Name:</label>
+        <input type="text" class="form-control" id="templateName" th:field="*{templateName}">
       </div>
 
-      <a type="button" th:attr="onclick=|updateTemplateName('${template.getTemplateId}')|" id="btnAddItem" class="btn btn-primary mt-3">Add item</a>
+      <div class="row">
+        <div class="col">
+          <a type="button" th:attr="onclick=|updateTemplateName('${template.getTemplateId}')|" id="btnAddItem" class="btn btn-primary float-end mt-3">+ Add item</a>
+        </div>
+      </div>
 
       <div th:each="item : ${items}">
         <div class="row border rounded p-2 mt-3">
 
-          <div class="col-8">
-            <div class="row">
-              <p th:text="${item.getTitle()}"></p>
-            </div>
-            <div class="row">
-              <p th:text="${item.getDescription()}"></p>
-            </div>
+          <div class="col-4">
+            <p><b>Title:</b> <p th:text="${item.getTitle()}"></p></p>
+          </div>
+          <div class="col-4">
+            <p><b>Description:</b> <p th:text="${item.getDescription()}"></p></p>
           </div>
           <div class="col-2 d-flex align-items-center">
             <button type="button" class="btn btn-primary">Edit</button>
           </div>
           <div class="col-2 d-flex align-items-center">
-            <button type="button" class="btn btn-danger">Delete</button>
+            <a type="button" class="btn btn-danger" th:href="@{/templates/__${template.templateId}__/item/__${item.getId()}__/delete}">Delete</a>
           </div>
         </div>
       </div>
 
+      <div class="row mt-3">
+        <div class="col">
+          <a type="button" class="btn btn-danger me-1" th:href="@{/templates/__${template.templateId}__/delete}">Cancel</a>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </div>
 
-      <button type="submit" class="btn btn-primary mt-3">Submit</button>
     </form>
 
   </div>

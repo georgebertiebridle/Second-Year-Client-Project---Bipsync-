@@ -64,4 +64,10 @@ public class TemplatesRepositoryImpl implements TemplatesRepository {
         return jdbc.query(sql, templateRowMapper);
     }
 
+    public void deleteTemplateById(Long templateId) {
+        String sql = "DELETE FROM templates WHERE id=?";
+        jdbc.update(sql, templateId);
+    }
+
+
 }

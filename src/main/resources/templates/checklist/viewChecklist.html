@@ -40,12 +40,10 @@
                 Create Item
             </a>
 
-            <!-- Button trigger modal -->
-            <button type="button" class="btn btn-primary float-end" data-bs-toggle="modal" data-bs-target="#addTemplateModal">
+            <button type="button" class="btn btn-primary float-end ms-1" data-bs-toggle="modal" data-bs-target="#addTemplateModal">
                 Add template
             </button>
 
-            <!-- Modal -->
             <div class="modal fade" id="addTemplateModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="addTemplateModalLabel" aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
@@ -56,8 +54,7 @@
                         <div class="modal-body">
 
                             <span th:each="template : ${templates}">
-
-                                <a class="row rounded border p-3" id="apply-template" th:href="@{/checklist/__${employee.getId()}__/apply/${template.templateId}">
+                                <a class="row rounded border p-3" id="apply-template" th:href="@{/templates/__${template.templateId}__/apply/__${employee.getId()}__}">
                                     <p th:text="${template.templateName}"></p>
                                 </a>
                             </span>

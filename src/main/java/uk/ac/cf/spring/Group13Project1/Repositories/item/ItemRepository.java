@@ -14,5 +14,6 @@ public interface ItemRepository {
     Item saveItem(Item item);
     void updateItem(Item item);
     void deleteItemById(Long id);
+    void deleteItemsByOwner(String ownerId);
 
 }

@@ -23,12 +23,12 @@
 
   <div th:each="template: ${templates}">
 
-    <div class="row rounded border mt-3 p-3">
+    <div class="row rounded border border-2 mt-3 p-3">
       <div class="col">
-        <p th:text="${template.templateName}"></p>
+        <p><b>Title:</b> <p th:text="${template.templateName}"></p></p>
       </div>
-      <div class="col">
-        <a type="button" class="btn btn-primary float-end">View</a>
+      <div class="col d-flex flex-row-reverse align-items-center">
+        <a type="button" class="btn btn-primary">View</a>
       </div>
     </div>
 

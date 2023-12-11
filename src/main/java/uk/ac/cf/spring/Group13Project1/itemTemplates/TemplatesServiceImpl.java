@@ -22,7 +22,11 @@ public class TemplatesServiceImpl implements TemplatesService{
     public Template getTemplateById(String templateId) { return templatesRepository.getTemplateById(templateId); }
     public Template updateTemplate(Template template) { return templatesRepository.updateTemplate(template); }
     public List<Template> getTemplates() { return templatesRepository.getTemplates(); };
+    public void deleteTemplateById(Long templateId) { templatesRepository.deleteTemplateById(templateId); }
 
     public List<Item> getItemsByOwner(String ownerId) { return itemRepository.getItemsByEmployee(ownerId); }
+    public Item saveItem(Item item) { return itemRepository.saveItem(item); }
+    public void deleteItemById(Long itemId) { itemRepository.deleteItemById(itemId); }
+    public void deleteItemsByOwner(String ownerId) {itemRepository.deleteItemsByOwner(ownerId);}
 
 }

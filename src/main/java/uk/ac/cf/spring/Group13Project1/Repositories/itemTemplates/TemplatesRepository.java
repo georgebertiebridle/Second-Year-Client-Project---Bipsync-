@@ -10,5 +10,6 @@ public interface TemplatesRepository {
     Template getTemplateById(String templateId);
     Template updateTemplate(Template template);
     List<Template> getTemplates();
+    void deleteTemplateById(Long templateId);
 
 }

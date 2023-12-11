@@ -88,4 +88,9 @@ public class ItemRepositoryImpl implements ItemRepository {
         jdbc.update(sql, id);
     }
 
+    public void deleteItemsByOwner(String ownerId) {
+        String sql = "DELETE FROM items WHERE owner_id=?";
+        jdbc.update(sql, ownerId);
+    }
+
 }
