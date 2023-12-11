@@ -45,16 +45,6 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public Item getItemById(Long id) {
-        return itemRepository.getItemById(id);
-    }
-
-    @Override
-    public void updateItem(Item updatedItem) {
-        itemRepository.updateItem(updatedItem);
-    }
-
-    @Override
     public Item save(Item item){
         return itemRepository.saveItem(item);
     }
@@ -79,5 +69,6 @@ public class EmployeeServiceImpl implements EmployeeService {
         }
         return true;
     }
+
 
 }
