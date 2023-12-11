@@ -60,6 +60,8 @@ public class ItemController {
 
     @PostMapping("/items/create")
     public ModelAndView createItem(@ModelAttribute("item") Item item) {
+        System.out.println("Received item: " + item);
+
         employeeService.save(item);
         String redirectUrl;
         if (item.getOwnerId().contains("tmp")) {
