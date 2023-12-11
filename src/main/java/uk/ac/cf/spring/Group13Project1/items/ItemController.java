@@ -37,6 +37,7 @@ public class ItemController {
         Item item = itemService.getItemById(id);
         ModelAndView modelAndView = new ModelAndView("/items/editItem");
         modelAndView.addObject("item", item);
+        modelAndView.addObject("contacts", contactService.getContacts());
         return modelAndView;
     }
 

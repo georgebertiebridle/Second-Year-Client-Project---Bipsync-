@@ -46,15 +46,12 @@
       </div>
 
       <div class="form-group">
-        <label id="contactsId" for="contactsId">Contacts:</label>
-        <Select type="" th:field="*{contactsId}" class="form-control" required/>
-          <option th:value="1">Ben</option>
-          <option th:value="2">Contact 2</option>
-          <option th:value="3">Contact 3</option>
+        <label th:object="${contacts}" id="contactsId" for="contactsId">Contacts:</label>
+        <select th:field="*{contactsId}" class="form-control" required>
+          <option th:each="contact : ${contacts}" th:value="${contact.id}" th:text="${contact.name}"></option>
         </select>
-        <div class="valid-feedback">Valid.</div>
-        <div class="invalid-feedback">Please fill out this field.</div>
       </div>
+      <br>
 
       <button type="submit" class="btn btn-primary">Update Item</button>
 
