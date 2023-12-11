@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS employees(
     id bigint auto_increment primary key,
     name varchar(50) NOT NULL,
     role varchar(50) NOT NULL,
-    email varchar(70) NOT NULL,
+    email varchar(70) NOT NULL default "test@test.com",
     start_date DATE
 ) engine = InnoDB;
 
@@ -56,5 +56,3 @@ CREATE VIEW user_authorities AS
 SELECT u.username AS username, CONCAT("ROLE_", r.name) AS authority
 FROM users u
          JOIN roles r ON u.role_id = r.role_id;
-
-

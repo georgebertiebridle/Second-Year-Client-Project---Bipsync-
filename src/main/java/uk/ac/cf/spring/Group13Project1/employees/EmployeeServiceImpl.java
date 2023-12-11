@@ -34,6 +34,12 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    public Employee saveEmployee(Employee employee){
+        System.out.println("Saving employee: " + employee);
+        return employeeRepository.saveEmployee(employee);
+    }
+
+    @Override
     public List<Item> getItems() {
         return itemRepository.getItems();
     }
