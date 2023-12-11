@@ -37,9 +37,7 @@ public class EmailService {
         if (mimeMessage.getSentDate() == null) {
             mimeMessage.setSentDate(new Date());
         }
-//            FileSystemResource fileSystemResource = new FileSystemResource(new File("C:\\Users\\c21065983\\Degree\\Year 2- Client Project (Actual Project)\\ase-year-2-group-13-project-1\\src\\main\\resources\\static\\images\\BipSyncLogo.png"));
-//
-//            mimeMessageHelper.addAttachment(Objects.requireNonNull(fileSystemResource.getFilename()), fileSystemResource);
+
 
             javaMailSender.send(mimeMessage);
 
