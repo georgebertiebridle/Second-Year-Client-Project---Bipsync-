@@ -4,18 +4,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
-import uk.ac.cf.spring.Group13Project1.employees.EmployeeService;
+import uk.ac.cf.spring.Group13Project1.contact.ContactService;
 import uk.ac.cf.spring.Group13Project1.items.ItemService;
 import uk.ac.cf.spring.Group13Project1.models.Item;
-import uk.ac.cf.spring.Group13Project1.models.ItemForm;
 import uk.ac.cf.spring.Group13Project1.models.Template;
-import uk.ac.cf.spring.Group13Project1.models.TemplateWrapper;
 
-import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 
 @Controller
@@ -23,11 +16,13 @@ public class TemplatesController {
 
     private final ItemService itemService;
     private final TemplatesService templatesService;
+    private final ContactService contactService;
 
     @Autowired
-    public TemplatesController(ItemService itemService, TemplatesService templatesService) {
+    public TemplatesController(ItemService itemService, TemplatesService templatesService, ContactService contactService) {
         this.itemService = itemService;
         this.templatesService = templatesService;
+        this.contactService = contactService;
     }
 
     @GetMapping("/templates")
@@ -70,6 +65,8 @@ public class TemplatesController {
         String fullTemplateId = "tmp" + templateId;
         java.sql.Date dueDate = new java.sql.Date(0L);
         modelAndView.addObject("item", new Item(0L, "", "", dueDate, false, fullTemplateId, null));
+        modelAndView.addObject("contacts", contactService.getContacts());
+
         return modelAndView;
     }
 

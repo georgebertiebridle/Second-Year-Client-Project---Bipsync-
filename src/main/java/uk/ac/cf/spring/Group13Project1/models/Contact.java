@@ -15,4 +15,7 @@ public class Contact {
     public boolean isNew() {
         return this.id == 0;
     }
+
+    public Contact(){
+    }
 }

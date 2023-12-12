@@ -4,6 +4,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import uk.ac.cf.spring.Group13Project1.models.Contact;
+import uk.ac.cf.spring.Group13Project1.models.Employee;
 
 import java.util.List;
 
@@ -39,16 +40,21 @@ public class ContactRepositoryImpl implements ContactRepository{
         return jdbc.queryForObject(sql, contactRowMapper, id);
     }
 
-    private void update(Contact contact) {
-        String contactsInsertSql =
-                "update contacts set name = ?, set role = ?, set email = ?, set phone_number = ?, where id = ?";
-        jdbc.update(contactsInsertSql,
-                contact.getId(),
-                contact.getName(),
-                contact.getRole(),
-                contact.getEmail(),
-                contact.getPhone_number()
-        );
+    public void update(Contact contact){
+        String sql = "update contacts set name = ?, role = ?, email = ?, phone_number = ? where id = ?";
+        try {
+            jdbc.update(sql,
+                    contact.getName(),
+                    contact.getRole(),
+                    contact.getEmail(),
+                    contact.getPhone_number(),
+                    contact.getId()
+            );
+        } catch (Exception e) {
+            System.err.println("Error updating employee with ID: " + contact.getId());
+            e.printStackTrace();
+            throw e;
+        }
     }
 
     public void saveContact(Contact contact) {
