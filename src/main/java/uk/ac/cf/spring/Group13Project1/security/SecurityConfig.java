@@ -26,7 +26,8 @@ public class SecurityConfig {
         String[] staticResources = {
                 "/css/**",
                 "/images/**",
-                "/js/**"
+                "/js/**",
+                "/fonts/**"
         };
 
         http.authorizeHttpRequests(request -> request

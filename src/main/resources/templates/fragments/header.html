@@ -12,19 +12,19 @@
 </head>
 <body>
 
-  <nav class="navbar navbar-expand-lg bg-body-tertiary" th:fragment="navbar">
+  <nav class="navbar navbar-expand-lg bg-main py-3 px-2" th:fragment="navbar">
     <div class="container-fluid">
-      <a class="navbar-brand" th:href="@{/employees}"><i class="bi bi-house-door-fill"></i> Bipsync </a>
+      <a class="" th:href="@{/employees}"> <img th:src="@{/images/bipsync-logo.svg}" id="navbarLogo" alt="Bipsync Logo"> </a>
         <div class="d-flex">
           <div >
-            <a class="btn btn-primary mx-1" id="addEmployee" href="/employees/addEmployee"> Add Employee <i class="bi bi-person-add"></i></a>
+            <a class="btn text-light me-3" id="addEmployee" href="/employees/addEmployee"> Add Employee <i class="bi bi-person-add"></i></a>
           </div>
-          <a type="button" class="btn btn-primary" th:href="@{/templates}">Templates <i class="bi bi-clipboard"></i></a>
+          <a type="button" class="btn text-light me-3" th:href="@{/templates}">Templates <i class="bi bi-clipboard"></i></a>
           <div sec:authorize="hasRole('ROLE_ADMIN')">
-            <a class="btn btn-primary mx-2" id="userList" href="/userList"> Manage Staff <i class="bi bi-people"></i></a>
+            <a class="btn text-light me-3" id="userList" href="/userList"> Manage Staff <i class="bi bi-people"></i></a>
           </div>
           <form method="post" th:action="@{/logout}">
-            <div><input class="btn btn-danger" type="submit" value="logout"/>
+            <div><input class="btn btn-btnMain" type="submit" value="logout"/>
               <input name="${_csrf.parameterName}"
                      type="hidden"
                      value="${_csrf.token}"/></div>

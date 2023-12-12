@@ -1,18 +1,34 @@
+@import url("login.css");
+@import url("navbar.css");
+
 :root {
     --main-colour: #2A2731;
+    --btn-3-colour: #05ED99;
+    --btn-2-colour: #333139;
+    --btn-1-colour: #D75C3A;
 }
 
-.bg-main {
-    background-color: var(--main-colour);
+@font-face {
+    font-family: "rionaSansReg";
+    src: url(../fonts/rionaSansReg.ttf);
 }
+body { font-family: rionaSansReg; }
 
-/* NAVBAR */
-.navbar-brand {
-    font-size: 1.5rem;
+@font-face {
+    font-family: "rionaSansMed";
+    src: url(../fonts/rionaSansMed.ttf);
 }
-.navbar-brand:hover {
-    color: #61686b !important;
-}
+.btn { font-family: rionaSansMed; }
+
+.bg-main { background-color: var(--main-colour) !important; }
+
+.btn-btnMain { background-color: var(--btn-1-colour) !important; }
+.btn-btn2 { background-color: var(--btn-2-colour) !important; }
+.btn-btn3 { background-color: var(--btn-3-colour) !important; }
+.btn:hover, .btn-btnMain:hover, btn-btn2:hover, btn-btn3 { filter: brightness(80%); }
+
+.h-full { height: 100vh; }
+
 
 #userList{
     font-size: 1rem;
