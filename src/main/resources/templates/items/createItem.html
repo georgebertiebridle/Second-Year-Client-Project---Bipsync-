@@ -17,13 +17,12 @@
 
 <main>
   <div class="container mt-5 p-5">
-    <h2 class="text-center" >Create Item for: </h2>
+    <h2 class="text-center" >Create Item:</h2>
 
 <!--display current employee-->
-
     <form th:action="@{/items/create}" method="post" th:object="${item}" class="was-validated">
       <input type="hidden" th:field="*{id}"/>
-      <input type="hidden" th:field="*{employeeId}"/>
+      <input type="hidden" th:field="*{ownerId}"/>
 
       <div class="form-group">
         <label for="item">Title:</label>
@@ -39,12 +38,17 @@
         <div class="invalid-feedback">Please fill out this field.</div>
       </div>
 
-      <div class="form-group">
-        <label for="dueDate">Due Date:</label>
-        <input id="dueDate" name="dueDate" type="date" th:field="*{dueDate}" class="form-control" required/>
-        <div class="valid-feedback">Valid.</div>
-        <div class="invalid-feedback">Please add a date</div>
-      </div>
+      <span th:if="${#strings.contains(item.ownerId, 't')}">
+          <input type="hidden" th:field="*{dueDate}" th:value="0000-00-00"/>
+      </span>
+      <span th:unless="${#strings.contains(item.ownerId, 't')}">
+        <div class="form-group">
+          <label for="dueDate">Due Date:</label>
+          <input id="dueDate" name="dueDate" type="date" th:field="*{dueDate}" class="form-control" required/>
+          <div class="valid-feedback">Valid.</div>
+          <div class="invalid-feedback">Please add a date</div>
+        </div>
+      </span>
 
       <div class="form-group">
         <label th:object="${contacts}" id="contactsId" for="contactsId">Contacts:</label>

@@ -34,6 +34,9 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public User save(User user) {
+
+        System.out.println("We getting here.");
+
         SimpleJdbcInsert jdbcInsert = new SimpleJdbcInsert(jdbc)
                 .withTableName("users")
                 .usingGeneratedKeyColumns("id");
@@ -47,6 +50,8 @@ public class UserRepositoryImpl implements UserRepository {
 
         Number newUserId = jdbcInsert.executeAndReturnKey(parameters);
         user.setId(newUserId.longValue());
+
+
 
         return user;
     }

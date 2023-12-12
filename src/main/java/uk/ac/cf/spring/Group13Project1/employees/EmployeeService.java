@@ -10,12 +10,11 @@ public interface EmployeeService {
     List<Employee> getEmployees();
     Employee getEmployeeById(Long id);
     void updateEmployee(Employee employee);
-    Employee saveEmployee(Employee employee);
-    void updateItem(Item item);
     Item save(Item item);
     List<Item> getItems();
-    Item getItemById(Long id);
-    List<Item> getItemByEmployee(Long employee_id);
+    List<Item> getItemByEmployee(String employeeId);
+    Employee saveEmployee(Employee employee);
+
     Boolean isChecklistComplete(Employee employee);
 
 }
