@@ -10,7 +10,7 @@ INSERT INTO employees (name, role, email, start_date) VALUES
 INSERT INTO contacts (name, role, email, phone_number) VALUES
 ('Ben', 'IT support', 'ben.ben@example.com', '1234567890'),
 ('Robert Smith', 'Customer Support', 'robert.smith@example.com', '2345678901'),
-('Emily Davis', 'Marketing Specialist', 'emily.davis@example.com', '3456789012'),
+('Emily Davis', 'Marketing Specialist', 'emily.davis@example.com', '3456789012');
 
 -- items --
 INSERT INTO items (title, description, due_date, is_complete,owner_id, contacts_id) VALUES
