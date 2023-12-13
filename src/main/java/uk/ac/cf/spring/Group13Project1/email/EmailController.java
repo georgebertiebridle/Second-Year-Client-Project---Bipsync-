@@ -14,7 +14,7 @@ public class EmailController {
 
 
     @GetMapping("/email/{itemId}/{emailType}")
-    public ModelAndView testMail(@PathVariable Long itemId, @PathVariable String emailType) {
+    public ModelAndView sendMail(@PathVariable Long itemId, @PathVariable String emailType) {
 
         Item item = emailService.getItemById(itemId);
         Contact contact = emailService.getContactById(item.getContactsId());
@@ -54,7 +54,7 @@ public class EmailController {
                 "\n     Item description: " + item.getDescription();
 
         emailDetails.setMsgBody(messageBody);
-        emailService.sendSimpleMail(emailDetails);
+        emailService.objectSendMail(emailDetails);
 
         ModelAndView modelAndView = new ModelAndView(redirectUrl);
         return modelAndView;

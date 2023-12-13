@@ -6,8 +6,8 @@ import uk.ac.cf.spring.Group13Project1.models.Item;
 
 public interface EmailService {
 
-    String sendSimpleMail(EmailDetails details);
-    String sendMailWithAttachment(EmailDetails details);
+    String objectSendMail(EmailDetails details);
+    EmailDetails bindEmailDetails(String recipient, String subject, String body);
 
     Item getItemById(Long id);
     Contact getContactById(Long id);

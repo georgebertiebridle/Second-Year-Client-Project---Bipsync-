@@ -28,7 +28,7 @@ public class EmailServiceImpl implements EmailService {
 
     @Value("${spring.mail.username}") private String sender;
 
-    public String sendSimpleMail(EmailDetails details)
+    public String objectSendMail(EmailDetails details)
     {
         try {
             SimpleMailMessage mailMessage
@@ -46,32 +46,15 @@ public class EmailServiceImpl implements EmailService {
         }
     }
 
-    public String
-    sendMailWithAttachment(EmailDetails details)
-    {
-        MimeMessage mimeMessage
-                = javaMailSender.createMimeMessage();
-        MimeMessageHelper mimeMessageHelper;
-        try {
-            mimeMessageHelper
-                    = new MimeMessageHelper(mimeMessage, true);
-            mimeMessageHelper.setFrom(sender);
-            mimeMessageHelper.setTo(details.getRecipient());
-            mimeMessageHelper.setText(details.getMsgBody());
-            mimeMessageHelper.setSubject(
-                    details.getSubject());
-            FileSystemResource file
-                    = new FileSystemResource(
-                    new File(details.getAttachment()));
-            mimeMessageHelper.addAttachment(
-                    file.getFilename(), file);
-            javaMailSender.send(mimeMessage);
-            return "Mail sent Successfully";
-        }
-        catch (MessagingException e) {
-            return "Error while sending mail!!!";
-        }
+    public EmailDetails bindEmailDetails(String recipient, String subject, String body) {
+        EmailDetails emailDetails = new EmailDetails();
+        emailDetails.setRecipient(recipient);
+        emailDetails.setSubject(subject);
+        emailDetails.setMsgBody(body);
+        return emailDetails;
     }
+
+
 
     public Item getItemById(Long id) { return itemRepository.getItemById(id); }
     public Contact getContactById(Long id) { return contactRepository.getContactByID(id); }
