@@ -1,18 +1,19 @@
 package uk.ac.cf.spring.Group13Project1.checklist;
 
+import org.checkerframework.checker.units.qual.A;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
-import uk.ac.cf.spring.Group13Project1.models.Employee;
-import uk.ac.cf.spring.Group13Project1.models.Item;
-import uk.ac.cf.spring.Group13Project1.models.ItemForm;
-import uk.ac.cf.spring.Group13Project1.models.Template;
+import uk.ac.cf.spring.Group13Project1.email.EmailDetails;
+import uk.ac.cf.spring.Group13Project1.email.EmailService;
+import uk.ac.cf.spring.Group13Project1.models.*;
 
-import java.util.Arrays;
 import java.util.List;
 
 @RestController
 public class ChecklistController {
 
+    @Autowired EmailService emailService;
     private final ChecklistService checklistService;
 
     public ChecklistController(ChecklistService checklistService) { this.checklistService = checklistService; }
