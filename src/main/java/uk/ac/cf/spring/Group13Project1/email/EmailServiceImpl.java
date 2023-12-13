@@ -12,21 +12,19 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 import uk.ac.cf.spring.Group13Project1.Repositories.contact.ContactRepository;
+import uk.ac.cf.spring.Group13Project1.Repositories.employee.EmployeeRepository;
 import uk.ac.cf.spring.Group13Project1.Repositories.item.ItemRepository;
 import uk.ac.cf.spring.Group13Project1.models.Contact;
+import uk.ac.cf.spring.Group13Project1.models.Employee;
 import uk.ac.cf.spring.Group13Project1.models.Item;
 
 @Service
 public class EmailServiceImpl implements EmailService {
 
-    @Autowired
-    private JavaMailSender javaMailSender;
-
-    @Autowired
-    private ItemRepository itemRepository;
-
-    @Autowired
-    private ContactRepository contactRepository;
+    @Autowired private JavaMailSender javaMailSender;
+    @Autowired private ItemRepository itemRepository;
+    @Autowired private ContactRepository contactRepository;
+    @Autowired private EmployeeRepository employeeRepository;
 
     @Value("${spring.mail.username}") private String sender;
 
@@ -76,7 +74,7 @@ public class EmailServiceImpl implements EmailService {
     }
 
     public Item getItemById(Long id) { return itemRepository.getItemById(id); }
-
     public Contact getContactById(Long id) { return contactRepository.getContactByID(id); }
+    public Employee getEmployeeById(Long id) { return employeeRepository.getEmployeeById(id); }
 
 }
