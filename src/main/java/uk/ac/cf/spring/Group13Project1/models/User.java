@@ -12,6 +12,10 @@ public class User {
     private Long roleId;
     private Long assignedId;
 
+    public User(){
+
+    }
+
     public User(Long id, String username, String password, boolean enabled, Long roleId, Long assignedId)
     {
         this.id = id;

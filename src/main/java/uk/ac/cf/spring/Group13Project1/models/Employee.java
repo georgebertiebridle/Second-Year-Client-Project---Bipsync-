@@ -25,4 +25,15 @@ public class Employee {
         this.startDate = startDate;
     }
 
+    @Override
+    public String toString() {
+        return "Employee{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", role='" + role + '\'' +
+                ", email=" + email + '\'' +
+                ", startDate=" + startDate +
+                '}';
+    }
+
 }

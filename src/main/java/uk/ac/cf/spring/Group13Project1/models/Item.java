@@ -26,4 +26,17 @@ public class Item {
         this.ownerId = ownerId;
         this.contactsId = contactsId;
     }
+
+    @Override
+    public String toString() {
+        return "Item{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                ", description='" + description + '\'' +
+                ", dueDate=" + dueDate +
+                ", isComplete=" + isComplete +
+                ", ownerId='" + ownerId + '\'' +
+                ", contactsId=" + contactsId +
+                '}';
+    }
 }
