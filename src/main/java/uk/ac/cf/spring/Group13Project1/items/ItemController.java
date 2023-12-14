@@ -14,6 +14,7 @@ public class ItemController {
     private final ItemService itemService;
     private final EmployeeService employeeService;
     private final ContactService contactService;
+
     @Autowired
     public ItemController(ItemService itemService, EmployeeService employeeService, ContactService contactService) {
         this.itemService = itemService;
@@ -68,12 +69,12 @@ public class ItemController {
     public ModelAndView createItem(@ModelAttribute("item") Item item) {
         System.out.println("Received item: " + item);
 
-        employeeService.save(item);
+        Item savedItem = itemService.saveItem(item);
         String redirectUrl;
         if (item.getOwnerId().contains("tmp")) {
             redirectUrl = "redirect:/templates/create/" + item.getOwnerId().substring(3);
         } else {
-            redirectUrl = "redirect:/employees";
+            redirectUrl = "redirect:/email/" + savedItem.getId() + "/create";
         }
         ModelAndView modelAndView = new ModelAndView(redirectUrl);
         return modelAndView;

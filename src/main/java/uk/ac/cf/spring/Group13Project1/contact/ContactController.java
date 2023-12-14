@@ -15,7 +15,6 @@ import uk.ac.cf.spring.Group13Project1.models.ContactForm;
 
 import java.util.List;
 
-@Controller
 @RestController
 public class ContactController {
 
