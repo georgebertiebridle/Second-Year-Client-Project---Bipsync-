@@ -33,7 +33,6 @@ public class LoginControllerTest {
                 .andExpect(view().name("/security/login"));
     }
     @Test
-    //@WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
     public void testSuccessfulLogin() throws Exception {
         mvc.perform(post("/login")
                         .param("username", "admin")

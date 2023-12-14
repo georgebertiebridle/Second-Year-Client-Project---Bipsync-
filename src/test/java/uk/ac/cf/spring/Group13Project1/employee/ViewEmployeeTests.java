@@ -101,6 +101,23 @@ public class ViewEmployeeTests {
 
     @Test
     @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
+    void addEmployeeTest() throws Exception {
+        Date startDate = Date.valueOf("2023-01-01");
+
+        mvc.perform(MockMvcRequestBuilders.post("/employees/added")
+                        .param("name", "test")
+                        .param("role", "test")
+                        .param("email", "test@test.com")
+                        .param("startDate", String.valueOf(startDate))
+                        .with(csrf()))
+                .andExpect(MockMvcResultMatchers.status().is3xxRedirection())
+                .andExpect(view().name("redirect:/employees"))
+                .andExpect(model().attributeExists("message"))
+                .andDo(print());
+    }
+
+    @Test
+    @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
     public void testUpdateEmployeeName(){
         //Given a candidate has two references
         Date startDate = Date.valueOf("2023-01-01");
