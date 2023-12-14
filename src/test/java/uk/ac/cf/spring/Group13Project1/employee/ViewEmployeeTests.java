@@ -2,29 +2,32 @@ package uk.ac.cf.spring.Group13Project1.employee;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 import uk.ac.cf.spring.Group13Project1.employees.EmployeeService;
-import uk.ac.cf.spring.Group13Project1.employees.EmployeesController;
 import uk.ac.cf.spring.Group13Project1.models.Employee;
-import uk.ac.cf.spring.Group13Project1.models.Item;
 
 import java.sql.Date;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -75,24 +78,26 @@ public class ViewEmployeeTests {
 
     }
 
-//    @Test
-//    @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
-//    void updateEmployeeTest() throws Exception {
-//        // Mock employee data
-//        Long employeeId = 1L;
-//        Date startDate = Date.valueOf("2023-01-01");
-//
-//        Employee updatedEmployee = new Employee(employeeId, "John Doe", "Manager", "john.doe@example.com", startDate);
-//
-//        updatedEmployee.setName("Updated Name");
-//
-//        // Perform the request and assert the response
-//        mvc.perform(MockMvcRequestBuilders.post("/employees/update")
-//                .flashAttr("updatedEmployee", updatedEmployee))
-//                .andExpect(MockMvcResultMatchers.status().is3xxRedirection())
-//                .andExpect(view().name("redirect:/employees"))
-//                .andExpect(model().attributeExists("message"));
-//    }
+    @Test
+    @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
+    void updateEmployeeTest() throws Exception {
+        // Mock employee data
+        Long employeeId = 1L;
+        Date startDate = Date.valueOf("2023-01-01");
+
+        Employee updatedEmployee = new Employee(employeeId, "John Doe", "Manager", "john.doe@example.com", startDate);
+
+        updatedEmployee.setName("Updated Name");
+
+        // Perform the request and assert the response
+        mvc.perform(MockMvcRequestBuilders.post("/employees/update")
+                .flashAttr("updatedEmployee", updatedEmployee)
+                .with(csrf()))
+                .andExpect(MockMvcResultMatchers.status().is3xxRedirection())
+                .andExpect(view().name("redirect:/employees"))
+                .andExpect(model().attributeExists("message"))
+                .andDo(print());
+    }
 
     @Test
     @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
@@ -124,6 +129,7 @@ public class ViewEmployeeTests {
         assertEquals(expectedString, mockEmployee.toString());
         System.out.println("Employee: " + mockEmployee);
     }
+
 
 }
 

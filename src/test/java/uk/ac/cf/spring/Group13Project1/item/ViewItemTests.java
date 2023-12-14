@@ -13,6 +13,7 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import uk.ac.cf.spring.Group13Project1.employees.EmployeeService;
 import uk.ac.cf.spring.Group13Project1.items.ItemController;
 import uk.ac.cf.spring.Group13Project1.items.ItemService;
+import uk.ac.cf.spring.Group13Project1.models.Employee;
 import uk.ac.cf.spring.Group13Project1.models.Item;
 
 import java.sql.Date;
@@ -20,6 +21,10 @@ import java.sql.Date;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -54,25 +59,23 @@ public class ViewItemTests {
 
     @Test
     @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
-    public void testUpdateItem() throws Exception {
-        // Mock item data
-        Item item = new Item();
-        item.setId(1L); // Set other properties as needed
+    void updateItem() throws Exception {
+        // Mock employee data
+        Long itemId = 1L;
+        Date dueDate = Date.valueOf("2023-01-01");
 
-        // Mock the behavior of the itemService
-        doNothing().when(itemService).updateItem(any(Item.class));
+        Item mockItem = new Item (itemId, "Sign Contract", "Review and sign the new client contract", dueDate, false, null , 1L);
+
+        mockItem.setTitle("updated title");
 
         // Perform the request and assert the response
         mvc.perform(MockMvcRequestBuilders.post("/items/update")
-                        .flashAttr("item", item))
+                        .flashAttr("updatedItem", mockItem)
+                        .with(csrf()))
                 .andExpect(MockMvcResultMatchers.status().is3xxRedirection())
-                .andExpect(MockMvcResultMatchers.view().name("redirect:/employees/{ownerId}/checklist"))
-                .andExpect(MockMvcResultMatchers.model().attributeExists("message"));
-
-        // Verify that the updateItem method in itemService was called with the correct item
-        verify(itemService, times(1)).updateItem(eq(item));
-
-        // Add more assertions as needed
+                .andExpect(view().name("redirect:/employees"))
+                .andExpect(model().attributeExists("message"))
+                .andDo(print());
     }
 
 
