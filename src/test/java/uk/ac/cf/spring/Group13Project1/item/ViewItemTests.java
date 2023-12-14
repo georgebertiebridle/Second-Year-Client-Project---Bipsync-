@@ -31,12 +31,8 @@ public class ViewItemTests {
     @Mock
     private EmployeeService employeeService;
 
-
     @Autowired
     private MockMvc mvc;
-
-    @InjectMocks
-    private ItemController itemController;
 
     @Test
     @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")

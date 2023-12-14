@@ -40,11 +40,6 @@ public class ViewEmployeeTests {
     @Mock
     private EmployeeService employeeService;
 
-    @InjectMocks
-    private EmployeesController employeesController;
-
-    
-
     @BeforeEach
     public void setup(WebApplicationContext webApplicationContext) {
         mvc = MockMvcBuilders
