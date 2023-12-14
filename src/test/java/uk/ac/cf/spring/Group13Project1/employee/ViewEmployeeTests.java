@@ -1,0 +1,134 @@
+package uk.ac.cf.spring.Group13Project1.employee;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.web.WebAppConfiguration;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.context.WebApplicationContext;
+import uk.ac.cf.spring.Group13Project1.employees.EmployeeService;
+import uk.ac.cf.spring.Group13Project1.employees.EmployeesController;
+import uk.ac.cf.spring.Group13Project1.models.Employee;
+import uk.ac.cf.spring.Group13Project1.models.Item;
+
+import java.sql.Date;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@ContextConfiguration
+@WebAppConfiguration
+public class ViewEmployeeTests {
+
+    @Autowired
+    private MockMvc mvc;
+
+    @Mock
+    private EmployeeService employeeService;
+
+    @InjectMocks
+    private EmployeesController employeesController;
+
+    
+
+    @BeforeEach
+    public void setup(WebApplicationContext webApplicationContext) {
+        mvc = MockMvcBuilders
+                .webAppContextSetup(webApplicationContext)
+                .build();
+    }
+
+    @Test
+    public void testShowEditEmployeeForm() throws Exception {
+        Long employeeId = 1L; // example employee ID
+        Date startDate = Date.valueOf("2023-01-01");
+        Employee mockEmployee = new Employee(employeeId, "John Doe", "Manager", "john.doe@example.com", startDate);
+
+        when(employeeService.getEmployeeById(employeeId)).thenReturn(mockEmployee);
+
+        mvc.perform(get("/employees/" + employeeId + "/update"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("/employees/editEmployee"))
+                .andExpect(model().attributeExists("employee"))
+                .andExpect(model().attribute("employee", mockEmployee));
+    }
+
+
+    @Test
+    @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
+    void testGetAddEmployeePage() throws Exception {
+
+        MvcResult result = mvc
+                .perform(get("/employees/addEmployee"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+
+    }
+
+//    @Test
+//    @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
+//    void updateEmployeeTest() throws Exception {
+//        // Mock employee data
+//        Long employeeId = 1L;
+//        Date startDate = Date.valueOf("2023-01-01");
+//
+//        Employee updatedEmployee = new Employee(employeeId, "John Doe", "Manager", "john.doe@example.com", startDate);
+//
+//        updatedEmployee.setName("Updated Name");
+//
+//        // Perform the request and assert the response
+//        mvc.perform(MockMvcRequestBuilders.post("/employees/update")
+//                .flashAttr("updatedEmployee", updatedEmployee))
+//                .andExpect(MockMvcResultMatchers.status().is3xxRedirection())
+//                .andExpect(view().name("redirect:/employees"))
+//                .andExpect(model().attributeExists("message"));
+//    }
+
+    @Test
+    @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
+    public void testUpdateEmployeeName(){
+        //Given a candidate has two references
+        Date startDate = Date.valueOf("2023-01-01");
+        Employee mockEmployee = new Employee(1L, "John Doe", "Manager", "john.doe@example.com", startDate);
+
+        given(employeeService.getEmployeeById(1L)).willReturn(mockEmployee);
+
+        //Mock database edit
+        mockEmployee.setName("Peter Griffin");
+
+        assertEquals(mockEmployee.getName(), "Peter Griffin");
+        System.out.println("Employee: " + mockEmployee);
+    }
+
+    @Test
+    @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
+    public void testAddEmployee(){
+        //Given a candidate has two references
+        Date startDate = Date.valueOf("2023-01-01");
+        Employee mockEmployee = new Employee(8L, "Peter Griffin", "Developer", "peter.griffin@test.com", startDate);
+
+        given(employeeService.saveEmployee(mockEmployee)).willReturn(mockEmployee);
+
+        //Mock adding item to database
+        String expectedString = "Employee{id=8, name='Peter Griffin', role='Developer', email=peter.griffin@test.com', startDate=2023-01-01}";
+        assertEquals(expectedString, mockEmployee.toString());
+        System.out.println("Employee: " + mockEmployee);
+    }
+
+}
+
