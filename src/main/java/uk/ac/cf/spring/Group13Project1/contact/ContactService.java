@@ -8,4 +8,5 @@ public interface ContactService {
     List<Contact> getContacts();
     Contact getContactByID(Long id);
     void save(Contact Contact);
+    void updateContact(Contact contact);
 }

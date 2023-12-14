@@ -15,4 +15,6 @@ public class ItemServiceImpl implements ItemService{
 
     public void updateItem(Item item) { itemRepository.updateItem(item); }
 
+    public Item saveItem(Item item) { return itemRepository.saveItem(item); }
+
 }
