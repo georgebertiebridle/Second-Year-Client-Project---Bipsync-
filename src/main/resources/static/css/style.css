@@ -1,8 +1,11 @@
 @import url("login.css");
 @import url("navbar.css");
+@import url("employees.css");
+
 
 :root {
     --main-colour: #2A2731;
+    --bg-2-colour: #F4F4F4;
     --btn-3-colour: #05ED99;
     --btn-2-colour: #333139;
     --btn-1-colour: #D75C3A;
@@ -12,7 +15,6 @@
     font-family: "rionaSansReg";
     src: url(../fonts/rionaSansReg.ttf);
 }
-body { font-family: rionaSansReg; }
 
 @font-face {
     font-family: "rionaSansMed";
@@ -20,15 +22,20 @@ body { font-family: rionaSansReg; }
 }
 .btn { font-family: rionaSansMed; }
 
-.bg-main { background-color: var(--main-colour) !important; }
+.bg-main { background-color: var(--main-colour); }
+.bg-bg2 {background-color: var(--bg-2-colour);}
 
 .btn-btnMain { background-color: var(--btn-1-colour) !important; }
 .btn-btn2 { background-color: var(--btn-2-colour) !important; }
 .btn-btn3 { background-color: var(--btn-3-colour) !important; }
-.btn:hover, .btn-btnMain:hover, btn-btn2:hover, btn-btn3 { filter: brightness(80%); }
+.btn:hover, .btn-btnMain:hover, btn-btn2:hover, btn-btn3:hover { filter: brightness(80%) ; }
 
 .h-full { height: 100vh; }
 
+body
+{
+    font-family: rionaSansReg;
+}
 
 #userList{
     font-size: 1rem;
