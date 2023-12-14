@@ -43,18 +43,6 @@ public class EmailServiceTest {
         private JavaMailSender javaMailSender;
 
 
-//        @Test
-//        public void testSendEmailWithAttachment() throws MessagingException {
-//            // Arrange
-//            MimeMessage mimeMessage = javaMailSender.createMimeMessage();
-//            when(javaMailSender.createMimeMessage()).thenReturn(mimeMessage);
-//
-//            MimeMessageHelper mimeMessageHelper = new MimeMessageHelper(mimeMessage, true);
-//
-//
-//            // Assert
-//            verify(javaMailSender).createMimeMessage();
-//            verify(javaMailSender).send(mimeMessage);
-//        }
     }
+
 
