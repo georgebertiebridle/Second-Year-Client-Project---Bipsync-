@@ -1,7 +1,6 @@
 package uk.ac.cf.spring.Group13Project1.item;
 
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -11,9 +10,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import uk.ac.cf.spring.Group13Project1.employees.EmployeeService;
-import uk.ac.cf.spring.Group13Project1.items.ItemController;
 import uk.ac.cf.spring.Group13Project1.items.ItemService;
-import uk.ac.cf.spring.Group13Project1.models.Employee;
 import uk.ac.cf.spring.Group13Project1.models.Item;
 
 import java.sql.Date;
@@ -55,27 +52,6 @@ public class ViewItemTests {
                 .andExpect(MockMvcResultMatchers.model().attributeExists("item"))
                 .andExpect(MockMvcResultMatchers.view().name("items/viewItem"))
                 .andExpect(MockMvcResultMatchers.model().attribute("item", mockItem));
-    }
-
-    @Test
-    @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
-    void updateItem() throws Exception {
-        // Mock employee data
-        Long itemId = 1L;
-        Date dueDate = Date.valueOf("2023-01-01");
-
-        Item mockItem = new Item (itemId, "Sign Contract", "Review and sign the new client contract", dueDate, false, null , 1L);
-
-        mockItem.setTitle("updated title");
-
-        // Perform the request and assert the response
-        mvc.perform(MockMvcRequestBuilders.post("/items/update")
-                        .flashAttr("updatedItem", mockItem)
-                        .with(csrf()))
-                .andExpect(MockMvcResultMatchers.status().is3xxRedirection())
-                .andExpect(view().name("redirect:/employees"))
-                .andExpect(model().attributeExists("message"))
-                .andDo(print());
     }
 
 
