@@ -4,22 +4,19 @@ package uk.ac.cf.spring.Group13Project1;
 import jakarta.annotation.PostConstruct;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
-import org.springframework.core.io.FileSystemResource;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
-import java.io.File;
 import java.util.Date;
-import java.util.Objects;
 
 
 @Service
-public class EmailService {
+public class EmailServices {
 
     private final JavaMailSender javaMailSender;
 
-    public EmailService(JavaMailSender javaMailSender) {
+    public EmailServices(JavaMailSender javaMailSender) {
         this.javaMailSender = javaMailSender;
     }
     @PostConstruct
