@@ -21,6 +21,7 @@ import uk.ac.cf.spring.Group13Project1.models.Template;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
@@ -50,12 +51,13 @@ public class viewTemplatesTests {
 
     @Test
     @WithMockUser(roles = "admin")
-    public void shouldBeAbleToPostToTemplate() throws Exception {
-
+    public void shouldBeAblePostToChecklist() throws Exception {
         mvc.perform(post("/templates/create")
-                .param("templateName", "testTemplate"))
+                        .param("templateName", "testTemplate")
+                        .with(csrf()))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(MockMvcResultMatchers.redirectedUrl("/templates"));
+                .andExpect(MockMvcResultMatchers.redirectedUrl("/templates"))
+                .andDo(print());
     }
 
 }
