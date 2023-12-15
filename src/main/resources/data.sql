@@ -31,5 +31,12 @@ insert into users (username, password, enabled, role_id) values
 ('ben', '$2a$12$ng.tFLtiCahEtK.2Czw.5e6YsEaxh9PRgjup83yeUe0AqzDwSre6y', true, 2),
 ('charlotte', '$2a$12$X.Re0lEnjeR8l41HNEEsfOfDelYKG.8Ldu/tQw.7Xfy9ZZ1GeeK5e', true, 2);
 
+INSERT INTO templates (name) VALUES
+('Software Engineer');
+
+INSERT INTO items (title, description, due_date, is_complete, owner_id, contacts_id) VALUES
+('Setup workstation', 'Setup employee workstation', '2023-06-01 12:00:00', 0, 'tmp1', 1),
+('Create git', 'Create git account', '2023-06-15 10:30:00', 0, 'tmp1', 1),
+('Teach code', 'Teach how to code', '2023-06-15 10:30:00', 1, 'tmp1', 1);
 
 # bcrypt encrypted hash

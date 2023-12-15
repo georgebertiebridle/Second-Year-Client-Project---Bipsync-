@@ -73,6 +73,21 @@ public class checklistTests {
                 .andDo(print());
     }
 
+    @Test
+    @WithMockUser(roles = "admin")
+    public void checkListShouldDisplayCorrectInfo() throws Exception {
 
+        MvcResult result = mvc
+                .perform(get("/employees/{id}/checklist", 1L))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+
+        String content = result.getResponse().getContentAsString();
+
+        assertTrue(content.contains("<p>Sign Contract</p>"));
+        assertTrue(content.contains("<p>Training Session</p>"));
+        assertTrue(content.contains("<span>2023-06-15</span>"));
+    }
 
 }
