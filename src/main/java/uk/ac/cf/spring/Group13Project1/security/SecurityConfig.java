@@ -25,6 +25,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(request -> request
 
+                        .requestMatchers("/login").permitAll()
                         .requestMatchers("userList").hasRole("ADMIN")
                         .requestMatchers("register").hasRole("ADMIN")
                         .requestMatchers("employees/**").hasAnyRole("ADMIN", "USER")

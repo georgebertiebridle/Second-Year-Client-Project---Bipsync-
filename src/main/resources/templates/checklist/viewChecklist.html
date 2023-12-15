@@ -108,8 +108,11 @@
                         <p><b>Due Date: </b><span th:text="${item.getDueDate()}"></span></p>
                     </div>
                     <div class="col">
-                        <a type="button" class="btn btn-primary float-end" th:href="@{../../items/__${item.getId()}__}">
+                        <a type="button" class="btn btn-primary ms-1 float-end" th:href="@{../../items/__${item.getId()}__}">
                             View Details
+                        </a>
+                        <a type="button" class="btn btn-primary float-end" th:href="@{/email/__${item.getId()}__/poke}">
+                            Poke
                         </a>
                     </div>
                 </div>

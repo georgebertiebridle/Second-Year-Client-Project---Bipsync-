@@ -17,7 +17,7 @@ INSERT INTO items (title, description, due_date, is_complete,owner_id, contacts_
 ('Sign Contract', 'Review and sign the new client contract', '2023-06-01 12:00:00', 0, 1, 1),
 ('Training Session', 'Attend the training session on new software', '2023-06-15 10:30:00', 0, 1, 1),
 ('Photo', 'Get photo for ID card', '2023-06-15 10:30:00', 1, 2, 1),
-('Laptop Setup', 'Set up the new laptop for the team member', '2023-06-20 15:45:00', 0, 1, 1);
+('Laptop Setup', 'Set up the new laptop for the team member', '2023-06-20 15:45:00', 0, 1, 3);
 
 -- roles --
 insert into roles (role_id, name) values
