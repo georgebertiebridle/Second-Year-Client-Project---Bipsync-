@@ -12,11 +12,8 @@ public interface ChecklistService {
     List<Item> getItemsByEmployee(String employeeId);
     void updateItem(Item item);
     Contact getContactById(Long id);
-
     Employee getEmployeeById(Long id);
-
     Item getItemById(Long id);
-
     List<Template> getTemplates();
 
 }
