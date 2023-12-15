@@ -2,10 +2,14 @@ package uk.ac.cf.spring.Group13Project1.checklist;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import uk.ac.cf.spring.Group13Project1.Repositories.contact.ContactRepository;
 import uk.ac.cf.spring.Group13Project1.Repositories.employee.EmployeeRepository;
 import uk.ac.cf.spring.Group13Project1.Repositories.item.ItemRepository;
+import uk.ac.cf.spring.Group13Project1.Repositories.itemTemplates.TemplatesRepository;
+import uk.ac.cf.spring.Group13Project1.models.Contact;
 import uk.ac.cf.spring.Group13Project1.models.Employee;
 import uk.ac.cf.spring.Group13Project1.models.Item;
+import uk.ac.cf.spring.Group13Project1.models.Template;
 
 import java.util.List;
 
@@ -18,8 +22,14 @@ public class ChecklistServiceImpl implements ChecklistService {
     @Autowired
     ItemRepository itemRepository;
 
+    @Autowired
+    TemplatesRepository templatesRepository;
+
+    @Autowired
+    ContactRepository contactRepository;
+
     @Override
-    public List<Item> getItemsByEmployee(Long employeeId) {
+    public List<Item> getItemsByEmployee(String employeeId) {
         return itemRepository.getItemsByEmployee(employeeId);
     }
 
@@ -35,6 +45,12 @@ public class ChecklistServiceImpl implements ChecklistService {
     public Item getItemById(Long id) {
         return itemRepository.getItemById(id);
     }
+
+    @Override
+    public List<Template> getTemplates() { return templatesRepository.getTemplates(); }
+
+    @Override
+    public Contact getContactById(Long id) { return contactRepository.getContactByID(id); }
 
 
 }

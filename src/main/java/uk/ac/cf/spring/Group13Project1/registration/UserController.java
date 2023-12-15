@@ -30,10 +30,12 @@ public class UserController {
 
     @PostMapping("/register")
     public String processRegistration(User user) {
-        System.out.println("Entering Registration method");
+
+        System.out.println("User: " + user.toString());
 
         userService.registerUser(user);
-        System.out.println("Exiting Registration method");
+
+        System.out.println(userService.getUsers().toString());
 
         return "redirect:/userList";
     }

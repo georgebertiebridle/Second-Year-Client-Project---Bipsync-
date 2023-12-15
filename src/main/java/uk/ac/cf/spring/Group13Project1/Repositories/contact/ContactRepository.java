@@ -8,7 +8,7 @@ public interface ContactRepository {
 
     List<Contact> getContacts();
     Contact getContactByID(Long id);
-
     void saveContact(Contact contact);
+    void update(Contact contact);
 
 }

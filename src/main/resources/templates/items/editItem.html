@@ -21,42 +21,45 @@
 
     <form th:action="@{/items/update}" method="post" th:object="${item}" class="was-validated" onsubmit="return confirm('Are you sure you want to update the information?')">
       <input type="hidden" th:field="*{id}"/>
-      <input type="hidden" th:field="*{employeeId}"/>
+      <input type="hidden" th:field="*{ownerId}"/>
       <input type="hidden" th:field="*{isComplete}"/>
 
       <div class="form-group">
         <label for="item">Title:</label>
-        <input id="item" type="text" th:field="*{title}" class="form-control" required/>
+        <input id="item" type="text" th:field="*{title}" maxlength="50" class="form-control" required/>
         <div class="valid-feedback">Valid.</div>
         <div class="invalid-feedback">Please fill out this field.</div>
       </div>
 
       <div class="form-group">
         <label for="description">Description:</label>
-        <input id="description" type="text" th:field="*{description}" class="form-control" required/>
+        <input id="description" type="text" th:field="*{description}" maxlength="75" class="form-control" required/>
         <div class="valid-feedback">Valid.</div>
         <div class="invalid-feedback">Please fill out this field.</div>
       </div>
 
-      <div class="form-group">
-        <label for="dueDate">Due Date:</label>
-        <input id="dueDate" name="dueDate" type="date" th:field="*{dueDate}" class="form-control" required/>
-        <div class="valid-feedback">Valid.</div>
-        <div class="invalid-feedback">Invalid Email</div>
-      </div>
+      <span th:if="${#strings.contains(item.ownerId, 't')}">
+          <input type="hidden" th:field="*{dueDate}" th:value="0000-00-00"/>
+      </span>
+      <span th:unless="${#strings.contains(item.ownerId, 't')}">
+        <div class="form-group">
+          <label for="dueDate">Due Date:</label>
+          <input id="dueDate" name="dueDate" type="date" max="9999-12-31" th:field="*{dueDate}" class="form-control" required/>
+          <div class="valid-feedback">Valid.</div>
+          <div class="invalid-feedback">Invalid Email</div>
+        </div>
+      </span>
 
       <div class="form-group">
-        <label id="contactsId" for="contactsId">Contacts:</label>
-        <Select type="" th:field="*{contactsId}" class="form-control" required/>
-          <option th:value="1">Ben</option>
-          <option th:value="2">Contact 2</option>
-          <option th:value="3">Contact 3</option>
+        <label th:object="${contacts}" id="contactsId" for="contactsId">Contacts:</label>
+        <select th:field="*{contactsId}" class="form-control" required>
+          <option th:each="contact : ${contacts}" th:value="${contact.id}" th:text="${contact.name}"></option>
         </select>
-        <div class="valid-feedback">Valid.</div>
-        <div class="invalid-feedback">Please fill out this field.</div>
       </div>
+      <br>
 
       <button type="submit" class="btn btn-primary">Update Item</button>
+
     </form>
   </div>
 </main>

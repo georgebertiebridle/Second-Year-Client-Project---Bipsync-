@@ -10,6 +10,7 @@
 
 </head>
 <body>
+<div th:replace="~{fragments/header :: navbar}"/>
 
 <div class="container">
 
@@ -26,7 +27,7 @@
 
     <div class="mb-3">
       <label class="form-label" th:for="*{name}">Name:</label>
-      <input class="form-control" placeholder="Enter name" th:field="*{name}" type="text"/>
+      <input class="form-control" placeholder="Enter name" th:field="*{name}" type="text" maxlength="50" required/>
     </div>
 
     <div class="input-group mb-3">
@@ -34,23 +35,22 @@
         <label class="input-group-text" for="inputGroupSelect01" th:for="*{role}">Options</label>
       </div>
 
-      <select class="custom-select" id="inputGroupSelect01" th:field="*{role}">
-          <option th:value="'unselected_role'">Select Role</option>
-        <option th:value="'software_engineer'">Software Engineer</option>
-        <option th:value="'product_design'">Product Design</option>
-        <option th:value="'data_analyst'">Data Analyst</option>
-        <option th:value="'hr'">HR</option>
+      <select class="custom-select" id="inputGroupSelect01" th:field="*{role}" required>
+        <option th:value="'Software Engineer'">Software Engineer</option>
+        <option th:value="'Product Design'">Product Design</option>
+        <option th:value="'Data Analyst'">Data Analyst</option>
+        <option th:value="'HR'">HR</option>
       </select>
     </div>
 
     <div class="mb-3">
       <label class="form-label" th:for="*{email}">Email:</label>
-      <input class="form-control" placeholder="Enter email" th:field="*{email}" type="email"/>
+      <input class="form-control" placeholder="Enter email" th:field="*{email}" type="email" maxlength="70" required/>
     </div>
 
     <div class="mb-3">
-      <label class="form-label" th:for="*{phone_number}">Contact number:</label>
-      <input class="form-control" placeholder="Enter contact number" th:field="*{phone_number}" type="number"/>
+      <label class="form-label" th:for="*{phone_number}">Phone number:</label>
+      <input class="form-control" placeholder="Enter contact number" th:field="*{phone_number}" type="tel" pattern="[0-9]{10-11}" minlength="10" maxlength="11" required/>
     </div>
 
     <div class="mb-3">
@@ -59,7 +59,7 @@
 
     <div>
       <div class="mb-3">
-        <a class="btn btn-primary" href="/">Cancel</a>
+        <a class="btn btn-primary" href="/contacts">Cancel</a>
       </div>
     </div>
 
@@ -68,6 +68,7 @@
 
 </div>
 
+<div th:replace="~{fragments/footer :: footer-links}" class="mt-auto"></div>
 <div th:replace="~{fragments/footer :: bootstrap-js}"></div>
 <div th:replace="~{fragments/footer :: js}"></div>
 

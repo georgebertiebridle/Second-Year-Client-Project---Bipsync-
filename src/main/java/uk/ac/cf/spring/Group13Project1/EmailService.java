@@ -17,9 +17,7 @@ import java.util.Objects;
 @Service
 public class EmailService {
 
-
     private final JavaMailSender javaMailSender;
-
 
     public EmailService(JavaMailSender javaMailSender) {
         this.javaMailSender = javaMailSender;
@@ -27,6 +25,7 @@ public class EmailService {
     @PostConstruct
     public void sendEmailWithAttachment() throws MessagingException {
         MimeMessage mimeMessage = javaMailSender.createMimeMessage();
+
 
         MimeMessageHelper mimeMessageHelper = new MimeMessageHelper(mimeMessage, true);
 
@@ -37,13 +36,14 @@ public class EmailService {
         if (mimeMessage.getSentDate() == null) {
             mimeMessage.setSentDate(new Date());
         }
-            FileSystemResource fileSystemResource = new FileSystemResource(new File("C:\\Users\\c21065983\\Degree\\Year 2- Client Project (Actual Project)\\ase-year-2-group-13-project-1\\src\\main\\resources\\static\\images\\BipSyncLogo.png"));
-
-            mimeMessageHelper.addAttachment(Objects.requireNonNull(fileSystemResource.getFilename()), fileSystemResource);
 
             javaMailSender.send(mimeMessage);
 
         System.out.println("Mail sent to newstarterbipsync@gmail.com");
     }
+
+
 }
+
+
 

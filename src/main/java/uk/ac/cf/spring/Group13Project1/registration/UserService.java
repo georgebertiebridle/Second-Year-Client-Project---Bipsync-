@@ -5,6 +5,7 @@ import uk.ac.cf.spring.Group13Project1.models.User;
 import java.util.List;
 
 public interface UserService {
+
     User registerUser(User user);
     User getUserByUsername(String username);
     List<User> getEnabledUsers();
