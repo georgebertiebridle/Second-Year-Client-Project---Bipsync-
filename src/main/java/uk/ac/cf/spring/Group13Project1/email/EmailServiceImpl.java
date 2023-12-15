@@ -39,7 +39,7 @@ public class EmailServiceImpl implements EmailService {
             mailMessage.setSubject(details.getSubject());
 
             javaMailSender.send(mailMessage);
-            return "Mail Sent Successfully...";
+            return "Mail Sent Successfully";
         }
         catch (Exception e) {
             return "Error while Sending Mail";
@@ -53,8 +53,6 @@ public class EmailServiceImpl implements EmailService {
         emailDetails.setMsgBody(body);
         return emailDetails;
     }
-
-
 
     public Item getItemById(Long id) { return itemRepository.getItemById(id); }
     public Contact getContactById(Long id) { return contactRepository.getContactByID(id); }
