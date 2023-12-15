@@ -2,33 +2,45 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title> Checklist </title>
 
-    <title>Login</title>
-
-    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-/Y6pD6FV/Vv2HJnA6t+vslU6fwYXjCFtcEpHbNJ0lyAFsXTsjBbfaDjzALeQsN6M" crossorigin="anonymous">
-    <link href="https://getbootstrap.com/docs/4.0/examples/signin/signin.css" rel="stylesheet" crossorigin="anonymous">
+    <link th:replace="~{fragments/header :: bootstrap-css}">
+    <link th:replace="~{fragments/header :: css}">
+    <link th:replace="~{fragments/header :: bootstrap-icons}">
 
 </head>
-<body class="text-center">
+<body class="bg-main">
 
-    <form class="form-signin" method="post" th:action="@{/login}">
+<div class="container">
+    <div class="row d-flex justify-content-center align-items-center h-full">
+        <div class="col-4">
+            <form class="form-signin" method="post" th:action="@{/login}">
+                <div class="d-flex justify-content-center mb-3">
+                    <img th:src="@{/images/bipsync-logo.svg}" id="loginLogo">
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" placeholder="Username" id="username" name="username">
+                    <label for="username">Email address</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="password" class="form-control" placeholder="Password" id="password" name="password">
+                    <label for="password">Password</label>
+                </div>
+                <div class="d-flex justify-content-center mb-3">
+                    <button class="btn btn-lg btn-btnMain btn-block" type="submit">Login</i></button>
+                </div>
+                <div class="d-flex justify-content-center">
+                    <a href="">Forgot Password</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
-        <h1 class="h3 mb-3 font-weight-normal">Please Login</h1>
 
-      <div>
-          <label class="sr-only" for="username">Username</label>
-          <input class="form-control" placeholder="Username" id="username" name="username" type="text"/>
-      </div>
 
-      <div>
-          <label class="sr-only" for="password">Password</label>
-          <input class="form-control" placeholder="Password" id="password" name="password" type="password"/>
-      </div>
-
-        <button class="btn btn-lg btn-primary btn-block" type="submit">Submit</button>
-
-    </form>
+<div th:replace="~{fragments/footer :: bootstrap-js}"></div>
+<div th:replace="~{fragments/footer :: js}"></div>
 
 </body>
 </html>

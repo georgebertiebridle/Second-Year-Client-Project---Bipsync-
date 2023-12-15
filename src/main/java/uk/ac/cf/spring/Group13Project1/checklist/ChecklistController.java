@@ -1,5 +1,6 @@
 package uk.ac.cf.spring.Group13Project1.checklist;
 
+import com.structurizr.annotation.UsedByPerson;
 import org.checkerframework.checker.units.qual.A;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -11,6 +12,7 @@ import uk.ac.cf.spring.Group13Project1.models.*;
 import java.util.List;
 
 @RestController
+@UsedByPerson(name = "Heather", description = "Admin with checklist",technology = "http(s)")
 public class ChecklistController {
 
     @Autowired EmailService emailService;

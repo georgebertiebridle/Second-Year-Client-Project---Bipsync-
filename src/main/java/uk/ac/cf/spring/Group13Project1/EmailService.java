@@ -26,6 +26,7 @@ public class EmailService {
     public void sendEmailWithAttachment() throws MessagingException {
         MimeMessage mimeMessage = javaMailSender.createMimeMessage();
 
+
         MimeMessageHelper mimeMessageHelper = new MimeMessageHelper(mimeMessage, true);
 
         mimeMessageHelper.setFrom("benjones127777@gmail.com");
@@ -36,10 +37,13 @@ public class EmailService {
             mimeMessage.setSentDate(new Date());
         }
 
-
             javaMailSender.send(mimeMessage);
 
         System.out.println("Mail sent to newstarterbipsync@gmail.com");
     }
+
+
 }
+
+
 
