@@ -51,7 +51,6 @@ public class EmailServiceTest {
 //
 //            MimeMessageHelper mimeMessageHelper = new MimeMessageHelper(mimeMessage, true);
 //
-//
 //            // Assert
 //            verify(javaMailSender).createMimeMessage();
 //            verify(javaMailSender).send(mimeMessage);
