@@ -27,7 +27,7 @@
 
     <div class="mb-3">
       <label class="form-label" th:for="*{name}">Name:</label>
-      <input class="form-control" placeholder="Enter name" th:field="*{name}" type="text" required/>
+      <input class="form-control" placeholder="Enter name" th:field="*{name}" type="text" maxlength="50" required/>
     </div>
 
     <div class="input-group mb-3">
@@ -45,12 +45,12 @@
 
     <div class="mb-3">
       <label class="form-label" th:for="*{email}">Email:</label>
-      <input class="form-control" placeholder="Enter email" th:field="*{email}" type="email" required/>
+      <input class="form-control" placeholder="Enter email" th:field="*{email}" type="email" maxlength="70" required/>
     </div>
 
     <div class="mb-3">
       <label class="form-label" th:for="*{phone_number}">Phone number:</label>
-      <input class="form-control" placeholder="Enter contact number" th:field="*{phone_number}" type="number" minlength="10" maxlength="11" required/>
+      <input class="form-control" placeholder="Enter contact number" th:field="*{phone_number}" type="tel" pattern="[0-9]{10-11}" minlength="10" maxlength="11" required/>
     </div>
 
     <div class="mb-3">

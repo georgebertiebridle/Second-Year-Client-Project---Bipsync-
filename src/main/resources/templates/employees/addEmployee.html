@@ -49,7 +49,7 @@
 
       <div class="form-group">
         <label id="startDate" for="startDate">Start Date:</label>
-        <input type="date" th:field="*{startDate}" class="form-control" required/>
+        <input type="date" max="9999-12-31" th:field="*{startDate}" class="form-control" required/>
         <div class="valid-feedback">Valid.</div>
         <div class="invalid-feedback">Please fill out this field.</div>
       </div>
