@@ -27,7 +27,8 @@ public class SecurityConfig {
                 "/css/**",
                 "/images/**",
                 "/js/**",
-                "/fonts/**"
+                "/fonts/**",
+                "/keystore/**"
         };
 
         http.authorizeHttpRequests(request -> request
