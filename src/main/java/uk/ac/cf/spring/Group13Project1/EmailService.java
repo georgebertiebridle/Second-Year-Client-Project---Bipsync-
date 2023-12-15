@@ -37,7 +37,6 @@ public class EmailService {
             mimeMessage.setSentDate(new Date());
         }
 
-
             javaMailSender.send(mimeMessage);
 
         System.out.println("Mail sent to newstarterbipsync@gmail.com");

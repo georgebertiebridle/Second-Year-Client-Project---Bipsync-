@@ -11,20 +11,20 @@
 </head>
 <body>
 
-  <div th:replace="~{fragments/header :: navbar}"/>
+<div th:replace="~{fragments/header :: navbar}"/>
 
-  <div class="container mt-3">
+<div class="container mt-3">
 
-    <a class="row border border-2 p-2 rounded checkListTitle mb-3" data-bs-toggle="collapse" href="#collapseOpenChecklist" onclick="rotateOpenChevron()" role="button">
-      <div class="col">
-        <h2> Open Checklists </h2>
-      </div>
-      <div class="col d-flex align-items-center flex-row-reverse">
-        <i id="chevron-open" class="bi bi-chevron-down"></i>
-      </div>
-    </a>
+  <a class="row border border-2 p-2 rounded checkListTitle mb-3" data-bs-toggle="collapse" href="#collapseOpenChecklist" onclick="rotateOpenChevron()" role="button">
+    <div class="col">
+      <h2> Open Checklists </h2>
+    </div>
+    <div class="col d-flex align-items-center flex-row-reverse">
+      <i id="chevron-open" class="bi bi-chevron-down"></i>
+    </div>
+  </a>
 
-    <span class="collapse show" id="collapseOpenChecklist">
+  <span class="collapse show" id="collapseOpenChecklist">
       <div th:if="${openEmployees.empty}">
         <p>No open checklists</p>
       </div>
@@ -48,16 +48,16 @@
       </div>
     </span>
 
-    <a class="row border border-2 rounded checkListTitle p-2 mb-3" data-bs-toggle="collapse" href="#collapseClosedChecklist" onclick="rotateClosedChevron()" role="button">
-      <div class="col">
-        <h2> Closed Checklists </h2>
-      </div>
-      <div class="col d-flex align-items-center flex-row-reverse">
-        <i id="chevron-closed" class="bi bi-chevron-down"></i>
-      </div>
-    </a>
+  <a class="row border border-2 rounded checkListTitle p-2 mb-3" data-bs-toggle="collapse" href="#collapseClosedChecklist" onclick="rotateClosedChevron()" role="button">
+    <div class="col">
+      <h2> Closed Checklists </h2>
+    </div>
+    <div class="col d-flex align-items-center flex-row-reverse">
+      <i id="chevron-closed" class="bi bi-chevron-down"></i>
+    </div>
+  </a>
 
-    <span class="collapse show" id="collapseClosedChecklist">
+  <span class="collapse show" id="collapseClosedChecklist">
       <div th:if="${completeEmployees.empty}">
         <p>No closed checklists</p>
       </div>
