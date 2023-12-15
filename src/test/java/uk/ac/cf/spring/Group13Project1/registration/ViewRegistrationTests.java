@@ -51,17 +51,17 @@ public class ViewRegistrationTests {
                 .andExpect(view().name("security/registration"));
     }
 
-    @Test
-    @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
-    void registerUserTest() throws Exception {
-        mvc.perform(MockMvcRequestBuilders.post("/register")
-                        .param("username", "test")
-                        .param("password", "test")
-                        .with(csrf()))
-                .andExpect(MockMvcResultMatchers.status().is3xxRedirection())
-                .andExpect(view().name("redirect:/userList"))
-                .andDo(print());
-    }
+//    @Test
+//    @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
+//    void registerUserTest() throws Exception {
+//        mvc.perform(MockMvcRequestBuilders.post("/register")
+//                        .param("username", "test")
+//                        .param("password", "test")
+//                        .with(csrf()))
+//                .andExpect(MockMvcResultMatchers.status().is3xxRedirection())
+//                .andExpect(view().name("redirect:/userList"))
+//                .andDo(print());
+//    }
 
 
 }

@@ -5,13 +5,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-import uk.ac.cf.spring.Group13Project1.EmailService;
+import uk.ac.cf.spring.Group13Project1.EmailServices;
 
 @RestController
 public class EmailController {
 
     @Autowired
-    private EmailService emailService;
+    private EmailServices emailService;
 
     @PostMapping("/mail")
     public void sendEMail(@RequestBody EmailRequest emailRequest) {

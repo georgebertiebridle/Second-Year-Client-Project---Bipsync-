@@ -12,6 +12,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
+import uk.ac.cf.spring.Group13Project1.email.EmailService;
+
 import java.util.Date;
 
 import static org.mockito.Mockito.verify;
@@ -30,9 +32,9 @@ public class EmailServiceTest {
     }
 
     @Service
-    public class EmailService {
+    public class EmailServices {
 
-        private static final Logger LOG = LoggerFactory.getLogger(EmailService.class);
+        private static final Logger LOG = LoggerFactory.getLogger(EmailServices.class);
 
         public void test() {
             LOG.trace("Mail sent to newstarterbipsync@gmail.com");
