@@ -24,11 +24,12 @@ public class UserRepositoryImpl implements UserRepository {
 
         userItemMapper = (rs, i) -> new User(
                 rs.getLong("id"),
+                rs.getString("email"),
                 rs.getString("username"),
                 rs.getString("password"),
                 rs.getBoolean("enabled"),
                 rs.getLong("role_id"),
-                rs.getLong("assigned_id")
+                rs.getString("reset_token")
         );
     }
 
@@ -42,11 +43,12 @@ public class UserRepositoryImpl implements UserRepository {
                 .usingGeneratedKeyColumns("id");
 
         Map<String, Object> parameters = new HashMap<>();
+        parameters.put("email", user.getEmail());
         parameters.put("username", user.getUsername());
         parameters.put("password", user.getPassword());
         parameters.put("enabled", user.isEnabled());
         parameters.put("role_id", user.getRoleId());
-        parameters.put("assigned_id", user.getAssignedId());
+        parameters.put("reset_token", user.getResetToken());
 
         Number newUserId = jdbcInsert.executeAndReturnKey(parameters);
         user.setId(newUserId.longValue());
@@ -56,9 +58,39 @@ public class UserRepositoryImpl implements UserRepository {
         return user;
     }
 
+    public void updateUser(User user) {
+        String updateSql = "UPDATE users SET email = ?, username = ?, password = ?, enabled = ?, role_id = ?, reset_token = ? WHERE id = ?";
+        try {
+            jdbc.update(updateSql,
+                    user.getEmail(),
+                    user.getUsername(),
+                    user.getPassword(),
+                    user.isEnabled(),
+                    user.getRoleId(),
+                    user.getResetToken(),
+                    user.getId()
+            );
+        } catch (Exception e) {
+            System.err.println("Error updating user with ID: " + user.getId());
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
+
     public User findUserByUsername(String username){
         String sql = "select * from users where username = ?";
         return jdbc.queryForObject(sql, userItemMapper, username);
+    }
+
+    public User findUserByEmail(String email){
+        String sql = "select * from users where email = ?";
+        return jdbc.queryForObject(sql, userItemMapper, email);
+    }
+
+    public User findUserById(Long id){
+        String sql = "select * from users where id = ?";
+        return jdbc.queryForObject(sql, userItemMapper, id);
     }
 
     public List<User> findUsers(){
@@ -84,5 +116,10 @@ public class UserRepositoryImpl implements UserRepository {
     public void deleteUser(Long userId){
         String sql = "delete from users where id = ?";
         jdbc.update(sql, userId);
+    }
+
+    public User findUserByResetToken(String resetToken){
+        String sql = "select * from users where reset_token = ?";
+        return jdbc.queryForObject(sql, userItemMapper, resetToken);
     }
 }
