@@ -47,7 +47,7 @@ public class ForgottenPasswordController {
                 emailDetails.setSubject(subject);
                 forgottenPasswordService.objectSendMail(emailDetails);
 
-                ModelAndView modelAndView = new ModelAndView("security/login");
+                ModelAndView modelAndView = new ModelAndView("redirect:/security/login");
                 return modelAndView;
             }
         }
