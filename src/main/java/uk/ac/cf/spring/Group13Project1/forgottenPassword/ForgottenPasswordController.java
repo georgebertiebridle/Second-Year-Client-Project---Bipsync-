@@ -29,15 +29,22 @@ public class ForgottenPasswordController {
                 EmailDetails emailDetails = new EmailDetails();
                 emailDetails.setRecipient(user.getEmail());
 
-                String messageBody = "Forgotten password email";
+                String messageBody = "";
+                String subject = "Forgotten password email";
+
 
                 String resetPasswordLink = "https://localhost:8443/reset-password?token=" + resetToken;
 
                 messageBody +=
-                        "\n     User name: " + user.getUsername() +
+                        "\n     Hi " + user.getUsername() + "," +
+                        "\n      " +
+                        "\n     Forgot your password?  " +
+                        "\n     We received a request to reset the password for your account. " +
+                        "\n      " +
                         "\n     Click here to reset your password: " + resetPasswordLink;
 
                 emailDetails.setMsgBody(messageBody);
+                emailDetails.setSubject(subject);
                 forgottenPasswordService.objectSendMail(emailDetails);
 
                 ModelAndView modelAndView = new ModelAndView("security/login");
