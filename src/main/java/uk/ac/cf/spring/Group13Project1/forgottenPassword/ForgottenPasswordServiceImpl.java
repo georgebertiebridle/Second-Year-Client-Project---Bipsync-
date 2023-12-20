@@ -47,14 +47,6 @@ public class ForgottenPasswordServiceImpl implements ForgottenPasswordService {
         }
     }
 
-    public EmailDetails bindEmailDetails(String recipient, String subject, String body) {
-        EmailDetails emailDetails = new EmailDetails();
-        emailDetails.setRecipient(recipient);
-        emailDetails.setSubject(subject);
-        emailDetails.setMsgBody(body);
-        return emailDetails;
-    }
-
     public User getUserByEmail(String email) { return userRepository.findUserByEmail(email); }
 
 

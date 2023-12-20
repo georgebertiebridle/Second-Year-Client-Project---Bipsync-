@@ -1,7 +1,6 @@
 package uk.ac.cf.spring.Group13Project1.forgottenPassword;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.Group13Project1.email.EmailDetails;
@@ -65,9 +64,7 @@ public class ForgottenPasswordController {
 
     @PostMapping("/reset-password")
     public ModelAndView handleResetPasswordForm(@RequestParam(name = "token") String resetToken,
-                                          @RequestParam(name = "newPassword") String newPassword,
-                                          @RequestParam(name = "confirmPassword") String confirmPassword,
-                                          Model model) {
+                                          @RequestParam(name = "newPassword") String newPassword) {
 
         ModelAndView modelAndView = new ModelAndView("security/login");
 
