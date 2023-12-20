@@ -78,3 +78,17 @@ function checkTmpItemCount() {
         return false;
     }
 }
+
+function validatePasswords() {
+    var newPassword = document.getElementById("newPassword").value;
+    var confirmPassword = document.getElementById("confirmPassword").value;
+    var passwordError = document.getElementById("passwordError");
+
+    if (newPassword !== confirmPassword) {
+        passwordError.innerHTML = "Passwords do not match";
+        return false;
+    } else {
+        passwordError.innerHTML = "";
+        return true;
+    }
+}
