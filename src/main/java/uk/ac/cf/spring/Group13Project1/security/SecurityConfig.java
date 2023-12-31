@@ -37,6 +37,8 @@ public class SecurityConfig {
             .requestMatchers("employees/**").hasAnyRole("ADMIN", "USER")
             .requestMatchers("item/**").hasAnyRole("ADMIN", "USER")
             .requestMatchers("items/**").hasAnyRole("ADMIN", "USER")
+            .requestMatchers("forgot-password/**").permitAll()
+            .requestMatchers("reset-password/**").permitAll()
             .requestMatchers(staticResources).permitAll()
             .anyRequest().authenticated()
         )

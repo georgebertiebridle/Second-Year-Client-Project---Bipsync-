@@ -41,13 +41,13 @@ CREATE TABLE if not exists roles(
 
 create table if not exists users(
     id bigint auto_increment primary key,
+    email varchar(70) NULL default "test@test.com",
     username varchar(50) not null,
     password varchar(500) not null,
     enabled boolean not null,
     role_id int(11) DEFAULT 2,
-    assigned_id bigint null,
-    CONSTRAINT fk_role_id FOREIGN KEY (role_id) REFERENCES roles (role_id),
-    CONSTRAINT fk_assigned_id FOREIGN KEY (assigned_id) REFERENCES employees (id)
+    reset_token VARCHAR(255),
+    CONSTRAINT fk_role_id FOREIGN KEY (role_id) REFERENCES roles (role_id)
 
 ) engine = InnoDB;
 
