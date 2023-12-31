@@ -35,7 +35,7 @@ public class LoginControllerTest {
     @Test
     public void testSuccessfulLogin() throws Exception {
         mvc.perform(post("/login")
-                        .param("username", "admin")
+                        .param("username", "heather")
                         .param("password", "admin")
                 .with(csrf()))
                 .andExpect(status().is3xxRedirection())
