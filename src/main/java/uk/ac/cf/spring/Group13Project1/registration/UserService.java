@@ -8,10 +8,12 @@ public interface UserService {
 
     User registerUser(User user);
     User getUserByUsername(String username);
+    User getUserById(Long id);
     List<User> getEnabledUsers();
     List<User> getUsers();
     void disableUser(Long userId);
     void enableUser(Long userId);
     void deleteUser(Long userId);
+
 
 }

@@ -24,7 +24,7 @@ public class UserController {
         System.out.println("Directing to Registration form");
         ModelAndView modelAndView =new ModelAndView("security/registration");
 
-        modelAndView.addObject("user", new User(0L, "defaultName", "defaultPassword", true, 0L, null));
+        modelAndView.addObject("user", new User());
         return modelAndView; // Return the registration form view
     }
 

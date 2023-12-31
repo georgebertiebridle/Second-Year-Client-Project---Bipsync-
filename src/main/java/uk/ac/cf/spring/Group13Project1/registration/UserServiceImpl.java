@@ -30,6 +30,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public User getUserById(Long id){
+        return userRepository.findUserById(id);
+    }
+
+    @Override
     public List<User> getEnabledUsers(){
         return userRepository.findEnabledUsers();
     }
@@ -54,4 +59,16 @@ public class UserServiceImpl implements UserService {
         userRepository.deleteUser(userId);
     }
 
+    public boolean updatePassword(Long userId, String newPassword) {
+        // Retrieve the user from the database
+        User user = userRepository.findUserById(userId);
+
+        String encodedPassword = passwordEncoder.encode(newPassword);
+
+        user.setPassword(encodedPassword);
+
+        userRepository.updateUser(user);
+
+        return true;
+    }
 }
