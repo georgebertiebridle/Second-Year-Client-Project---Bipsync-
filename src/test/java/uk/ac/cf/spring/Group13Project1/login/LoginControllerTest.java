@@ -32,6 +32,7 @@ public class LoginControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(view().name("/security/login"));
     }
+
     @Test
     public void testSuccessfulLogin() throws Exception {
         mvc.perform(post("/login")
