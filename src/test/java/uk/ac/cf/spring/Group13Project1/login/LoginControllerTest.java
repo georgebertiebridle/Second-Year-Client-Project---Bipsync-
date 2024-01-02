@@ -43,4 +43,13 @@ public class LoginControllerTest {
                 .andExpect(MockMvcResultMatchers.redirectedUrl("/employees"));
     }
 
+    @Test
+    public void testUnSuccessfulLogin() throws Exception {
+        mvc.perform(post("/login")
+                        .param("username", "notHeather")
+                        .param("password", "admin")
+                        .with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(MockMvcResultMatchers.redirectedUrl("/login?error"));
+    }
 }
