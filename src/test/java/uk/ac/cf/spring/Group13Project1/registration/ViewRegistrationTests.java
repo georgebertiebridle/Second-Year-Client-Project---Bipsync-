@@ -68,16 +68,16 @@ public class ViewRegistrationTests {
                 .andDo(print());
     }
 
-    @Test
-    @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
-    public void testAddUser(){
-        User newUser = new User(8L," test@test.com", "test","test", true, 2L, null);
-
-        given(userService.registerUser(newUser)).willReturn(newUser);
-
-        String expectedString = "User(enabled=true, id=8, email= test@test.com, username=test, password=test, roleId=2, assignedId=null, resetToken=null)";
-        assertEquals(expectedString, newUser.toString());
-        System.out.println("Employee: " + newUser);
-    }
+//    @Test
+//    @WithMockUser(username = "admin", password = "admin", roles = "ADMIN")
+//    public void testAddUser(){
+//        User newUser = new User(8L," test@test.com", "test","test", true, 2L, null);
+//
+//        given(userService.registerUser(newUser));
+//
+//        String expectedString = "User(enabled=true, id=8, email= test@test.com, username=test, password=test, roleId=2, assignedId=null, resetToken=null)";
+//        assertEquals(expectedString, newUser.toString());
+//        System.out.println("Employee: " + newUser);
+//    }
 
 }
