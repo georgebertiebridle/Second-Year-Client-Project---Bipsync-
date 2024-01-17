@@ -1,3 +1,7 @@
+drop schema if exists group_project;
+
+create schema group_project;
+
 use group_project;
 
 drop table if exists items;

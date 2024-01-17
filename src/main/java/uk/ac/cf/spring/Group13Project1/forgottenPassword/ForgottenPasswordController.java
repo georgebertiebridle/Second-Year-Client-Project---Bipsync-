@@ -14,7 +14,9 @@ public class ForgottenPasswordController {
     @Autowired
     private ForgottenPasswordService forgottenPasswordService;
 
-
+// handleForgotPasswordForm triggers when an email account has been submitted.
+// it sends an email with a link to reset the user's password.
+// the resetToken is randomly generated and appended to the link
     @PostMapping("/forgot-password")
     public ModelAndView handleForgotPasswordForm(@RequestParam("email") String email) {
 

@@ -56,6 +56,7 @@ public class ForgottenPasswordServiceImpl implements ForgottenPasswordService {
         userRepository.updateUser(user);
     }
 
+//    encodes the password and sets the reset-token to null once password is updated
     public boolean resetPassword(String resetToken, String newPassword) {
         User user = userRepository.findUserByResetToken(resetToken);
 
