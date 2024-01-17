@@ -79,6 +79,10 @@ function checkTmpItemCount() {
     }
 }
 
+// function to validate the passwords match when resetting. The function
+// obtains the newPassword and confirmPassword from the document
+// and displays an error message in its own div if the passwords do not match
+
 function validatePasswords() {
     var newPassword = document.getElementById("newPassword").value;
     var confirmPassword = document.getElementById("confirmPassword").value;

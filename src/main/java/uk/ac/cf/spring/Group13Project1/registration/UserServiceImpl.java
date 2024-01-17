@@ -24,6 +24,8 @@ public class UserServiceImpl implements UserService {
         return userRepository.save(user);
     }
 
+//  the password encoder is used to encrypt the password before saving it to the database
+
     @Override
     public User getUserByUsername(String username){
         return userRepository.findUserByUsername(username);
