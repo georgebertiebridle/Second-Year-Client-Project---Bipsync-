@@ -1,3 +1,5 @@
+use group_project;
+
 -- employees --
 INSERT INTO employees (name, role, email, start_date) VALUES
 ('John Doe', 'Manager', 'john.doe@example.com', '2023-01-01'),
