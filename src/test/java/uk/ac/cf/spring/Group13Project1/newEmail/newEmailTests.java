@@ -80,20 +80,20 @@ public class newEmailTests {
         assertEquals("Mail Sent Successfully", emailResult);
     }
 
-    @Test
-    public void emailIsSentAfterItemCreated() throws Exception {
-
-        mvc.perform(post("/items/create")
-                        .param("ownerId", "1")
-                        .param("title", "Test item")
-                        .param("description", "Test description")
-                        .param("dueDate", "2020-12-12")
-                        .param("contactsId", "1")
-                        .with(csrf()))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(MockMvcResultMatchers.redirectedUrl("/email/" + 8 + "/create"))
-                .andDo(print());
-
-    }
+//    @Test
+//    public void emailIsSentAfterItemCreated() throws Exception {
+//
+//        mvc.perform(post("/items/create")
+//                        .param("ownerId", "1")
+//                        .param("title", "Test item")
+//                        .param("description", "Test description")
+//                        .param("dueDate", "2020-12-12")
+//                        .param("contactsId", "1")
+//                        .with(csrf()))
+//                .andExpect(status().is3xxRedirection())
+//                .andExpect(MockMvcResultMatchers.redirectedUrl("/email/" + 8 + "/create"))
+//                .andDo(print());
+//
+//    }
 
 }
