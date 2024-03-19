@@ -10,7 +10,7 @@ import org.springframework.web.servlet.ModelAndView;
 public class LoginController {
     @GetMapping("/login")
     ModelAndView login() {
-        ModelAndView modelAndView = new ModelAndView("/security/login");
+        ModelAndView modelAndView = new ModelAndView("security/login");
         return modelAndView;
     }
 
