@@ -69,7 +69,7 @@ public class ViewEmployeeTests {
     void testGetAddEmployeePage() throws Exception {
 
         MvcResult result = mvc
-                .perform(get("/employees/addEmployee"))
+                .perform(get("employees/addEmployee"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
