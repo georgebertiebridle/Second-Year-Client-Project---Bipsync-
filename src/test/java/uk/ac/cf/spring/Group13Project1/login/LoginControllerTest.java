@@ -30,7 +30,7 @@ public class LoginControllerTest {
     public void testLoginPage() throws Exception {
         mvc.perform(get("/login"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("/security/login"));
+                .andExpect(view().name("security/login"));
     }
 
     @Test
