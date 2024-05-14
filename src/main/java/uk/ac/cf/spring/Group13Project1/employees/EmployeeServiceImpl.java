@@ -1,6 +1,8 @@
 package uk.ac.cf.spring.Group13Project1.employees;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import uk.ac.cf.spring.Group13Project1.Repositories.employee.EmployeeRepository;
 import uk.ac.cf.spring.Group13Project1.Repositories.item.ItemRepository;
@@ -19,21 +21,25 @@ public class EmployeeServiceImpl implements EmployeeService {
     ItemRepository itemRepository;
 
     @Override
+    @Cacheable(value = "employees")
     public List<Employee> getEmployees() {
         return employeeRepository.getEmployees();
     }
 
     @Override
+    @Cacheable(value = "employees", key = "#id")
     public Employee getEmployeeById(Long id) {
         return employeeRepository.getEmployeeById(id);
     }
 
     @Override
+    @CacheEvict(value = "employees", allEntries = true)
     public void updateEmployee(Employee updatedEmployee) {
         employeeRepository.updateEmployee(updatedEmployee);
     }
 
     @Override
+    @CacheEvict(value = "employees", allEntries = true)
     public Employee saveEmployee(Employee employee){
         System.out.println("Saving employee: " + employee);
         return employeeRepository.saveEmployee(employee);
@@ -55,6 +61,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    @Cacheable(value = "checklistStatus", key = "#employee.getId()")
     public Boolean isChecklistComplete(Employee employee) {
         List<Item> employeeItems = this.getItemByEmployee((employee.getId()).toString());
         if (employeeItems.isEmpty()) {
