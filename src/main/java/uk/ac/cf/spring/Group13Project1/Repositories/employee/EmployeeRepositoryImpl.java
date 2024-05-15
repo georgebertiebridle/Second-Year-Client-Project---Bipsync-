@@ -74,6 +74,7 @@ public class EmployeeRepositoryImpl implements EmployeeRepository {
         return employee;
     }
 
+
     public void deleteEmployeeById(Long id){
         String sql = "DELETE FROM employees WHERE id=?";
         jdbc.update(sql, id);
